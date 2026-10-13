@@ -1,13 +1,14 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
+  "capsule_id": "sha256:5df2b251670a20e6f074ab01f042984ca8494df467582d06e211ead39a89ac59",
   "origin": {
     "backend": "local-file",
-    "description": "Deterministic Poisson investigation, session A"
+    "description": "Standalone PSolver periodic investigation, session B"
   },
   "goal": {
-    "objective": "Continue convergence",
+    "objective": "Extend to periodic PSolver",
     "tags": [
-      "convergence"
+      "psolver"
     ]
   },
   "records": [
@@ -107,6 +108,181 @@
       "sensitive": false
     },
     {
+      "id": "psolver-charge-correction",
+      "kind": "correction",
+      "status": "verified",
+      "content": "PSolver solves -laplacian(V)=4*pi*rho; prepare rho=3*V/(4*pi). The wrong convention is rejected, not silently overwritten.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [
+        "psolver-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [
+        "psolver-wrong-normalization"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Actual compiled-library four-grid results and failed-normalization control, including library, driver, compiler and image fingerprints. Portable tests check evidence and charge; optional integration reruns PSolver.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "psolver/results.json"
+      ],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "external_artifacts": [
+        "psolver-raw-audit"
+      ]
+    },
+    {
+      "id": "psolver-gauge-and-api",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Use neutral density, periodic boundaries, zero-mean potential; H_potential overwrites rhopot, not pot_ion. Compare the zero-mean output; analytical Hartree energy is 3*pi^2/8.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [
+        "psolver-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-grid-rejection",
+      "kind": "failed_attempt",
+      "status": "unverified",
+      "content": "Exploratory 8^3 grid was rejected: box too small for ISF16. Fortran STOP returned zero but produced no potential; client checks output existence. Use n>=16, divisible by eight.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-next-grid",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Continue at 64^3; assess potential and Hartree energy within versioned absolute bounds. Do not infer a convergence order from roundoff-level errors.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-objective",
+      "kind": "context",
+      "status": "unverified",
+      "content": "Extend the 1D investigation to a 3D periodic cube [0,2*pi)^3 in atomic units, with V=sin(x)*sin(y)*sin(z).",
+      "tags": [
+        "psolver"
+      ],
+      "references": [
+        "validated-solver",
+        "correct-sign",
+        "psolver-procedure",
+        "psolver-next-grid"
+      ],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-procedure",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "Standalone PSolver 1.10 ISF16 CPU, one MPI rank and one OpenMP thread, meets fixed potential/energy bounds at 16,24,32,48 cubed. This is not the 1D second-order stencil: errors reach roundoff after refinement.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [
+        "psolver-charge-correction",
+        "psolver-gauge-and-api",
+        "psolver-grid-rejection"
+      ],
+      "evidence": [
+        "psolver-evidence"
+      ],
+      "artifacts": [
+        "psolver/periodic.py",
+        "psolver/psolver_periodic.f90",
+        "psolver/validation.py",
+        "psolver/settings.json",
+        "psolver/RECEIVING-PSOLVER.md",
+        "tests/test_psolver_evidence.py"
+      ],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "psolver-wrong-normalization",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "Treating mathematical -laplacian(V)=rho as PSolver's convention caused potential error 11.56637 at 16^3.",
+      "tags": [
+        "psolver"
+      ],
+      "references": [],
+      "evidence": [
+        "psolver-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "psolver-session-b"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
       "id": "validated-solver",
       "kind": "procedure",
       "status": "verified",
@@ -158,13 +334,18 @@
   ],
   "sources": [
     {
+      "id": "psolver-session-b",
+      "uri": "urn:capsule-maker:psolver:session-b",
+      "description": "Actual PSolver computation with compact numerical evidence and checksummed runtime provenance"
+    },
+    {
       "id": "session-a",
       "uri": "urn:capsule-maker:poisson:session-a",
       "description": "Reproducible session_a.py calculation and curated research fixture"
     }
   ],
   "dependencies": {
-    "python": ">=3.11,<4",
+    "python": "<4,>=3.11",
     "packages": [
       "numpy>=1.26,<3"
     ]
@@ -179,14 +360,62 @@
     {
       "path": "SUMMARY.md",
       "role": "summary",
-      "sha256": "df48ffb83790d56adb1f4a948a46fa116aafb48f7b071c25541b88f476eeb80d",
-      "size": 1991
+      "sha256": "68ee00249f9855b4d6e0cff28d943c495081d48c0a6d9b4d98a9f49bc78e6dcc",
+      "size": 4950
     },
     {
       "path": "consumer.py",
       "role": "procedure",
       "sha256": "c3afc74457a461a6c3ddd69ed08d9336dfbe4689393ac9afae0fa7f1e25ca596",
       "size": 2102
+    },
+    {
+      "path": "lineage/parent-9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672/SUMMARY.md",
+      "role": "summary",
+      "sha256": "df48ffb83790d56adb1f4a948a46fa116aafb48f7b071c25541b88f476eeb80d",
+      "size": 1991
+    },
+    {
+      "path": "lineage/parent-9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672/manifest.json",
+      "role": "data",
+      "sha256": "56da9b1a0e21aeea75ee5d17c65561518b98cb6297ea8c9f8599f5a04a3facb3",
+      "size": 5261
+    },
+    {
+      "path": "psolver/RECEIVING-PSOLVER.md",
+      "role": "instructions",
+      "sha256": "beb665c1e770b344deeb633298a4301d390226eff12396a2f2dfef6470910c80",
+      "size": 1371
+    },
+    {
+      "path": "psolver/periodic.py",
+      "role": "procedure",
+      "sha256": "8bb21d27947f25d7b85f6cecffd9dbe70d982856bec74f9c7ee6389c70cbd250",
+      "size": 8194
+    },
+    {
+      "path": "psolver/psolver_periodic.f90",
+      "role": "procedure",
+      "sha256": "3bd1ce04715d196f7d87ba3b5f1d16afcc0ba36d807f9fb095271b204094ec55",
+      "size": 2710
+    },
+    {
+      "path": "psolver/results.json",
+      "role": "evidence",
+      "sha256": "e3f5b96696b5a63e1dc4ec3c8efb150ef011fc0aa7d2e3b063317679dad89fa4",
+      "size": 4284
+    },
+    {
+      "path": "psolver/settings.json",
+      "role": "data",
+      "sha256": "47444043ae917fd43c163cb26b5d35d2ca0452ee2bae6f89817a1b38e23ada17",
+      "size": 636
+    },
+    {
+      "path": "psolver/validation.py",
+      "role": "procedure",
+      "sha256": "08b5bf6c4ea2760cfd2ef74737f13ca78b639f25e722405d44fa812f2e20d8ad",
+      "size": 4077
     },
     {
       "path": "results.json",
@@ -201,6 +430,12 @@
       "size": 1340
     },
     {
+      "path": "tests/test_psolver_evidence.py",
+      "role": "test",
+      "sha256": "3e17ee091f0d2a99eec829f462e947c4c5266c8fc72d9ae7eec159226dd96aaa",
+      "size": 1149
+    },
+    {
       "path": "tests/test_solver.py",
       "role": "test",
       "sha256": "e2506ba65dab42792b003884dc78f270054903a9bd49161d7363544cbd3012e7",
@@ -210,7 +445,48 @@
   "conflicts": [],
   "review": {
     "reviewer": "deterministic-fixture-review",
-    "approved_at": "2026-10-13T21:14:24.067950+00:00",
-    "digest": "9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672"
+    "approved_at": "2026-10-13T21:14:45.105331+00:00",
+    "digest": "5df2b251670a20e6f074ab01f042984ca8494df467582d06e211ead39a89ac59"
+  },
+  "external_artifacts": [
+    {
+      "id": "psolver-raw-audit",
+      "uri": "urn:sha256:3572966570970dcf13d9a0556ed6d95936708c4b14e8f6ee858612694f4ed7d0",
+      "sha256": "3572966570970dcf13d9a0556ed6d95936708c4b14e8f6ee858612694f4ed7d0",
+      "size": 1210815,
+      "description": "Optional raw charge/potential arrays, logs and settings; locate by checksum, no automatic fetching",
+      "dependencies": [
+        "PSolver==1.10",
+        "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "bigdft/core-sdk@sha256:669262a09473586c8b0ed6dd877a19b7791c5b81ad79b84affbe9def5e5aa352"
+      ],
+      "required_for_reproduction": false
+    }
+  ],
+  "parent": {
+    "capsule_id": "sha256:9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672",
+    "manifest_sha256": "56da9b1a0e21aeea75ee5d17c65561518b98cb6297ea8c9f8599f5a04a3facb3",
+    "manifest_path": "lineage/parent-9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672/manifest.json",
+    "summary_path": "lineage/parent-9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672/SUMMARY.md",
+    "inherited_record_ids": [
+      "boundary-decision",
+      "correct-sign",
+      "next-grid",
+      "numerical-evidence",
+      "problem",
+      "validated-solver",
+      "wrong-sign"
+    ],
+    "new_record_ids": [
+      "psolver-charge-correction",
+      "psolver-evidence",
+      "psolver-gauge-and-api",
+      "psolver-grid-rejection",
+      "psolver-next-grid",
+      "psolver-objective",
+      "psolver-procedure",
+      "psolver-wrong-normalization"
+    ],
+    "revised_record_ids": []
   }
 }
