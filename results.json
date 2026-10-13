@@ -1,0 +1,28 @@
+{
+  "equation": "-u'' = pi^2 sin(pi*x)",
+  "boundary": [
+    0,
+    0
+  ],
+  "norm": "maximum absolute error",
+  "units": "dimensionless",
+  "failed": {
+    "intervals": 32,
+    "choice": "negative right-hand side",
+    "max_error": 2.0008035776793696
+  },
+  "validated": [
+    {
+      "intervals": 32,
+      "max_error": 0.0008035776793697824
+    },
+    {
+      "intervals": 64,
+      "max_error": 0.00020082180969560604
+    },
+    {
+      "intervals": 128,
+      "max_error": 5.020091591312337e-05
+    }
+  ]
+}
