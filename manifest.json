@@ -1,0 +1,717 @@
+{
+  "schema_version": "1.0",
+  "origin": {
+    "backend": "local-file",
+    "description": "T-CDFT/2CzPN vibronic campaign 2026-11, tcdft repo"
+  },
+  "goal": {
+    "objective": "Continue the 2CzPN exciton-phonon coupling study",
+    "tags": [
+      "tcdft",
+      "2czpn",
+      "vibronic",
+      "exciton-phonon"
+    ]
+  },
+  "records": [
+    {
+      "id": "coupling-distribution-result",
+      "kind": "result",
+      "status": "verified",
+      "content": "Band-summed |V|: _4 0.109 concentrated 49% at 450-600 cm-1 (dominant ~592-594 pair |V| 0.011); _6 0.071 sharing 300-600 (leader 446, |V| 0.0092); rigid3 0.029 spread everywhere with no dominant driver (max 0.003 at 284). Ultrasoft (<100 cm-1) holds only ~6-13% - floppy modes do NOT carry the coupling.",
+      "tags": [
+        "key-result",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "modegrad-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "crystalline-fail",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "genoa jobs 454341/454342/454343 (RPA) and 454390 (TDA) died with 'krylov solver failed to converge' in the gradient Z-vector path; DF-TDDFT gradient returns NotImplementedError in-code.",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phonons/esgrad_run.py"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "csd-mode-fd",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Mode-resolved central finite differences along mass-weighted normal coordinates give the driving force directly: two RPA/DF single points per mode (max atom disp 0.010 A). Validated by midpoint curvature <=5% on the strongest drivers; T energies converge robustly where their gradients do not. Measured pace 9-12.5 min per TDDFT point at 594 def2-SVP functions on genoa.",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "midpoint-evidence",
+        "modegrad-evidence"
+      ],
+      "artifacts": [
+        "phonons/mode_grad.py",
+        "tests/test_coupling.py",
+        "RECEIVING.md"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [
+        "fail-analytic-rpa-gradient",
+        "fail-analytic-tda-gradient",
+        "fail-df-gradient-unavailable"
+      ],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "s1-gradient-path"
+    },
+    {
+      "id": "df-speedup",
+      "kind": "decision",
+      "status": "verified",
+      "content": "density_fit() wherever gradients are not needed: S1 energies match exact ERIs to ~0.3 meV, 20-30x faster; mandatory for the FD scans (each displaced point dropped from ~17 to ~5 min... ~9-12.5 min in practice at 594 functions including auxbasis rebuild).",
+      "tags": [
+        "performance",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "scaling-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "extension-full-spectrum",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Extend coupling FD to the 600-3500 cm-1 region (ring stretches 1200-1700 being the classical Huang-Rhys carriers) for full reorganization energies and S_nu factors.",
+      "tags": [
+        "next",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-analytic-rpa-gradient",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "PySCF analytic RPA TDDFT excited-state gradient: TDHF Z-vector/krylov lib.krylov fails to converge on all three conformers (54 atoms, PBE/def2-SVP, exact ERIs), genoa jobs 454341-343.",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "crystalline-fail"
+      ],
+      "artifacts": [
+        "phonons/esgrad_run.py"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "s1-gradient-path"
+    },
+    {
+      "id": "fail-analytic-tda-gradient",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "TDA analytic gradient hits the same Krylov wall (genoa 454390). TDA is not the workaround for this system class.",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "crystalline-fail"
+      ],
+      "artifacts": [
+        "phonons/esgrad_run.py"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "s1-gradient-path"
+    },
+    {
+      "id": "fail-df-gradient-unavailable",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "DF-TDDFT analytic excited gradient is NotImplementedError in PySCF (density_fit), so there is no gradient in the fast DF path at all.",
+      "tags": [
+        "pyscf-limit",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "s1-gradient-path"
+    },
+    {
+      "id": "fail-parallel-memory",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "Three parallel 54-atom Hessians on the laptop exceed swap: local runs must be sequential; bigger runs go to genoa (96c nodes) in three-parallel jobs each owning a node.",
+      "tags": [
+        "execution",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-sorted-index-matching",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "Cross-conformer comparison by sorted frequency rank: rank-list reordering scrambles the deltas (false hundreds of cm-1 shifts). ",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "match-modes"
+    },
+    {
+      "id": "freqs-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Analytic PBE/def2-SVP Hessians at the input geometries for all three conformers (156 modes each, all frequencies >= 0).",
+      "tags": [
+        "data",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/2CzPN_4_freqs.json",
+        "evidence/2CzPN_6_freqs.json",
+        "evidence/2CzPN_rigid3_freqs.json"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "functional-sensitivity",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Repeat representative drivers (592, 446, 284 cm-1) under PBE0 and def2-TZVP before drawing quantitative conclusions about conformer coupling fractions.",
+      "tags": [
+        "next",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "genoa-runbook",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "Complete submitted/pacing recipe for rccs-cloud incl. chunked submissions (~12 modes/job), walls (Hessian 8h; FD chunks 5-10h), retry patterns and the MCP agent's working calls.",
+      "tags": [
+        "execution",
+        "genoa",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "scaling-evidence"
+      ],
+      "artifacts": [
+        "docs/rccs-cloud-pyscf.md"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "goal-excitons",
+      "kind": "context",
+      "status": "unverified",
+      "content": "Measure mode-resolved exciton-phonon driving forces (|dE_S1/dQ|) of three 2CzPN conformers' CT S1 states, and explain their structural origin, so a future study can continue on validated data and method.",
+      "tags": [
+        "goal",
+        "exciton-phonon",
+        "2czpn"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hessian-scaling-law",
+      "kind": "result",
+      "status": "verified",
+      "content": "Analytic Hessian walltime follows t ~ nao^2.36 (genoa, PBE/def2-SVP, fit on ethylene..naphthalene nao 48-180): acetone 28.9s, benzene 51.9s, naphthalene 156s @32thr; 2CzPN (594) ~2.2h @64thr. Thread knee ~32 cores for these sizes; >48 buys <10%.",
+      "tags": [
+        "performance",
+        "genoa",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "scaling-evidence"
+      ],
+      "artifacts": [
+        "phonons/bench_hessian.py"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hokusai-runbook",
+      "kind": "procedure",
+      "status": "hypothesis",
+      "content": "HOKUSAI recipe incl. mandatory --account (hp260089/rb230090), partition walls (1h default trap), uv-venv pattern on login (pyscf verified), the ssh-flaky workaround, benchmarks pending (job 9730478 queued on occupied mpc).",
+      "tags": [
+        "execution",
+        "hokusai",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "docs/hokusai-pyscf.md"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "mass-metric-for-overlap",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Mode overlap across frames needs the mass metric: PySCF norm_mode is displacement representation M^{-1/2}e, Euclidean dot products are wrong (self-overlap came out 0.08, then 0.999 with the metric). Even with the metric, cross-packing matches stay ill-posed - see structures-are-packings.",
+      "tags": [
+        "pitfall",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "freqs-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [
+        "fail-sorted-index-matching"
+      ],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "match-modes"
+    },
+    {
+      "id": "midpoint-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "FD-window linearity: (E+ + E-)/2 - E_base <= 5% of the swing for the strongest drivers (592 cm-1: 5.0 meV midpoint vs 93.7 meV swing).",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [
+        "csd-mode-fd"
+      ],
+      "evidence": [],
+      "artifacts": [
+        "evidence/2CzPN_4_modegrad.json"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "modegrad-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "46 mode-resolved V = dE_S1/dQ per conformer (92 TDDFT points each) with displaced energy pairs retained for validation.",
+      "tags": [
+        "data",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/2CzPN_4_modegrad.json",
+        "evidence/2CzPN_6_modegrad.json",
+        "evidence/2CzPN_rigid3_modegrad.json",
+        "evidence/band_summary.json"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "no-geometry-optimization",
+      "kind": "decision",
+      "status": "unverified",
+      "content": "Frequencies and gradients are evaluated AT the input geometries, no optimization (user-imposed condition for cross-structure comparability). Non-stationary structures legitimately carry nonzero gradients and soft modes; imaginary-free outcome is not required first-grade data.",
+      "tags": [
+        "protocol",
+        "exciton-phonon"
+      ],
+      "references": [
+        "goal-excitons"
+      ],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "orca-on-hokusai",
+      "kind": "hypothesis",
+      "status": "unresolved",
+      "content": "ORCA on HOKUSAI (accounts hp260089/rb230090) is the documented alternative route to analytic excited gradients; replicate at least 2CzPN_4 to cross-validate FD.",
+      "tags": [
+        "next",
+        "exciton-phonon"
+      ],
+      "references": [
+        "fail-analytic-rpa-gradient"
+      ],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "scaling-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "genoa-measured scaling table (bench_hessian.json) and TDDFT pacing (~12.5 min per point at 594 def2-SVP basis functions).",
+      "tags": [
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phonons/bench_hessian.py"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "softcounts-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Mode counts below 100 cm-1: 13 / 14 / 12 (_4/_6/rigid3); 12 of _4 have ~6 sub-20 cm-1 ultrasoft torsions vs rigid3's stiffened 6 - quantity anchors the different-packings claim.",
+      "tags": [
+        "structures",
+        "exciton-phonon"
+      ],
+      "references": [
+        "structures-are-packings"
+      ],
+      "evidence": [],
+      "artifacts": [
+        "evidence/band_summary.json",
+        "evidence/2CzPN_4_freqs.json"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "structures-are-packings",
+      "kind": "result",
+      "status": "verified",
+      "content": "The three 2CzPN xyz geometries are different packings in 3D, not dihedral-twist variants: best rigid-fit RMSD 4.46 A (4 vs 6) and 1.37 A (4 vs rigid3), 52/54 atoms displaced >1 A. Any per-mode identity across conformers is physically ill-posed; comparisons must be distributional (bands).",
+      "tags": [
+        "structures",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [
+        "softcounts-evidence",
+        "freqs-evidence"
+      ],
+      "artifacts": [
+        "inputs/2CzPN_4.xyz",
+        "inputs/2CzPN_6.xyz",
+        "inputs/2CzPN_rigid3.xyz"
+      ],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "tcft-relation-note",
+      "kind": "context",
+      "status": "unverified",
+      "content": "This repo also hosts the T-CDFT campaign: TDDFT-vs-T-CDFT excitation overshoots (+0.59/+2.07/+2.22 eV) are a separate track; couplings and reorganization energies here should eventually be contrasted with that ordering.",
+      "tags": [
+        "tcdft",
+        "exciton-phonon"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "units-pyscf-geometry",
+      "kind": "decision",
+      "status": "unverified",
+      "content": "PySCF: gto.M(atom=string) parses Angstrom; atom_coords() returns BOHR; numeric atom lists parse as BOHR regardless of unit=. The x1.8897 silent corruption once poisoned displaced geometries.",
+      "tags": [
+        "pitfall",
+        "pyscf",
+        "exciton-phonon"
+      ],
+      "references": [
+        "csd-mode-fd"
+      ],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "tcdft-campaign"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "tcdft-campaign",
+      "uri": "urn:tcdft:2czpn-exciton-phonon:2026-11",
+      "description": "Generated from the tcdf repo's phonons/ and docs/ plus measured results"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.11,<4",
+    "packages": [
+      "numpy>=1.26,<3"
+    ]
+  },
+  "inventory": [
+    {
+      "path": "RECEIVING.md",
+      "role": "instructions",
+      "sha256": "9908bd048ce1a7da045e4a952dea40faa72ae74dca849e2b5528c02eeacbc9b5",
+      "size": 3146
+    },
+    {
+      "path": "docs/hokusai-pyscf.md",
+      "role": "instructions",
+      "sha256": "7e78d1f3661942397e6708dcc2b44d0d721dc3229ea2c2ac326678e10490d042",
+      "size": 3882
+    },
+    {
+      "path": "docs/rccs-cloud-pyscf.md",
+      "role": "instructions",
+      "sha256": "ad2c773d42add3c923d369437706a70a0032543e836cd6c6bdc0a644352e1f03",
+      "size": 4481
+    },
+    {
+      "path": "evidence/2CzPN_4_freqs.json",
+      "role": "evidence",
+      "sha256": "8cd077d3103993d1ebedf9f59f6dde687ded04f411b7c542e950cfd2706bd4c2",
+      "size": 6876
+    },
+    {
+      "path": "evidence/2CzPN_4_modegrad.json",
+      "role": "evidence",
+      "sha256": "a5ced3bdf5de1d692b96c9f43db30b233a69f129d0700e5fc19c75bc40ae7a6f",
+      "size": 10423
+    },
+    {
+      "path": "evidence/2CzPN_6_freqs.json",
+      "role": "evidence",
+      "sha256": "780c7999f05e1f8ff61c3078cf1a4b1b460596272f3672df27c0f6e04a71d6ad",
+      "size": 6870
+    },
+    {
+      "path": "evidence/2CzPN_6_modegrad.json",
+      "role": "evidence",
+      "sha256": "adaa180e5a1e65620376281767a78742471f6486375f0eb0502ccae80cca003e",
+      "size": 10442
+    },
+    {
+      "path": "evidence/2CzPN_rigid3_freqs.json",
+      "role": "evidence",
+      "sha256": "db303fee37469f54557250ad67891f5df4f76c519f45e757b52a874350fd43b8",
+      "size": 6971
+    },
+    {
+      "path": "evidence/2CzPN_rigid3_modegrad.json",
+      "role": "evidence",
+      "sha256": "b1cae0f2578023837c954f29ca8c1c3c16ffad23f8d6da259aaed29b3a12e115",
+      "size": 10512
+    },
+    {
+      "path": "evidence/band_summary.json",
+      "role": "evidence",
+      "sha256": "3d20c1bc0e2d1fc6aebb2e09780528085d522a6877858d9940ced790c216016f",
+      "size": 1388
+    },
+    {
+      "path": "inputs/2CzPN_4.xyz",
+      "role": "data",
+      "sha256": "c256f257316d96838de955d35323216eeb66839a0b22d7c136ce4f7900221b2e",
+      "size": 1465
+    },
+    {
+      "path": "inputs/2CzPN_6.xyz",
+      "role": "data",
+      "sha256": "7a2bc29ef959006b534defee71b5f1b5f2d0aa1eabfa0b91501d26eef2c4eb01",
+      "size": 1421
+    },
+    {
+      "path": "inputs/2CzPN_rigid3.xyz",
+      "role": "data",
+      "sha256": "3621a5cf25a977d4820bc948dcb907e9550a4d2a19394a1573001d9da1e3effd",
+      "size": 3225
+    },
+    {
+      "path": "phonons/bench_hessian.py",
+      "role": "procedure",
+      "sha256": "867e41d51ca1895f9f93baebf43315b979d4b138905d9d45fb0387647dad733f",
+      "size": 2202
+    },
+    {
+      "path": "phonons/esgrad_run.py",
+      "role": "procedure",
+      "sha256": "b2da4f7d2c4f0558a5d1f65d0b2659db45e09dfb4b77a6e275c3b92c94378a5d",
+      "size": 3297
+    },
+    {
+      "path": "phonons/mode_grad.py",
+      "role": "procedure",
+      "sha256": "21f1c0d26af21361a76ca42450f7fd9e4e3a0fa2a983f4d141401c6355e83950",
+      "size": 5156
+    },
+    {
+      "path": "tests/test_coupling.py",
+      "role": "test",
+      "sha256": "77a010782cab9e53858a621b928ac670ade2b7a62523828f71b4e1408e2f570c",
+      "size": 1383
+    },
+    {
+      "path": "SUMMARY.md",
+      "role": "summary",
+      "sha256": "b0ef78854bcb0f515e6ba516fa66c43032caf5b0f901a294d042534a218febcf",
+      "size": 8960
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "reviewer": "william-dawson",
+    "approved_at": "2026-11-04T11:33:55.654937+00:00",
+    "digest": "f4e2d929288cb1d7d1bca4a6128821bb2a3c4d9488a8176a6d231ae4d2a9a755"
+  }
+}
