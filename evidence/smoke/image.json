@@ -1,0 +1,67 @@
+{
+  "Id": "sha256:36105140f38f6004b80417cd6346017c0fd3eed5fa54a7e0cb55d65e871e2c22",
+  "RepoDigests": [
+    "bigdft/runtime@sha256:6f16f65f5b33ffe83e53d3c228c21a1e8eb97d0b426f4fad0c805d0bc0540336"
+  ],
+  "Created": "2021-10-21T14:32:48.375097644Z",
+  "Architecture": "amd64",
+  "Os": "linux",
+  "Config": {
+    "Hostname": "",
+    "Domainname": "",
+    "User": "bigdft",
+    "AttachStdin": false,
+    "AttachStdout": false,
+    "AttachStderr": false,
+    "ExposedPorts": {
+      "8888/tcp": {}
+    },
+    "Tty": false,
+    "OpenStdin": false,
+    "StdinOnce": false,
+    "Env": [
+      "PATH=/usr/local/mpi/bin:/usr/local/bigdft/bin:/usr/local/anaconda/bin:/usr/local/mpi/bin:/usr/local/anaconda/bin/:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "NVARCH=x86_64",
+      "NVIDIA_REQUIRE_CUDA=cuda>=11.4 brand=tesla,driver>=418,driver<419 brand=tesla,driver>=440,driver<441 driver>=450",
+      "NV_CUDA_CUDART_VERSION=11.4.43-1",
+      "NV_CUDA_COMPAT_PACKAGE=cuda-compat-11-4",
+      "NV_ML_REPO_ENABLED=1",
+      "NV_ML_REPO_URL=https://developer.download.nvidia.com/compute/machine-learning/repos/ubuntu2004/x86_64",
+      "CUDA_VERSION=11.4.0",
+      "LD_LIBRARY_PATH=/usr/local/mpi/lib:/usr/local/mpi/lib64:/usr/local/bigdft/lib:/usr/local/anaconda/lib:/usr/local/mpi/lib:/usr/local/anaconda/lib/:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+      "NVIDIA_VISIBLE_DEVICES=all",
+      "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+      "LIBRARY_PATH=/usr/local/anaconda/lib:/usr/local/anaconda:",
+      "DEBIAN_FRONTEND=noninteractive",
+      "OMPI_MCA_btl_openib_cuda_async_recv=false",
+      "OMPI_MCA_btl_vader_single_copy_mechanism=none",
+      "OMPI_MCA_hwloc_base_binding_policy=none",
+      "OMPI_MCA_mpi_leave_pinned=true",
+      "OMPI_MCA_opal_warn_on_missing_libcuda=false",
+      "OMPI_MCA_rmaps_base_mapping_policy=slot",
+      "OMPI_MCA_rmaps_base_oversubscribe=true",
+      "XDG_CACHE_HOME=/home/bigdft/.cache/",
+      "MKLROOT=/usr/local/anaconda",
+      "CPATH=/usr/local/anaconda/include:",
+      "PKG_CONFIG_PATH=/usr/local/bigdft/lib/pkgconfig:/usr/local/anaconda/lib/pkgconfig:",
+      "BIGDFT_ROOT=/usr/local/bigdft/bin",
+      "CHESS_ROOT=/usr/local/bigdft/bin",
+      "GI_TYPELIB_PATH=/usr/local/bigdft/lib/girepository-1.0:",
+      "PYTHONPATH=/usr/local/bigdft/lib/python3.6/site-packages:/usr/local/bigdft/lib/python3.7/site-packages::/usr/local/bigdft/lib/python3.8/site-packages:"
+    ],
+    "Cmd": [
+      "/bin/sh",
+      "-c",
+      "jupyter-notebook --ip=0.0.0.0 --allow-root --NotebookApp.token=bigdft --no-browser"
+    ],
+    "ArgsEscaped": true,
+    "Image": "",
+    "Volumes": null,
+    "WorkingDir": "",
+    "Entrypoint": null,
+    "OnBuild": null,
+    "Labels": {
+      "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>"
+    }
+  }
+}

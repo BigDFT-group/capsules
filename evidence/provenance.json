@@ -1,0 +1,12 @@
+{
+  "suite_commit": "1c8818b8b65eab0068091cd90de168ab5afe1f40",
+  "tracked_changes": [
+    ".gitignore",
+    "bigdft/src/geopt/constraints.f90",
+    "bigdft/utils/scripts/create-DNA-shell.yaml"
+  ],
+  "bigdft_subrepo": "; DO NOT EDIT (unless you know what you are doing)\n;\n; This subdirectory is a git \"subrepo\", and this file is maintained by the\n; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme\n;\n[subrepo]\n\tremote = ../BigDFT-repositories/bigdft\n\tbranch = devel\n\tcommit = 66dbb1b3738f86063ffb631eea14adc651301d6c\n\tmethod = merge\n\tcmdver = 0.4.0\n\tparent = c05648776755dfc1f6fbdd93da399a6a614798a2\n",
+  "configure_version_declaration": "AC_INIT([BigDFT - DFT over wavelets],m4_esyscmd([config/m4/git-version-gen .tarball-version 1.9.5]),[Damien.Caliste@cea.fr],[bigdft])",
+  "containerxp_commit": "8935821fe8b9b68e5439a0243c66880830baf771",
+  "image_provenance": "<entry configure-hash=\"98e45f178424293c97eacb7889b26c72\" installed=\"2021-10-21T14:11:45Z\" package=\"bigdft\" version=\"1.9.1-d41d8cd98f00b204e9800998ecf8427e\" />\nprefix=/usr/local/bigdft\nexec_prefix=${prefix}\nlibdir=${exec_prefix}/lib\nincludedir=${prefix}/include\nlinalglibs=-L/usr/local/anaconda//lib/intel64 -L/usr/local/anaconda//lib/ -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl\nplugin=mpif90 -shared -fPIC -I${includedir} -o lib<your_plugin>.so <your_plugin_sources>\n\nName: libbigdft\nDescription: Library for DFT calculation over wavelets.\nRequires: psolver futile\nVersion: 1.9.1\nLibs: -L${libdir} -lbigdft-1 \nCflags: -I${includedir}\n1000 770 /usr/local/anaconda/lib\n"
+}

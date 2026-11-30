@@ -1,0 +1,11 @@
+{
+  "image_id": "sha256:36105140f38f6004b80417cd6346017c0fd3eed5fa54a7e0cb55d65e871e2c22",
+  "repo_digests": [
+    "bigdft/runtime@sha256:6f16f65f5b33ffe83e53d3c228c21a1e8eb97d0b426f4fad0c805d0bc0540336"
+  ],
+  "returncode": 127,
+  "energy_hartree": null,
+  "gradient_norm": null,
+  "passed": false,
+  "workdir": "/workspace/Sync/gitprojects/BigDFT/capsules/bigdft-runtime/source/evidence/smoke"
+}

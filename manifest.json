@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "origin": {
+    "backend": "local-json",
+    "description": "Curated BigDFT Docker runtime investigation"
+  },
+  "goal": {
+    "objective": "Employ BigDFT from a Docker runtime, reproduce a smoke test, assess source alignment, and scope a future build capsule",
+    "tags": [
+      "bigdft-runtime"
+    ]
+  },
+  "records": [
+    {
+      "id": "alignment",
+      "kind": "result",
+      "status": "verified",
+      "content": "Historical runtime reports 1.9.1 and was created in 2021; it is not synchronized with the current 2026 checkout. Exact source commit is unavailable.",
+      "tags": [
+        "bigdft-runtime"
+      ],
+      "references": [],
+      "evidence": [
+        "observations"
+      ],
+      "artifacts": [
+        "ASSESSMENT.md",
+        "evidence/provenance.json"
+      ],
+      "provenance": [
+        "session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "next-build",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Prepare a separate capsule for pinned current-source runtime image creation, component provenance, and smoke/MPI validation.",
+      "tags": [
+        "bigdft-runtime"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "RECEIVING.md"
+      ],
+      "provenance": [
+        "session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "observations",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Recorded real Docker smoke failure and corrected passing run, image metadata, source provenance, and RemoteManager-emitted source.",
+      "tags": [
+        "bigdft-runtime"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/provenance.json",
+        "evidence/serialized_smoke.py",
+        "evidence/smoke/input.yaml",
+        "evidence/smoke/image.json",
+        "evidence/smoke/stdout.txt",
+        "evidence/smoke/stderr.txt",
+        "evidence/smoke/result.json",
+        "evidence/smoke-fixed/input.yaml",
+        "evidence/smoke-fixed/image.json",
+        "evidence/smoke-fixed/stdout.txt",
+        "evidence/smoke-fixed/stderr.txt",
+        "evidence/smoke-fixed/log.yaml",
+        "evidence/smoke-fixed/result.json"
+      ],
+      "provenance": [
+        "session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "usage",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "Run a CPU H2 smoke test using the pinned historical Docker runtime; include supplementary library group 1000.",
+      "tags": [
+        "bigdft-runtime"
+      ],
+      "references": [],
+      "evidence": [
+        "observations"
+      ],
+      "artifacts": [
+        "runtime_smoke.py",
+        "function-registry.yaml",
+        "RECEIVING.md",
+        "ASSESSMENT.md",
+        "evidence/provenance.json",
+        "evidence/serialized_smoke.py",
+        "evidence/smoke/input.yaml",
+        "evidence/smoke/image.json",
+        "evidence/smoke/stdout.txt",
+        "evidence/smoke/stderr.txt",
+        "evidence/smoke/result.json",
+        "evidence/smoke-fixed/input.yaml",
+        "evidence/smoke-fixed/image.json",
+        "evidence/smoke-fixed/stdout.txt",
+        "evidence/smoke-fixed/stderr.txt",
+        "evidence/smoke-fixed/log.yaml",
+        "evidence/smoke-fixed/result.json"
+      ],
+      "provenance": [
+        "session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "session",
+      "uri": "urn:bigdft:runtime:2026-10-19",
+      "description": "Observed Docker execution and local source inspection; agent-reviewed, no human review claimed"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.9,<4",
+    "packages": []
+  },
+  "inventory": [
+    {
+      "path": "ASSESSMENT.md",
+      "role": "instructions",
+      "sha256": "4396803575e758ea4c957f2f0b297535cef312df9c6d198517438e05797e62ab",
+      "size": 2223
+    },
+    {
+      "path": "RECEIVING.md",
+      "role": "instructions",
+      "sha256": "82d3a310a0aa66098f9c7523b5efe546cdc236481f8770fd62b67bf07d673945",
+      "size": 4776
+    },
+    {
+      "path": "evidence/provenance.json",
+      "role": "evidence",
+      "sha256": "5edb2d22c0e3718f731a422be37bf5c3b984d1b822b388d781bc346a1e28a9fa",
+      "size": 1652
+    },
+    {
+      "path": "evidence/serialized_smoke.py",
+      "role": "evidence",
+      "sha256": "773e1ffa16b59187f9ca22a0fc9fc587a7b90b36150f0119f257f3c0100c1ad7",
+      "size": 2496
+    },
+    {
+      "path": "evidence/smoke-fixed/image.json",
+      "role": "evidence",
+      "sha256": "4a043450a5db1a17feb7219e409640081c19978739d5f1ec881e75a93f1c2ee2",
+      "size": 2848
+    },
+    {
+      "path": "evidence/smoke-fixed/input.yaml",
+      "role": "evidence",
+      "sha256": "a55a52d58cbd357bb16794d2dc5b66c651ffdca08f07a5455c8e064daee9efbd",
+      "size": 166
+    },
+    {
+      "path": "evidence/smoke-fixed/log.yaml",
+      "role": "evidence",
+      "sha256": "9a3bf84bad734de024448dc44216bf8d063a853c16a9f157800267995e92a280",
+      "size": 48876
+    },
+    {
+      "path": "evidence/smoke-fixed/result.json",
+      "role": "evidence",
+      "sha256": "5ebac2769ec3381b8db7315b89a3e8bb3309d9999299713c0ba44db4c885e1c0",
+      "size": 444
+    },
+    {
+      "path": "evidence/smoke-fixed/stderr.txt",
+      "role": "evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "evidence/smoke-fixed/stdout.txt",
+      "role": "evidence",
+      "sha256": "c4eebcde56457704227626c2fa6e8611bc00dda45723c0937e8c013311e73c3c",
+      "size": 64
+    },
+    {
+      "path": "evidence/smoke/image.json",
+      "role": "evidence",
+      "sha256": "4a043450a5db1a17feb7219e409640081c19978739d5f1ec881e75a93f1c2ee2",
+      "size": 2848
+    },
+    {
+      "path": "evidence/smoke/input.yaml",
+      "role": "evidence",
+      "sha256": "a55a52d58cbd357bb16794d2dc5b66c651ffdca08f07a5455c8e064daee9efbd",
+      "size": 166
+    },
+    {
+      "path": "evidence/smoke/result.json",
+      "role": "evidence",
+      "sha256": "a21cf5c67cb91435a6ff86e1a8642f08f6641cc28bb02cc4e433086bcb7bae8c",
+      "size": 398
+    },
+    {
+      "path": "evidence/smoke/stderr.txt",
+      "role": "evidence",
+      "sha256": "f1da85400a8335f99c320be8482cd6507719728c663f19e8ec55f3c041a7de4e",
+      "size": 125
+    },
+    {
+      "path": "evidence/smoke/stdout.txt",
+      "role": "evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "function-registry.yaml",
+      "role": "instructions",
+      "sha256": "2b403fed3fca77820ae0d5e7a77df4019ca616180b6f21c2905146b62ee67381",
+      "size": 205
+    },
+    {
+      "path": "runtime_smoke.py",
+      "role": "procedure",
+      "sha256": "4284aeb4e9364e19f60a044ee2e2303eb25bd86647fe7dca374de35eeef91307",
+      "size": 2922
+    },
+    {
+      "path": "SUMMARY.md",
+      "role": "summary",
+      "sha256": "7f62da89d5a542cfa9eb8d287f2b66ed7fe88ca858903799f29c0433f089b578",
+      "size": 1696
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "reviewer": "codex-agent (automated review; no human review)",
+    "approved_at": "2026-10-19T12:07:07.698507+00:00",
+    "digest": "a84ed4e93072e472168750cabd27881bf1824df365d0020e038786759bb88d08"
+  }
+}

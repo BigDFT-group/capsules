@@ -1,0 +1,6 @@
+functions:
+  bigdft_runtime_smoke:
+    source_file: runtime_smoke.py
+    function: bigdft_runtime_smoke
+    description: Run a small CPU H2 calculation in an already pulled Docker image.
+    file_args: []
