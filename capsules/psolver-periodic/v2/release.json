@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:5df2b251670a20e6f074ab01f042984ca8494df467582d06e211ead39a89ac59",
+  "git_commit": "c6bf04bb75df4851c067af3fde48a368a65c5d19",
+  "git_ref": "refs/heads/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "93e4793347ee922a520dcacc1789426e382d3084cd7c1ce1249c887225a05bda",
+    "capsule.bundle": "6554f5811982aca066513a743a79cc3212d348218c9670adde56c6bc77a2404a"
+  }
+}

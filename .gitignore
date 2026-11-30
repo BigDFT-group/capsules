@@ -1,0 +1,5 @@
+# Capsule archives live next to their review files but are distributed as
+# release assets, not through Git. tools/catalog.py fetch restores them.
+capsules/**/*.zip
+*.part
+__pycache__/

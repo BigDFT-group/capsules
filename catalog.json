@@ -1,0 +1,235 @@
+{
+  "catalog_version": "0.1",
+  "capsules": [
+    {
+      "name": "2czpn-vibronic",
+      "kind": "research",
+      "title": "2CzPN exciton-phonon (vibronic) coupling, T-CDFT campaign (W. Dawson)",
+      "tags": [
+        "tcdft",
+        "2czpn",
+        "vibronic",
+        "exciton-phonon"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "2czpn-vibronic/v1",
+          "capsule_id": "sha256:f4e2d929288cb1d7d1bca4a6128821bb2a3c4d9488a8176a6d231ae4d2a9a755",
+          "schema_version": "1.0",
+          "parent": null,
+          "requires": [],
+          "records": 26,
+          "review": {
+            "reviewer": "william-dawson",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/2czpn-vibronic/v1/release.zip",
+            "sha256": "86f2176ddea912b5d5da37bd75f1c1f2c480ddd9ddeb6d4bf4a34e49e662a411",
+            "size": 90139,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/main",
+            "git_commit": "0ed315fc66625a642d6733c2ac15bf098422ddfd"
+          },
+          "source": "CapsuleMaker examples/2czpn-vibronic/work/2czpn-vibronic-release.zip; original snapshot sha256 38c0fcdc..."
+        }
+      ]
+    },
+    {
+      "name": "bigdft-runtime",
+      "kind": "focused",
+      "title": "BigDFT from the Docker runtime: smoke test, source alignment, scope of a build capsule",
+      "tags": [
+        "bigdft-runtime"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "bigdft-runtime/v1",
+          "capsule_id": "sha256:a84ed4e93072e472168750cabd27881bf1824df365d0020e038786759bb88d08",
+          "schema_version": "1.0",
+          "parent": null,
+          "requires": [],
+          "records": 4,
+          "review": {
+            "reviewer": "codex-agent (automated review; no human review)",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "capsule-zip",
+            "path": "capsules/bigdft-runtime/v1/capsule.zip",
+            "sha256": "677ed2755dd6b56164df7d791897105c0e332bd27b88113618917ae3d23db350",
+            "size": 28350,
+            "url": null
+          },
+          "release": null,
+          "source": "BigDFT repo, capsules/bigdft-runtime/bigdft-runtime.zip (untracked there)"
+        }
+      ]
+    },
+    {
+      "name": "osi2026-6a-portability-claude",
+      "kind": "research",
+      "title": "Portability check of 6a C1 by Claude: reproduce thioxanthone PBE energies with another BigDFT build",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "osi2026-6a-portability-claude/v1",
+          "capsule_id": "sha256:581c0541a0b4192017ef39fba8c603124a7b98f8ea059e27708cfd8b4eceaa4b",
+          "schema_version": "1.1",
+          "parent": {
+            "capsule_id": "sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661",
+            "ref": "osi2026-6a-triplet@v1"
+          },
+          "requires": [],
+          "records": 81,
+          "review": {
+            "reviewer": "LiiiiTx",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "capsule-zip",
+            "path": "capsules/osi2026-6a-portability-claude/v1/capsule.zip",
+            "sha256": "ce035b2213528091284138740cf3b317a481f8abf586dc090ab2cdff73003f00",
+            "size": 1481737,
+            "url": null
+          },
+          "release": null,
+          "source": "CapsuleMaker Open-Scientific-Intelligence-Hackathon-2026/knowledge-capsule-artefacts-claude-opus-5.5/phase-1-portability/C1-portability-check-claude.zip"
+        }
+      ]
+    },
+    {
+      "name": "osi2026-6a-triplet",
+      "kind": "research",
+      "title": "Triplet energy of photocatalytic tetrapeptide 6a with BigDFT Delta-SCF (OSI 2026 hackathon C1)",
+      "tags": [
+        "6a-triplet",
+        "6a-structures"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "osi2026-6a-triplet/v1",
+          "capsule_id": "sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661",
+          "schema_version": "1.0",
+          "parent": null,
+          "requires": [],
+          "records": 63,
+          "review": {
+            "reviewer": "LiiiiTx",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "capsule-zip",
+            "path": "capsules/osi2026-6a-triplet/v1/capsule.zip",
+            "sha256": "3efb8a306f7d77513469ff4693098f5dec67a05e650b9b58962010888ed55025",
+            "size": 1187035,
+            "url": null
+          },
+          "release": null,
+          "source": "CapsuleMaker Open-Scientific-Intelligence-Hackathon-2026/*/utils/C1.zip (identical copies)"
+        },
+        {
+          "version": "v2",
+          "tag": "osi2026-6a-triplet/v2",
+          "capsule_id": "sha256:ce9da541c5bfa2f0d76f12af85abdb01f7b68cddef6a288357f64e97d13f5ee0",
+          "schema_version": "1.1",
+          "parent": {
+            "capsule_id": "sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661",
+            "ref": "osi2026-6a-triplet@v1"
+          },
+          "requires": [],
+          "records": 88,
+          "review": {
+            "reviewer": "LiiiiTx",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "capsule-zip",
+            "path": "capsules/osi2026-6a-triplet/v2/capsule.zip",
+            "sha256": "97ade5e606a55dd3a970a40ef2b29d22011c8f5903a309aafef8e0c1321b65f3",
+            "size": 1286452,
+            "url": null
+          },
+          "release": null,
+          "source": "exported from CapsuleMaker Open-Scientific-Intelligence-Hackathon-2026/knowledge-capsule-artefacts-claude-opus-5.5/phase-2-growth/capsule-C2/C2"
+        }
+      ]
+    },
+    {
+      "name": "psolver-periodic",
+      "kind": "demo",
+      "title": "Poisson convergence (C1, deterministic demo)",
+      "tags": [
+        "convergence"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "psolver-periodic/v1",
+          "capsule_id": "sha256:9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672",
+          "schema_version": "1.0",
+          "parent": null,
+          "requires": [],
+          "records": 7,
+          "review": {
+            "reviewer": "deterministic-fixture-review",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/psolver-periodic/v1/release.zip",
+            "sha256": "7d3c261184581e6cac90943270974659c4c4602ac990142bb79a57d33f5e9197",
+            "size": 12971,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/main",
+            "git_commit": "468df4a07d136930eb19f8f8d86315d680bbce87"
+          },
+          "source": "CapsuleMaker docs/capsules/psolver-periodic-v1/C1-release.zip"
+        },
+        {
+          "version": "v2",
+          "tag": "psolver-periodic/v2",
+          "capsule_id": "sha256:5df2b251670a20e6f074ab01f042984ca8494df467582d06e211ead39a89ac59",
+          "schema_version": "1.1",
+          "parent": {
+            "capsule_id": "sha256:9372ffc241642b89e2b41060a1d4eee8af50c260d21d5582ddde1dba98401672",
+            "ref": "psolver-periodic@v1"
+          },
+          "requires": [],
+          "records": 15,
+          "review": {
+            "reviewer": "deterministic-fixture-review",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/psolver-periodic/v2/release.zip",
+            "sha256": "d6ee4a3c05cdb1296b1c8cbbefaa38428a4c95d48a4b9a62b988578148e9be6b",
+            "size": 42277,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/main",
+            "git_commit": "c6bf04bb75df4851c067af3fde48a368a65c5d19"
+          },
+          "source": "CapsuleMaker docs/capsules/psolver-periodic-v1/C2-release.zip"
+        }
+      ]
+    }
+  ]
+}
