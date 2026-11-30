@@ -1,14 +1,14 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
+  "capsule_id": "sha256:ce9da541c5bfa2f0d76f12af85abdb01f7b68cddef6a288357f64e97d13f5ee0",
   "origin": {
     "backend": "local-json",
-    "description": "Curated by the agent from primary sources: the Paper2Agent paper skill, the project's 6a structure files and the session b8d95464 transcript; records tagged by provenance class [PAPER]/[TOOL]/[RESEARCHER]/[AI]"
+    "description": "Curated by the agent from this session's TSUBAME4.0 Phase 2 runs (logs, dry runs, job record) and the researcher's decisions of 2026-10-22; provenance classes [TOOL]/[RESEARCHER]/[AI]"
   },
   "goal": {
-    "objective": "Reproduce the experimental triplet energy E_T = 269 kJ/mol of photocatalytic tetrapeptide 6a (Irle et al., Nature Synthesis 2026) with BigDFT Delta-SCF, starting from the Paper2Agent paper skill and NMR-consistent 6a structures; Phase 0 (setup, dry-run-validated inputs) and Phase 1 (thioxanthone PBE/PBE0 calibration) are done, the 6a phases are next.",
+    "objective": "Phase 2 of reproducing E_T(6a) = 269 kJ/mol with BigDFT Delta-SCF on TSUBAME4.0: grid-converged PBE vertical gap, converged T1 SCF protocol, constrained (thioxanthone-only) PBE adiabatic E_T; PBE0 single points queued as the next step",
     "tags": [
-      "6a-triplet",
-      "6a-structures"
+      "6a-phase2"
     ]
   },
   "records": [
@@ -39,6 +39,30 @@
       "contradicts": [],
       "sensitive": false,
       "claim_key": "tx-indices"
+    },
+    {
+      "id": "cor-p2-t1-scf",
+      "kind": "correction",
+      "status": "verified",
+      "content": "[TOOL] 6a T1 needs dft itermax 200 and nrepmax 5: all 12 T1 reruns converged below 1e-5 after 490-560 SCF iterations (15 min to 1 h 37 min on 20 MPI x 4 OMP), magnetisation 2.000. All later T1 inputs carry these settings.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [
+        "phase2/inputs/01_t1_scf_rerun.yaml"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [
+        "fail-p2-t1-itermax"
+      ],
+      "contradicts": [],
+      "sensitive": false
     },
     {
       "id": "cor-strain",
@@ -108,6 +132,76 @@
       "artifacts": [],
       "provenance": [
         "session-curation"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ctx-p2-disk",
+      "kind": "context",
+      "status": "verified",
+      "content": "[TOOL] TSUBAME storage: /work counts against the 125 GB home quota; output: {orbitals: binary} writes 6-12 GB per 6a state, about two thirds of it atomic-orbital files not needed for restarts. Superfluous files were moved to a group disk; plan disk before chaining wavefunction restarts.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ctx-p2-request",
+      "kind": "context",
+      "status": "verified",
+      "content": "[RESEARCHER, 2026-10-22] Phase 2 request: run the 24 dry-run-validated PBE grid-convergence inputs on 6a S1 (S0 and T1), then PBE0 single points on 6a, and compare with the endorsed 2.79 +/- 0.15 eV; run the calculations on TSUBAME4.0. Later: keep the jobs running as they are and capsulize the Phase 2 state.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "dec-criteria-ok",
+        "res-dryrun"
+      ],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "researcher-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ctx-p2-tsubame",
+      "kind": "context",
+      "status": "verified",
+      "content": "[TOOL] Phase 2 ran on TSUBAME4.0 (AMD EPYC 9654 nodes, Altair Grid Engine, 24 h job limit) with a user-built BigDFT (libbigdft 1.9.5, PSolver 1.10, futile 1.9, CHESS 0.2.4, libxc 4.3.4; GCC + OpenMPI 5.0.7), identical library versions to ctx-env; PyBigDFT 1.9.6 in conda. Modules cuda/12.8.0, openmpi/5.0.7-gcc, intel/2025.0.0, UCX LD_PRELOAD, OMPI_MCA_coll=^hcoll (scripts/bigdft_env.sh). Launch: mpirun -np N --map-by slot:PE=OMP (fail-srun lesson). PBE runs: cpu_80 (80 cores, 184 GB) as 20 MPI x 4 OMP; PBE0: node_f (192 cores, 768 GB) as 24 MPI x 8 OMP. GPUs unused.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "ctx-env",
+        "fail-srun"
+      ],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [
+        "phase2/scripts/bigdft_env.sh",
+        "phase2/evidence/run_record.md"
+      ],
+      "provenance": [
+        "session-phase2",
+        "tsubame4-runs"
       ],
       "supersedes": [],
       "contradicts": [],
@@ -362,6 +456,76 @@
       "sensitive": false
     },
     {
+      "id": "dec-p2-geopt-constrained",
+      "kind": "decision",
+      "status": "verified",
+      "content": "[RESEARCHER, 2026-10-22] Switch the main path to option A: relax only the thioxanthone (0-based atoms 28-42 plus its 7 H, 70-76; C2 ring position bonded to pTxa C-beta 27) with the other 55 atoms frozen at S1, in both S0 and T1; keep the free runs as a sensitivity check. Reasons discussed: dec-select warns that free DFT relaxation leaves the NMR conformation, and E_T is measured in a 77 K glass. The free T1 run was later cancelled at the researcher's request.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "dec-select",
+        "res-s3",
+        "cor-index"
+      ],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "researcher-phase2"
+      ],
+      "supersedes": [
+        "dec-p2-geopt-free"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-p2-geopt-free",
+      "kind": "decision",
+      "status": "superseded",
+      "content": "[RESEARCHER, 2026-10-22] For the adiabatic E_T, optimise 6a S0 and T1 with fully free PBE geometry optimisations from S1 (chosen over a backbone-constrained or vertical-only approach).",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "researcher-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-p2-grid",
+      "kind": "decision",
+      "status": "verified",
+      "content": "[AI decision, evidence-backed] Use hgrid 0.35 bohr, rmult (6,9) for all 6a production runs. res-p2-grid shows the triplet gap converged to < 1 meV there, which also verifies the provisional thioxanthone grid of dec-tx-grid (same settings), so the calibration and 6a share one converged grid.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "res-p2-grid"
+      ],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [
+        "dec-tx-grid"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
       "id": "dec-psp",
       "kind": "decision",
       "status": "superseded",
@@ -519,7 +683,7 @@
     {
       "id": "dec-tx-grid",
       "kind": "decision",
-      "status": "unverified",
+      "status": "superseded",
       "content": "[AI choice] Thioxanthone geometry optimisations use hgrid 0.35 bohr and rmult (6, 9), chosen as a conservative grid before the 6a convergence study; it is to be checked against that study.",
       "tags": [
         "6a-triplet"
@@ -552,6 +716,101 @@
       "provenance": [
         "jbcs2010",
         "session-curation"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-p2-dryruns",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[TOOL] bigdft-tool memory-estimation results of all Phase 2 dry runs (54 entries).",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phase2/evidence/dryruns.json"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-p2-energies",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[TOOL] Condensed numbers from every Phase 2 BigDFT log (final energies, SCF iterations, gnrm, magnetisation, MPI/OMP, geopt forces) with each full log's SHA-256, plus the E_T summary and both grid-study tables; full logs in the external archive.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phase2/evidence/energies.json",
+        "phase2/evidence/summary.json",
+        "phase2/evidence/phase2_grid_pbe_50iter.json",
+        "phase2/evidence/phase2_grid_pbe_converged.json"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "external_artifacts": [
+        "phase2-results-logs-20261022"
+      ]
+    },
+    {
+      "id": "ev-p2-geometries",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[TOOL] Plain XYZ (A) of the PBE constrained S0/T1 minima and the free S0 minimum, extracted from the BigDFT final_*.yaml files by analysis/collect_evidence.py; same atom order as C1 bigdft/6a_S1.xyz.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phase2/geometries/6a_cgS0_pbe.xyz",
+        "phase2/geometries/6a_cgT1_pbe.xyz",
+        "phase2/geometries/6a_freeS0_pbe.xyz"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-p2-runs",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[TOOL] TSUBAME job record of Phase 2 (job IDs, resources, outcomes, cancellations) and the exact inputs of every stage.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "phase2/evidence/run_record.md",
+        "phase2/inputs/01_t1_scf_rerun.yaml",
+        "phase2/inputs/02_pbe_s1_wavefunctions.yaml",
+        "phase2/inputs/03_pbe0_s1_vertical.yaml",
+        "phase2/inputs/04_geopt_free.yaml",
+        "phase2/inputs/05_geopt_constrained.yaml",
+        "phase2/inputs/06_pbe_cg_wavefunctions.yaml",
+        "phase2/inputs/07_pbe0_cg.yaml"
+      ],
+      "provenance": [
+        "session-phase2"
       ],
       "supersedes": [],
       "contradicts": [],
@@ -740,6 +999,48 @@
       "sensitive": false
     },
     {
+      "id": "fail-p2-restart-displaced",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "[TOOL] Restarting from S1 wavefunctions at the constrained T1 minimum (max displacement 0.56 A) gives a poor guess (iteration 1: -337.7 Ha, gnrm 0.78), no better than an input guess. Hence stage 06 recomputes PBE wavefunctions at the exact target geometries before the PBE0 restart.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [
+        "phase2/scripts/restart_test3.sh"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-p2-t1-itermax",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "[TOOL] With BigDFT defaults (itermax 50, nrepmax 1) all 12 T1 single points at S1 stopped unconverged (gnrm 6.6e-5 to 1.5e-4 > gnrm_cv 1e-5) while S0 converged in 23-25 iterations. The resulting vertical gap 2.547 eV was 35 meV too high; T1 energies were still falling by up to 37 meV.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
       "id": "fail-pbe0-oom",
       "kind": "failed_attempt",
       "status": "verified",
@@ -828,6 +1129,28 @@
       ],
       "provenance": [
         "session-structures"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hyp-p2-t1-frontier",
+      "kind": "hypothesis",
+      "status": "hypothesis",
+      "content": "[AI interpretation] Slow T1 convergence: the highest occupied spin-down levels are closely spaced (-0.192, -0.201, -0.202, -0.209 Ha in the first T1 run), probably peptide amide/carbonyl lone pairs that PBE places near the thioxanthone levels, so the triplet hole can move between them. Not yet tested by spin-density or orbital analysis.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "q-t1-character"
+      ],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
       ],
       "supersedes": [],
       "contradicts": [],
@@ -945,6 +1268,89 @@
       "sensitive": false
     },
     {
+      "id": "proc-p2-restart",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "[TOOL] Wavefunction restart: write with output: {orbitals: binary}, then copy the whole data-<src> directory (glr.dat, wavefunction.yaml, wavefunction-*.bin) to data-<name> and set dft inputpsiid: 2. At an unchanged geometry the restart converges in 2 iterations to the same energy (2e-9 Ha). Copying only the wavefunction files fails (glr.dat missing). Atomic-orbital files are not needed.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [
+        "phase2/scripts/restart_test.sh",
+        "phase2/scripts/restart_test2.sh",
+        "phase2/scripts/run_array_rst.sh",
+        "phase2/scripts/run_array_rst2.sh",
+        "phase2/scripts/run_array_rst3.sh"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "proc-p2-workflow",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "[TOOL] Stage pipeline (phase2/inputs): 01 T1 reruns; 02 PBE at S1 writing wavefunctions; 03 PBE0 at S1 (restart from 02); 04 free SQNM geopt; 05 constrained SQNM geopt (Frozen: fxyz on 55 atoms, restart from 02); 06 PBE at the constrained minima writing wavefunctions; 07 PBE0 at the constrained minima (restart from 06). Geopt settings as the thioxanthone protocol (SQNM, 300 steps, betax 1.0, forcemax 2e-4, frac_fluct 1.0). Grid Engine array jobs via scripts/run_array*.sh; every input passes scripts/dryrun_dir.sh first; analysis/collect_evidence.py condenses logs into the evidence files; tests/test_phase2_evidence.py checks them.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "proc-inputs",
+        "dec-dryrun-first"
+      ],
+      "evidence": [
+        "ev-p2-runs",
+        "ev-p2-energies"
+      ],
+      "artifacts": [
+        "phase2/inputs/01_t1_scf_rerun.yaml",
+        "phase2/inputs/02_pbe_s1_wavefunctions.yaml",
+        "phase2/inputs/03_pbe0_s1_vertical.yaml",
+        "phase2/inputs/04_geopt_free.yaml",
+        "phase2/inputs/05_geopt_constrained.yaml",
+        "phase2/inputs/06_pbe_cg_wavefunctions.yaml",
+        "phase2/inputs/07_pbe0_cg.yaml",
+        "phase2/scripts/bigdft_env.sh",
+        "phase2/scripts/dryrun_dir.sh",
+        "phase2/scripts/memwatch.sh",
+        "phase2/scripts/restart_test.sh",
+        "phase2/scripts/restart_test2.sh",
+        "phase2/scripts/restart_test3.sh",
+        "phase2/scripts/run_array.sh",
+        "phase2/scripts/run_array_rst.sh",
+        "phase2/scripts/run_array_rst2.sh",
+        "phase2/scripts/run_array_rst3.sh",
+        "phase2/scripts/smoke_test.sh",
+        "phase2/scripts/lists/cgeopt.list",
+        "phase2/scripts/lists/geopt.list",
+        "phase2/scripts/lists/pbe0_s1.list",
+        "phase2/scripts/lists/pbe0c.list",
+        "phase2/scripts/lists/pbe0r.list",
+        "phase2/scripts/lists/phase2.list",
+        "phase2/scripts/lists/t1_v2.list",
+        "phase2/scripts/lists/wf.list",
+        "phase2/scripts/lists/wfcg.list",
+        "phase2/analysis/analyze_6a.py",
+        "phase2/analysis/summarize.py",
+        "phase2/analysis/collect_evidence.py",
+        "phase2/RECEIVING-PHASE2.md",
+        "tests/test_phase2_evidence.py"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
       "id": "q-complex",
       "kind": "question",
       "status": "unresolved",
@@ -1029,6 +1435,50 @@
       "artifacts": [],
       "provenance": [
         "session-curation"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-p2-absorption",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "PBE T1@cgS0 (vertical absorption partner, stage 06) and T1@cgT1 single point with wavefunctions were still running when C2 was made.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-p2-pbe0",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Next action and open criterion: PBE0 single points at the constrained minima (stage 07: S0@cgS0, T1@cgT1, T1@cgS0, S0@cgT1; job 9102503) and at S1 (stage 03; job 9100870) were queued, not finished, when C2 was made. The endorsed test is PBE0 adiabatic E(T1@cgT1) - E(S0@cgS0) within 2.79 +/- 0.15 eV. If PBE0 shifts 6a as it shifted thioxanthone (+0.25 eV), E_T would be near 2.6 eV, at the lower edge; this is an extrapolation, not a result.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "dec-criteria-ok",
+        "res-functional-effect",
+        "res-p2-pbe-adiabatic"
+      ],
+      "evidence": [
+        "ev-p2-runs"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
       ],
       "supersedes": [],
       "contradicts": [],
@@ -1307,6 +1757,169 @@
       "artifacts": [],
       "provenance": [
         "session-structures"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-cgeopt",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Constrained PBE minima (option A): S0 converged in 68 SQNM steps, T1 in 94 (Fmax 3.4e-4 and 3.8e-4 Ha/bohr, below the force noise 5.0e-4 and 8.9e-4; stop by frac_fluct, as in Phase 1). Only atoms 28-42 and 70-76 moved (max 0.29 A in S0, 0.56 A in T1). C34=O35 1.240 A (S0) and 1.288 A (T1), cf. thioxanthone 1.236 -> 1.287 A. Relaxation energies from S1: S0 -0.159 eV, T1 -0.318 eV (part of each is the GFN2 -> PBE geometry change).",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "res-tx-pbe"
+      ],
+      "evidence": [
+        "ev-p2-energies",
+        "ev-p2-geometries"
+      ],
+      "artifacts": [
+        "phase2/inputs/05_geopt_constrained.yaml",
+        "phase2/geometries/6a_cgS0_pbe.xyz",
+        "phase2/geometries/6a_cgT1_pbe.xyz"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-dryrun",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] dec-dryrun-first honoured on TSUBAME: bigdft-tool memory estimation passed for the 24 C1 Phase 2 inputs and for all 30 new inputs (stages 01-07, incl. the superseded cold-start PBE0 pair); 226 electrons each, no BigDFT error block. PBE0 inputs read as ixc -406 with only the expected 'PSP generated with a different XC' warning. Estimated peaks (16 processes) 0.85-4.4 GB per process; not valid for exact-exchange memory.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "dec-dryrun-first",
+        "res-dryrun",
+        "fail-pbe0-oom"
+      ],
+      "evidence": [
+        "ev-p2-dryruns"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-free-s0",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Free PBE S0 geopt from S1 converged in 86 steps (Fmax 3.3e-4) at -358.886769 Ha, 0.42 eV below the constrained S0 minimum: the unconstrained peptide relaxes away from the NMR-fitted conformation, as S3 did with GFN2-xTB.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "res-s3"
+      ],
+      "evidence": [
+        "ev-p2-energies",
+        "ev-p2-geometries"
+      ],
+      "artifacts": [
+        "phase2/inputs/04_geopt_free.yaml",
+        "phase2/geometries/6a_freeS0_pbe.xyz"
+      ],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-free-t1-partial",
+      "kind": "result",
+      "status": "unverified",
+      "content": "[TOOL] Free PBE T1 geopt was cancelled after ~108 steps (Fmax ~2e-3, not converged) at -358.800552 Ha; with the free S0 minimum this gives a provisional 2.346 eV, close to the constrained 2.353 eV, suggesting the peptide conformation affects E_T little. Not a converged result.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-grid",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] PBE vertical Delta-SCF gap of 6a at S1 (converged T1): 2.5114-2.5126 eV over hgrid 0.45/0.40/0.35/0.30 x rmult (5,8)/(6,9)/(7,10), a 1.2 meV spread; 2.5120 eV = 242.37 kJ/mol at hgrid 0.35, rmult (6,9), 0.4 meV from the finest grid. Absolute S0 energies change by 0.1 Ha over the same range; the gap does not.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-pbe-adiabatic",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] PBE adiabatic Delta-SCF E_T of 6a (constrained, option A) = E(T1@cgT1) - E(S0@cgS0) = 0.08648028 Ha = 2.3532 eV = 227.05 kJ/mol, 0.437 eV (41.9 kJ/mol) below 2.79 eV. PBE fails the endorsed window, as it failed the thioxanthone calibration (-0.39 eV); the PBE deficit for 6a (-0.44 eV) is similar.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [
+        "res-tx-calib-pbe",
+        "dec-criteria-ok",
+        "res-p2-cgeopt"
+      ],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-phase2"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-p2-pbe-vertical",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Other PBE levels (h0.35, r(6,9)): vertical gap at S1 2.5120 eV; vertical emission at cgT1 E(T1@cgT1) - E(S0@cgT1) = 2.2328 eV = 215.44 kJ/mol. S0 at cgS0 recomputed with an input guess reproduces the geopt energy to 8e-9 Ha.",
+      "tags": [
+        "6a-phase2"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-p2-energies"
+      ],
+      "artifacts": [
+        "phase2/inputs/06_pbe_cg_wavefunctions.yaml"
+      ],
+      "provenance": [
+        "session-phase2"
       ],
       "supersedes": [],
       "contradicts": [],
@@ -1659,6 +2272,11 @@
       "description": "Paper2Agent paper skill irle2026-tetrapeptide-photocatalysis-paper, commit bc704b2 (strict verify: reviewed_with_limitations); paper-only, no MCP server"
     },
     {
+      "id": "researcher-phase2",
+      "uri": "claude-code-session:e8098ac3-042d-4e3e-b262-6c20e3007ac3#researcher",
+      "description": "Researcher's instructions and decisions in the same session (Phase 2 scope, geometry strategy, job cancellations, capsulization)"
+    },
+    {
       "id": "researcher-request",
       "uri": "claude-code-session:e3e745d8-25c4-4f71-9ca9-1ce91da60329#request",
       "description": "Researcher's objective: build a capsule from the agentified paper, BigDFT skills and Capsule-Maker, and reproduce the experimental E_T = 269 kJ/mol of 6a with BigDFT; endorsements and the dry-run requirement given in the same session on 2026-10-20"
@@ -1669,6 +2287,11 @@
       "description": "Claude Code session (Claude Opus 5.5), 2026-10-20, that curated this capsule from the primary sources and re-derived energies, indices and hashes from the packaged files"
     },
     {
+      "id": "session-phase2",
+      "uri": "claude-code-session:e8098ac3-042d-4e3e-b262-6c20e3007ac3",
+      "description": "Claude Code session (Claude Opus 5.5), 2026-10-22, that resumed C1, ran Phase 2 on TSUBAME4.0 and curated these records"
+    },
+    {
       "id": "session-structures",
       "uri": "claude-code-session:b8d95464-d0d1-43eb-b855-93baccca4203",
       "description": "Claude Code session (Claude Opus 5.5), 2026-10-15 08:46-09:00 UTC, in which the 6a structures were built; tool-call IDs in evidence/run_log.md; transcript retained by the researcher, not packaged"
@@ -1677,6 +2300,11 @@
       "id": "si",
       "uri": "https://doi.org/10.1038/s44160-026-01173-7",
       "description": "Supplementary Information of the paper (general methods, S4 NMR, Table S1 restraints)"
+    },
+    {
+      "id": "tsubame4-runs",
+      "uri": "urn:capsule-6a:tsubame4:phase2-2026-10-22",
+      "description": "BigDFT runs on TSUBAME4.0, jobs 9098971-9102503; full logs in external artifact phase2-results-logs-20261022"
     }
   ],
   "dependencies": {
@@ -1694,8 +2322,8 @@
     {
       "path": "SUMMARY.md",
       "role": "summary",
-      "sha256": "be9215869cc70b8d5104cb861e6d47858e7e41f063072b6bebea51b0247b95d1",
-      "size": 29343
+      "sha256": "3869fea398867716b1d1b9634a4415164718bb85ec30521b350bc40e2d04c737",
+      "size": 41179
     },
     {
       "path": "bigdft/6a_S1.xyz",
@@ -2364,6 +2992,258 @@
       "size": 13453
     },
     {
+      "path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/SUMMARY.md",
+      "role": "summary",
+      "sha256": "be9215869cc70b8d5104cb861e6d47858e7e41f063072b6bebea51b0247b95d1",
+      "size": 29343
+    },
+    {
+      "path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/manifest.json",
+      "role": "data",
+      "sha256": "32b0a7a8ead91b597c854d1d1a6206f52327f51d0c12f2fc43f6362213dc6b16",
+      "size": 85492
+    },
+    {
+      "path": "phase2/RECEIVING-PHASE2.md",
+      "role": "instructions",
+      "sha256": "eef70defbea1df3e46190d9ee0d711014b6140915fcfadfbcafdfc674c70e91a",
+      "size": 2996
+    },
+    {
+      "path": "phase2/analysis/analyze_6a.py",
+      "role": "procedure",
+      "sha256": "a7e1be2c736ce56c76753acab8dc74cce37b88b16bd7561790c4dc7951908b36",
+      "size": 3302
+    },
+    {
+      "path": "phase2/analysis/collect_evidence.py",
+      "role": "procedure",
+      "sha256": "b0cb06da6891fa5c0a1b3abf2d7ec895fde96b0aa58ed4ed2b27c56aef7d80fe",
+      "size": 4351
+    },
+    {
+      "path": "phase2/analysis/summarize.py",
+      "role": "procedure",
+      "sha256": "97d68952cfb74222490f024b1c5e432c5077df83b4fa253c8c887f30db5c51a7",
+      "size": 3541
+    },
+    {
+      "path": "phase2/evidence/dryruns.json",
+      "role": "evidence",
+      "sha256": "0a940bcd15cb2197eb8375f176ff1089980845572cfaeefe869d42b2b077175a",
+      "size": 8137
+    },
+    {
+      "path": "phase2/evidence/energies.json",
+      "role": "evidence",
+      "sha256": "212a82c1c6eddee5fc67e097ac5b1d9e6291731849cf9fbc27836cd8c13355c7",
+      "size": 20401
+    },
+    {
+      "path": "phase2/evidence/phase2_grid_pbe_50iter.json",
+      "role": "evidence",
+      "sha256": "b19bcda0fd2abbd5902985ded7179853589b9d4687d9be60c940efd2a4021961",
+      "size": 12238
+    },
+    {
+      "path": "phase2/evidence/phase2_grid_pbe_converged.json",
+      "role": "evidence",
+      "sha256": "62af7c9977791c98aa30d92cc9048d0da098dfa96fc6283abc3ff84b713bbd68",
+      "size": 12237
+    },
+    {
+      "path": "phase2/evidence/run_record.md",
+      "role": "evidence",
+      "sha256": "5e29196ff80010b1be0b2810b770bf063d08f3c1f0deec87b7562bd326bf5a86",
+      "size": 2753
+    },
+    {
+      "path": "phase2/evidence/summary.json",
+      "role": "evidence",
+      "sha256": "cba21a37c069c43fd1798fb667083ab4a2d40be5b62142b9d9963ba7dcd68360",
+      "size": 1260
+    },
+    {
+      "path": "phase2/geometries/6a_cgS0_pbe.xyz",
+      "role": "data",
+      "sha256": "80a1c2c2d3a1890cb8170b27d6f804189af1dab39957d03604c94fddaa71ebe2",
+      "size": 3427
+    },
+    {
+      "path": "phase2/geometries/6a_cgT1_pbe.xyz",
+      "role": "data",
+      "sha256": "e925bbe6c1d9affbd614b962eb63fca5dde8e49e5d364e45a02e84d5c8efaaed",
+      "size": 3427
+    },
+    {
+      "path": "phase2/geometries/6a_freeS0_pbe.xyz",
+      "role": "data",
+      "sha256": "0dbf62141bc94a13cc4f2f27e95b4b7c8e5e0d42b7976f5ad9c2115836932efe",
+      "size": 4552
+    },
+    {
+      "path": "phase2/inputs/01_t1_scf_rerun.yaml",
+      "role": "data",
+      "sha256": "14743a3f32e0f2b6883c50ab17385608fb8fd4285ea7cd1d9f6d2c1794b49f58",
+      "size": 78206
+    },
+    {
+      "path": "phase2/inputs/02_pbe_s1_wavefunctions.yaml",
+      "role": "data",
+      "sha256": "47b5e94475058f222d11e654c7d8f6af892ce80c435e8fa37a51dae5931b346d",
+      "size": 13039
+    },
+    {
+      "path": "phase2/inputs/03_pbe0_s1_vertical.yaml",
+      "role": "data",
+      "sha256": "29b926eb52c188a823ebcb492e7d1a13b44d105681c5c404206ae335cb9a53e3",
+      "size": 13049
+    },
+    {
+      "path": "phase2/inputs/04_geopt_free.yaml",
+      "role": "data",
+      "sha256": "9a226aa5a207c9e727a6e6709010b97d19ebcdf124dd2565182cbbf15407adb1",
+      "size": 13153
+    },
+    {
+      "path": "phase2/inputs/05_geopt_constrained.yaml",
+      "role": "data",
+      "sha256": "30a0ef7f91d1f72c773666ab2c96a9b098d87353ad6cfc93325cc6fa27392e0a",
+      "size": 14947
+    },
+    {
+      "path": "phase2/inputs/06_pbe_cg_wavefunctions.yaml",
+      "role": "data",
+      "sha256": "8853428e2d3b2fcb2e61ea5c6150f999e014160b1224ced0b630ae05b85248b8",
+      "size": 28336
+    },
+    {
+      "path": "phase2/inputs/07_pbe0_cg.yaml",
+      "role": "data",
+      "sha256": "5734fe5dee6e27a114ca43548dc410eff9bd3db1951cbe768bc6f900b15da2bd",
+      "size": 28300
+    },
+    {
+      "path": "phase2/scripts/bigdft_env.sh",
+      "role": "procedure",
+      "sha256": "7964df020f95e7c160fd987215a6fcbfb8a9e79fa454a88a66a20bd59d526a57",
+      "size": 717
+    },
+    {
+      "path": "phase2/scripts/dryrun_dir.sh",
+      "role": "procedure",
+      "sha256": "b7392330cdc656317bc5b5910b0c024acc2f06c2c63e31add1d134718864d9c0",
+      "size": 625
+    },
+    {
+      "path": "phase2/scripts/lists/cgeopt.list",
+      "role": "data",
+      "sha256": "449216cb6e6d6edac8d6df85e9239e5f16243a473d14249d09976d6b325dbdde",
+      "size": 82
+    },
+    {
+      "path": "phase2/scripts/lists/geopt.list",
+      "role": "data",
+      "sha256": "398e18536df50ad0d3fb7e4118c3e7d0b96c3bd691be26caecbb023bee6ccb4f",
+      "size": 32
+    },
+    {
+      "path": "phase2/scripts/lists/pbe0_s1.list",
+      "role": "data",
+      "sha256": "7446c9412f3164b2247447a310001a9e90ad60612fa1e59792fe08c3ef88dd95",
+      "size": 50
+    },
+    {
+      "path": "phase2/scripts/lists/pbe0c.list",
+      "role": "data",
+      "sha256": "99368ec709fb1979605e86a21576352bd290c5a4ce13f827454b138aae6a4f7e",
+      "size": 212
+    },
+    {
+      "path": "phase2/scripts/lists/pbe0r.list",
+      "role": "data",
+      "sha256": "7446c9412f3164b2247447a310001a9e90ad60612fa1e59792fe08c3ef88dd95",
+      "size": 50
+    },
+    {
+      "path": "phase2/scripts/lists/phase2.list",
+      "role": "data",
+      "sha256": "ec944f83b2e2f6f7e08995cd37ac9ba81766f326b3565d09df74ef61d0a7a307",
+      "size": 584
+    },
+    {
+      "path": "phase2/scripts/lists/t1_v2.list",
+      "role": "data",
+      "sha256": "443ccc4e65d1ced305830c4e2df7e9dc601221e6de9b297541ca99a13dac98c7",
+      "size": 292
+    },
+    {
+      "path": "phase2/scripts/lists/wf.list",
+      "role": "data",
+      "sha256": "cfcf83a089697db7623008ebb4e3d6a7d43a33b88b6eef648bdf139d3fd27b05",
+      "size": 48
+    },
+    {
+      "path": "phase2/scripts/lists/wfcg.list",
+      "role": "data",
+      "sha256": "bdf420e7259a168b55f0e08aacfe4cc5b6fce994a8f19aae33928e0f816d4a48",
+      "size": 104
+    },
+    {
+      "path": "phase2/scripts/memwatch.sh",
+      "role": "procedure",
+      "sha256": "f10c801573d390d7e250787f86217044ca9abb8ed6805999d9e062501ed1b838",
+      "size": 290
+    },
+    {
+      "path": "phase2/scripts/restart_test.sh",
+      "role": "procedure",
+      "sha256": "9d081b8ce01a7629af9f82098ba12a218afe5604ce1f7d7e8b92f70714e53a26",
+      "size": 958
+    },
+    {
+      "path": "phase2/scripts/restart_test2.sh",
+      "role": "procedure",
+      "sha256": "398778573f521d21098061536a86b2de190e5056f3a6637147ff793a0a76600b",
+      "size": 660
+    },
+    {
+      "path": "phase2/scripts/restart_test3.sh",
+      "role": "procedure",
+      "sha256": "c2e569154a1cddbe569168e43c50228ad9d2813ce1cbed0ac5757b850a2fae47",
+      "size": 874
+    },
+    {
+      "path": "phase2/scripts/run_array.sh",
+      "role": "procedure",
+      "sha256": "69e80623743f19b7dad3e5b2d8476924e74989b776c15943fe0521bf0b04fb24",
+      "size": 1155
+    },
+    {
+      "path": "phase2/scripts/run_array_rst.sh",
+      "role": "procedure",
+      "sha256": "d7ec7f2a4e0ff424d9f941b55736f9620a68d0ffc5efd1c71127857cd94ed261",
+      "size": 1232
+    },
+    {
+      "path": "phase2/scripts/run_array_rst2.sh",
+      "role": "procedure",
+      "sha256": "28d12d36d086f494281e99f2c1c95232d5905069a2e87400e8ff0c5c9749cb51",
+      "size": 1186
+    },
+    {
+      "path": "phase2/scripts/run_array_rst3.sh",
+      "role": "procedure",
+      "sha256": "aa6f0cd928c869ebba13cf6e7bccb78890144ed7e4168f7790dd7d4f6584aeda",
+      "size": 1288
+    },
+    {
+      "path": "phase2/scripts/smoke_test.sh",
+      "role": "procedure",
+      "sha256": "ecb493df25acb0065a499f94381eb47acb53bb6b45532396de820d302b2d4dee",
+      "size": 1142
+    },
+    {
       "path": "procedures/analyze_phase1.py",
       "role": "procedure",
       "sha256": "7c8aa956cc8d59882dc65e24368d0db6bdcc8595618820524c38db4c5a03156b",
@@ -2466,6 +3346,12 @@
       "size": 2779
     },
     {
+      "path": "tests/test_phase2_evidence.py",
+      "role": "test",
+      "sha256": "65b8c11dd9f5760d9badc7b47d87fc19bbb204ce3cf931021cd6537bd5991b3e",
+      "size": 6450
+    },
+    {
       "path": "tests/test_structures.py",
       "role": "test",
       "sha256": "5f307d2a0f2d1abd0979aa21e27fca41d1444a578c00b7163771a4d9be29f50a",
@@ -2475,7 +3361,119 @@
   "conflicts": [],
   "review": {
     "reviewer": "LiiiiTx",
-    "approved_at": "2026-10-20T12:50:02.908754+00:00",
-    "digest": "e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661"
+    "approved_at": "2026-10-22T11:52:35.343328+00:00",
+    "digest": "ce9da541c5bfa2f0d76f12af85abdb01f7b68cddef6a288357f64e97d13f5ee0"
+  },
+  "external_artifacts": [
+    {
+      "id": "phase2-results-logs-20261022",
+      "uri": "file:phase2-results-logs-20261022.tar.gz",
+      "sha256": "bdfa980c45a3aee53d5bb33e620f48671b2020b5c0fef1dc2044eb22e36f1d85",
+      "size": 7602737,
+      "description": "Full Phase 2 BigDFT logs, dry-run outputs and job logs as of 2026-10-22 ~21:00 JST (wavefunction data directories excluded); snapshot taken while stages 03, 06 (T1) and 07 were unfinished",
+      "dependencies": [],
+      "required_for_reproduction": false
+    }
+  ],
+  "parent": {
+    "capsule_id": "sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661",
+    "manifest_sha256": "32b0a7a8ead91b597c854d1d1a6206f52327f51d0c12f2fc43f6362213dc6b16",
+    "manifest_path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/manifest.json",
+    "summary_path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/SUMMARY.md",
+    "inherited_record_ids": [
+      "cor-index",
+      "cor-strain",
+      "cor-turn",
+      "ctx-env",
+      "ctx-p2a",
+      "ctx-paper",
+      "ctx-phos-data",
+      "ctx-request",
+      "ctx-target",
+      "dec-bounds",
+      "dec-calibration",
+      "dec-calibration-ok",
+      "dec-criteria",
+      "dec-criteria-ok",
+      "dec-dryrun-first",
+      "dec-psp",
+      "dec-psp-ok",
+      "dec-rebuild",
+      "dec-select",
+      "dec-select-ok",
+      "dec-state",
+      "dec-tx-grid",
+      "ev-lit-tx",
+      "ev-paper",
+      "ev-phase1",
+      "ev-runlog",
+      "ev-structures",
+      "fail-dryrun-env",
+      "fail-hookean",
+      "fail-pbe0-oom",
+      "fail-psp-api",
+      "fail-srun",
+      "hyp-group-min",
+      "hyp-pbe-underestimate",
+      "proc-generation",
+      "proc-inputs",
+      "q-complex",
+      "q-conditions",
+      "q-ensemble",
+      "q-hybrid-psp",
+      "q-pbe0-geometry",
+      "q-t1-character",
+      "q-tx-lit",
+      "q-versions",
+      "q-zpe",
+      "res-dryrun",
+      "res-dryrun-pbe0",
+      "res-format",
+      "res-functional-effect",
+      "res-index-old",
+      "res-mmff-v1",
+      "res-pbe0-memory",
+      "res-plain-xyz",
+      "res-s1",
+      "res-s2",
+      "res-s3",
+      "res-strain-old",
+      "res-thioxanthone",
+      "res-tx-calib-pbe",
+      "res-tx-calib-pbe0",
+      "res-tx-lit",
+      "res-tx-pbe",
+      "res-tx-pbe0"
+    ],
+    "new_record_ids": [
+      "cor-p2-t1-scf",
+      "ctx-p2-disk",
+      "ctx-p2-request",
+      "ctx-p2-tsubame",
+      "dec-p2-geopt-constrained",
+      "dec-p2-geopt-free",
+      "dec-p2-grid",
+      "ev-p2-dryruns",
+      "ev-p2-energies",
+      "ev-p2-geometries",
+      "ev-p2-runs",
+      "fail-p2-restart-displaced",
+      "fail-p2-t1-itermax",
+      "hyp-p2-t1-frontier",
+      "proc-p2-restart",
+      "proc-p2-workflow",
+      "q-p2-absorption",
+      "q-p2-pbe0",
+      "res-p2-cgeopt",
+      "res-p2-dryrun",
+      "res-p2-free-s0",
+      "res-p2-free-t1-partial",
+      "res-p2-grid",
+      "res-p2-pbe-adiabatic",
+      "res-p2-pbe-vertical"
+    ],
+    "revised_record_ids": [
+      "dec-tx-grid"
+    ]
   }
 }
