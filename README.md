@@ -8,25 +8,25 @@ approves publishing them as release assets.
 
 ## Layout
 
+One repository, three kinds of branches (see AGENTS.md for the rules):
+
 ```text
-catalog.json                      table of contents (machine-readable)
-capsules/<name>/<version>/
-    manifest.json SUMMARY.md      review copies extracted from the archive (tracked)
-    RECEIVING.md release.json
-    release.zip | capsule.zip     the archive itself (gitignored, a release asset)
-tools/catalog.py                  add / check / render / fetch
+main                       this index: catalog.json, capsules/<name>/<version>/ review copies
+                           (manifest.json, SUMMARY.md, RECEIVING.md, release.json), tools/
+<name>/main                orphan lineage branch: the capsule at the root, one commit per version
+<name>/<line>              sibling line of work branched from a parent version
+<umbrella>/main            umbrella capsule, components as git subrepos (prototype only)
+tag <name>/<version>       a released version; release.zip is the tag's asset
 ```
 
-A *version* is the Git tag `<name>/<version>` plus its catalog entry. The entry
-pins the archive by SHA-256 and the capsule by its Capsule-Maker content ID, so
-any mirror (release asset, group server, `file://`) is acceptable.
-`release.zip` is a Capsule-Maker release (snapshot plus Git history);
-`capsule.zip` is a plain snapshot for capsules that have no release yet.
+In a local clone the archive of each version sits next to its review copies and
+is ignored by Git; `tools/catalog.py fetch` restores it and checks its SHA-256.
+A release ZIP contains the approved snapshot and the history of its own lineage
+only. The catalog pins each version by tag, Capsule-Maker content ID, Git commit
+and archive SHA-256.
 
 Kinds: `focused` (one technique or tool), `research` (an investigation),
-`umbrella` (a research project that `requires` other capsules), `demo`.
-Parents (lineage from the manifest) and `requires` (explicit dependencies)
-are both pinned by content ID.
+`umbrella` (a project that combines other capsules), `demo`.
 
 ## Use a capsule
 
@@ -37,7 +37,6 @@ capsule-maker verify --integrity-only work/2czpn
 capsule-maker resume work/2czpn
 ```
 
-Use `capsule-maker import` instead of `import-release` for a `capsule.zip`.
 Inspection never runs bundled code; `verify --trust-code` runs the bundled tests
 with your privileges, so read them first.
 
@@ -47,10 +46,10 @@ with your privileges, so read them first.
 | Capsule | Kind | Version | Schema | Records | Review | Parent | Archive |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | [2czpn-vibronic](capsules/2czpn-vibronic/v1/SUMMARY.md) | research | v1 | 1.0 | 26 | william-dawson | — | release-zip `86f2176ddea9` |
-| [bigdft-runtime](capsules/bigdft-runtime/v1/SUMMARY.md) | focused | v1 | 1.0 | 4 | codex-agent (automated review; no human review) | — | capsule-zip `677ed2755dd6` |
-| [osi2026-6a-portability-claude](capsules/osi2026-6a-portability-claude/v1/SUMMARY.md) | research | v1 | 1.1 | 81 | LiiiiTx | osi2026-6a-triplet@v1 | capsule-zip `ce035b221352` |
-| [osi2026-6a-triplet](capsules/osi2026-6a-triplet/v1/SUMMARY.md) | research | v1 | 1.0 | 63 | LiiiiTx | — | capsule-zip `3efb8a306f7d` |
-| [osi2026-6a-triplet](capsules/osi2026-6a-triplet/v2/SUMMARY.md) | research | v2 | 1.1 | 88 | LiiiiTx | osi2026-6a-triplet@v1 | capsule-zip `97ade5e606a5` |
+| [bigdft-runtime](capsules/bigdft-runtime/v1/SUMMARY.md) | focused | v1 | 1.0 | 4 | codex-agent (automated review; no human review) | — | release-zip `af1c05539e1e` |
+| [osi2026-6a](capsules/osi2026-6a/v1/SUMMARY.md) | research | v1 | 1.0 | 63 | LiiiiTx | — | release-zip `182bad1bcabf` |
+| [osi2026-6a](capsules/osi2026-6a/v2/SUMMARY.md) | research | v2 | 1.1 | 88 | LiiiiTx | osi2026-6a@v1 | release-zip `3bfa83a7c7d0` |
+| [osi2026-6a](capsules/osi2026-6a/portability-claude/v1/SUMMARY.md) | research | portability-claude/v1 | 1.1 | 81 | LiiiiTx | osi2026-6a@v1 | release-zip `684c3378df5d` |
 | [psolver-periodic](capsules/psolver-periodic/v1/SUMMARY.md) | demo | v1 | 1.0 | 7 | deterministic-fixture-review | — | release-zip `7d3c26118458` |
 | [psolver-periodic](capsules/psolver-periodic/v2/SUMMARY.md) | demo | v2 | 1.1 | 15 | deterministic-fixture-review | psolver-periodic@v1 | release-zip `d6ee4a3c05cd` |
 <!-- catalog:end -->

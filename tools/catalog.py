@@ -148,6 +148,7 @@ def cmd_add(a):
             "url": None,
         },
         "release": {k: rel[k] for k in ("release_version", "git_ref", "git_commit")} if rel else None,
+        "git_commit": rel["git_commit"] if rel else None,
         "source": a.source,
     }
     cap = find(cat, a.name)
@@ -205,6 +206,11 @@ def cmd_check(_):
             for r in v["requires"]:
                 if ids.get(r["capsule_id"]) != tuple(r["ref"].split("@")):
                     errors.append(f"{ref}: requirement {r['ref']} does not match its capsule_id")
+            tagged = git_tag_commit(v["tag"])
+            if v.get("git_commit") and tagged and tagged != v["git_commit"]:
+                errors.append(f"{ref}: tag {v['tag']} points to {tagged[:10]}, catalog says {v['git_commit'][:10]}")
+            elif v.get("git_commit") and not tagged:
+                notes.append(f"{ref}: tag {v['tag']} not present in this clone")
             arc = ROOT / v["archive"]["path"]
             if not arc.is_file():
                 notes.append(f"{ref}: archive not present locally (run: fetch {ref})")
@@ -225,6 +231,12 @@ def cmd_check(_):
         print("ERROR:", e)
     print(f"{sum(len(c['versions']) for c in cat['capsules'])} versions, {len(errors)} errors")
     return 1 if errors else 0
+
+
+def git_tag_commit(tag):
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "-q", f"refs/tags/{tag}^{{commit}}"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() or None
 
 
 def cmd_fetch(a):

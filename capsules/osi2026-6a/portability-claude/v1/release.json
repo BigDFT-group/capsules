@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:581c0541a0b4192017ef39fba8c603124a7b98f8ea059e27708cfd8b4eceaa4b",
+  "git_commit": "fe3235e2c6570867aa9596a9af40de10ae331b39",
+  "git_ref": "refs/heads/osi2026-6a/portability-claude",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "ce035b2213528091284138740cf3b317a481f8abf586dc090ab2cdff73003f00",
+    "capsule.bundle": "c6f825192bb802d434ff540d7326893b21ebd45604c4d012f6ddc8e2d4bf2854"
+  }
+}

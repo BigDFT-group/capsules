@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:ce9da541c5bfa2f0d76f12af85abdb01f7b68cddef6a288357f64e97d13f5ee0",
+  "git_commit": "c4a433415dec392ce43f28de902b633cb440d145",
+  "git_ref": "refs/heads/osi2026-6a/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "97ade5e606a55dd3a970a40ef2b29d22011c8f5903a309aafef8e0c1321b65f3",
+    "capsule.bundle": "fd86ce0570be8279991478f182b67af75d49edba0e9ca59b699616578570705c"
+  }
+}

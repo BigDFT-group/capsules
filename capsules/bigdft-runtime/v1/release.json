@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:a84ed4e93072e472168750cabd27881bf1824df365d0020e038786759bb88d08",
+  "git_commit": "6eca02961864b92e5406116081eab58d43be48c8",
+  "git_ref": "refs/heads/bigdft-runtime/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "677ed2755dd6b56164df7d791897105c0e332bd27b88113618917ae3d23db350",
+    "capsule.bundle": "48f60dd7e39f3abbb355b6a6bd4e323e9696f5f20de9ee907f63e213470a45e3"
+  }
+}
