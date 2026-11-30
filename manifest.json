@@ -1,14 +1,15 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
+  "capsule_id": "sha256:581c0541a0b4192017ef39fba8c603124a7b98f8ea059e27708cfd8b4eceaa4b",
   "origin": {
     "backend": "local-json",
-    "description": "Curated by the agent from primary sources: the Paper2Agent paper skill, the project's 6a structure files and the session b8d95464 transcript; records tagged by provenance class [PAPER]/[TOOL]/[RESEARCHER]/[AI]"
+    "description": "Curated by the agent (Claude Opus 5.5) from the verified outputs of the portability session that imported C1 on a new machine and ran the NLCC thioxanthone study; records tagged by provenance class [RESEARCHER]/[TOOL]/[AI]"
   },
   "goal": {
-    "objective": "Reproduce the experimental triplet energy E_T = 269 kJ/mol of photocatalytic tetrapeptide 6a (Irle et al., Nature Synthesis 2026) with BigDFT Delta-SCF, starting from the Paper2Agent paper skill and NMR-consistent 6a structures; Phase 0 (setup, dry-run-validated inputs) and Phase 1 (thioxanthone PBE/PBE0 calibration) are done, the 6a phases are next.",
+    "objective": "Portability check of C1 on a new machine by Claude: import, verify and resume C1, reproduce its thioxanthone PBE energies with a different BigDFT build, and quantify the pseudopotential sensitivity of the Delta-SCF triplet energy by repeating the thioxanthone PBE/PBE0 calculation with NLCC pseudopotentials at the C1 PBE geometries; the 6a phases remain next.",
     "tags": [
-      "6a-triplet",
-      "6a-structures"
+      "portability",
+      "nlcc-tx"
     ]
   },
   "records": [
@@ -856,6 +857,489 @@
       "sensitive": false
     },
     {
+      "id": "pc-control",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] The local build reproduces C1's PBE/Krack thioxanthone energies at the C1 PBE minima as single points: S0 -104.958932175318 Ha (C1 -104.958932176445, diff 1.1e-9), T1 -104.868778637609 Ha (C1 -104.868778644431, diff 6.8e-9). Dry-run grid (101x75x62) and memory estimates (2044/4036 MB) are identical to C1.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "res-tx-pbe"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [
+        "tests/test_nlcc.py"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-cost",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Local cost at 8 MPI x 4 OMP with two jobs sharing 32 cores (Slurm MaxRSS of the batch step): PBE points 1-3 min; PBE0 S0 30 min, 19.7 GB, 22 SCF iterations; PBE0 T1 91-92 min, 34.1 GB, 37-38 iterations. C1 measured 30 GB (S0) and 48.6-52.6 GB (T1) at 8 MPI x 8 OMP on the cluster; the measurement methods may differ.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "res-pbe0-memory"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-dryrun",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Dry run of the 10 NLCC-study inputs: 10/10 passed, 72 electrons, grid 101x75x62; serial memory estimates 2.4 GB (S0 NLCC) and 4.8 GB (T1 NLCC). Only warning, on PBE0 inputs: 'PSP generated with a different XC', as in C1.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "res-dryrun-pbe0",
+        "dec-dryrun-first"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [
+        "nlcc/dryrun/dryrun_summary.json"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-env",
+      "kind": "context",
+      "status": "verified",
+      "content": "[TOOL] Receiving environment: single workstation, Intel Xeon w7-3565X (32 cores, 64 hardware threads), 251 GB RAM, single-node Slurm (no task/affinity plugin, proctrack/cgroup), OpenMPI 5.0.7, local BigDFT 1.9.5 build (pkg-config 1.9.5.221-d546b) with libxc; PyBigDFT 1.9.6.1. Not the C1 cluster module (bigdft/rho0, AMD EPYC 7713).",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "ctx-env"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[TOOL] Packaged NLCC study: generated inputs with index.json (pseudopotential source per element), dry-run summary, BigDFT logs and Slurm outputs of all 10 runs (install prefix redacted; forces, timing files and dry-run logs kept outside the capsule because of the 200-file limit), nlcc_summary.json, RESULTS.md, the portability report, and tests/test_nlcc.py (stdlib: convergence, log/summary agreement, control vs C1, E_T, calibration verdicts, pseudopotential assignment, geometries equal to the C1 PBE minima).",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "nlcc/nlcc_summary.json",
+        "nlcc/RESULTS.md",
+        "portability/PORTABILITY.md",
+        "tests/test_nlcc.py",
+        "nlcc/runs/tx_S0_pbe0_nlcc_at_S0pbe/log-tx_S0_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/runs/tx_S0_pbe0_nlcc_at_S0pbe.818.out",
+        "nlcc/runs/tx_S0_pbe0_nlcc_at_T1pbe/log-tx_S0_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/runs/tx_S0_pbe0_nlcc_at_T1pbe.819.out",
+        "nlcc/runs/tx_S0_pbe_krack_at_S0pbe/log-tx_S0_pbe_krack_at_S0pbe.yaml",
+        "nlcc/runs/tx_S0_pbe_krack_at_S0pbe.805.out",
+        "nlcc/runs/tx_S0_pbe_nlcc_at_S0pbe/log-tx_S0_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/runs/tx_S0_pbe_nlcc_at_S0pbe.807.out",
+        "nlcc/runs/tx_S0_pbe_nlcc_at_T1pbe/log-tx_S0_pbe_nlcc_at_T1pbe.yaml",
+        "nlcc/runs/tx_S0_pbe_nlcc_at_T1pbe.816.out",
+        "nlcc/runs/tx_T1_pbe0_nlcc_at_S0pbe/log-tx_T1_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/runs/tx_T1_pbe0_nlcc_at_S0pbe.821.out",
+        "nlcc/runs/tx_T1_pbe0_nlcc_at_T1pbe/log-tx_T1_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/runs/tx_T1_pbe0_nlcc_at_T1pbe.820.out",
+        "nlcc/runs/tx_T1_pbe_krack_at_T1pbe/log-tx_T1_pbe_krack_at_T1pbe.yaml",
+        "nlcc/runs/tx_T1_pbe_krack_at_T1pbe.806.out",
+        "nlcc/runs/tx_T1_pbe_nlcc_at_S0pbe/log-tx_T1_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/runs/tx_T1_pbe_nlcc_at_S0pbe.817.out",
+        "nlcc/runs/tx_T1_pbe_nlcc_at_T1pbe/log-tx_T1_pbe_nlcc_at_T1pbe.yaml",
+        "nlcc/runs/tx_T1_pbe_nlcc_at_T1pbe.815.out",
+        "nlcc/dryrun/dryrun_summary.json",
+        "nlcc/inputs/index.json",
+        "nlcc/inputs/tx_S0_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_krack_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_krack_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_nlcc_at_T1pbe.yaml"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-fail-binding",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "[TOOL] On a Slurm node without a task/affinity plugin, mpirun --map-by slot:PE=N:hwtcpus pins every job to the same first cores; two concurrent jobs shared cores 0-15 while 16-31 idled (PBE S0 point 10 min vs 1 min alone). Fixed with mpirun --bind-to none; queued jobs were resubmitted since sbatch stores a copy of the script. Results were unaffected.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "fail-srun"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-fail-rundir",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "[TOOL] PyBigDFT 1.9.6.1 SystemCalculator rejects any run_dir containing '/', not only absolute paths, so C1's dry_run.py with WORK_DIR 'a/b' fails all inputs ('must be a sub-directory'); run it from the parent directory with a single-level WORK_DIR. Also, sourcing bigdftvars.sh under 'set -u' kills a Slurm script; enable strict mode after sourcing.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "fail-dryrun-env"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-import",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] On a new machine Capsule-Maker (main 4a37abe, Python 3.12.9 venv) imported C1.zip: integrity true, no conflicts, schema 1.0, approved by LiiiiTx 2026-10-20. Environment verification first failed only on missing ase, pybigdft, pyyaml, rdkit, tblite; after installing them from PyPI (ase 3.29.0, pybigdft 1.9.6.1, pyyaml 6.0.3, rdkit 2026.9.1, tblite 0.7.0, numpy 2.5.4) full verification passed. C1's bundled tests were not run (no --trust-code given). resume returned all 63 records.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [
+        "portability/PORTABILITY.md"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-log-comment",
+      "kind": "context",
+      "status": "verified",
+      "content": "[TOOL] The local build prints '#DoLastRunThings triggered without convergence' on every final SCF cycle (cluster.f90 sets the flag for the last run regardless of convergence); convergence is shown by the #FINAL iteration below itermax with gnrm <= gnrm_cv. gnrm is printed to 3 digits, so a final 1.00E-05 can be converged.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-nlcc-hybrid",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "[AI interpretation] With NLCC the PBE0 total energy lies 3.34 Ha above PBE (Krack: 0.04 Ha), consistent with the core charge entering only the semilocal exchange-correlation while exact exchange uses valence orbitals, so 25% of core-valence exchange is dropped. The shift largely cancels in E_T, but NLCC with a hybrid is not consistent and its effect on E_T is not quantified. S (no NLCC file) and the Saha H also make the set mixed.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "pc-tx-nlcc-pbe0",
+        "q-hybrid-psp"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-procedure",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "[TOOL] nlcc/procedures/make_nlcc_inputs.py (PyBigDFT 1.9.6) writes 10 inputs from the C1 final PBE geometries with C1 settings (hgrid 0.35, rmult (6,9), gnrm_cv 1e-5, free BC, T1 nspin 2 mpol 2): two PBE/Krack controls and the S0/T1 x S0/T1-geometry matrix for PBE and PBE0 with NLCC. Run from the capsule root: python nlcc/procedures/make_nlcc_inputs.py . <outdir>. All passed C1's procedures/dry_run.py (launched from inside the work directory). nlcc/procedures/run_bigdft.slurm runs one input (mpirun --bind-to none; BigDFT prefix redacted); nlcc/procedures/analyze_nlcc.py (stdlib) writes nlcc_summary.json.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "proc-inputs",
+        "dec-dryrun-first",
+        "pc-psp-procedure"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [
+        "nlcc/procedures/make_nlcc_inputs.py",
+        "nlcc/procedures/run_bigdft.slurm",
+        "nlcc/procedures/analyze_nlcc.py",
+        "nlcc/RESULTS.md"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-psp-api-confirmed",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] In PyBigDFT 1.9.6.1, Inputfile.set_psp_nlcc(elements=['C','H','O']) loads nothing (0 psppar keys) and set_psp_nlcc() loads all 31 SS elements, confirming C1's fail-psp-api. The bigdft@bigdft-skills plugin 0.12.1 'pseudopotentials' skill recommends the elements= form, which does not work with this version.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "fail-psp-api"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-psp-procedure",
+      "kind": "decision",
+      "status": "verified",
+      "content": "[RESEARCHER instruction, implemented by AI] NLCC set-up: load the C1 Krack PBE psppar files for every element present with set_psp_file, then overwrite with PyBigDFT Database/psppar/SS (Saha 2015, HGH-K + NLCC, XC -101130 = PBE) for every element that has a file. Thioxanthone: C and O become HGH-K + NLCC, H becomes the Saha HGH-K H (no core term), S has no SS file and keeps the C1 Krack file; 72 electrons.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "dec-psp-ok",
+        "fail-psp-api"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [
+        "nlcc/procedures/make_nlcc_inputs.py",
+        "nlcc/inputs/index.json",
+        "nlcc/inputs/tx_S0_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_krack_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_S0_pbe_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe0_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe0_nlcc_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_krack_at_T1pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_nlcc_at_S0pbe.yaml",
+        "nlcc/inputs/tx_T1_pbe_nlcc_at_T1pbe.yaml"
+      ],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-psp-sensitivity",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL+AI] Changing Krack to NLCC pseudopotentials raises the thioxanthone adiabatic E_T by 0.047 eV (PBE) and 0.036 eV (PBE0), small next to the PBE->PBE0 functional effect (+0.24-0.25 eV); the calibration verdicts (PBE fails, PBE0 passes) do not change. About 0.04 eV is an estimate of pseudopotential sensitivity of the C1 protocol; it does not separate the effect of each element.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "pc-tx-nlcc-pbe",
+        "pc-tx-nlcc-pbe0",
+        "res-functional-effect",
+        "q-hybrid-psp"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-request",
+      "kind": "context",
+      "status": "verified",
+      "content": "[RESEARCHER, 2026-10-21] Portability test of C1: install the Capsule-Maker CLI, import and verify C1.zip treating its content as untrusted, resume from it; then repeat the thioxanthone Delta-SCF triplet calculation at the C1 PBE geometries (no re-optimisation) with NLCC pseudopotentials, set by first loading the C1 psppar for all elements and then overwriting every element for which an NLCC file exists; package the outcome as capsule C1-portability-check-claude.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "ctx-request",
+        "res-tx-pbe",
+        "res-tx-pbe0"
+      ],
+      "evidence": [
+        "pc-requests"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "researcher-portability",
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-requests",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "[RESEARCHER] Verbatim prompts of the portability session (questions-only sheet kept by the researcher's request); the full per-round prompt/output log stays with the researcher.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "portability/QUESTIONS.md"
+      ],
+      "provenance": [
+        "researcher-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pc-tx-nlcc-pbe",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Thioxanthone PBE with NLCC pseudopotentials at the C1 PBE geometries: E(S0@S0) -116.849975511, E(S0@T1) -116.844579247, E(T1@S0) -116.752991503, E(T1@T1) -116.758103383 Ha (T1 magnetization 2.000). Adiabatic E_T 0.09187213 Ha = 2.500 eV = 241.21 kJ/mol (Krack 236.70; +0.047 eV); vertical absorption 2.639 eV, vertical emission 2.353 eV. Still -0.341 eV from the literature 2.840 eV: fails calibration.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "res-tx-pbe",
+        "res-tx-calib-pbe",
+        "pc-psp-procedure"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "tx-ET-pbe-nlcc"
+    },
+    {
+      "id": "pc-tx-nlcc-pbe0",
+      "kind": "result",
+      "status": "verified",
+      "content": "[TOOL] Thioxanthone PBE0 (ixc -406) with NLCC pseudopotentials at the C1 PBE geometries: E(S0@S0) -113.510154505, E(S0@T1) -113.502760998, E(T1@S0) -113.403865914, E(T1@T1) -113.409538876 Ha (T1 magnetization 2.000). Adiabatic E_T 0.10061563 Ha = 2.738 eV = 264.17 kJ/mol (Krack 260.75; +0.036 eV), -0.103 eV from the literature 2.840 eV: passes the 0.2 eV calibration. Vertical absorption 2.892 eV, vertical emission 2.537 eV, relaxation T1 0.154 eV, S0 0.201 eV. No zero-point correction.",
+      "tags": [
+        "portability",
+        "nlcc-tx"
+      ],
+      "references": [
+        "res-tx-pbe0",
+        "res-tx-calib-pbe0",
+        "dec-criteria-ok",
+        "pc-psp-procedure"
+      ],
+      "evidence": [
+        "pc-evidence"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "session-portability"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "claim_key": "tx-ET-pbe0-nlcc"
+    },
+    {
       "id": "proc-generation",
       "kind": "procedure",
       "status": "verified",
@@ -1659,6 +2143,11 @@
       "description": "Paper2Agent paper skill irle2026-tetrapeptide-photocatalysis-paper, commit bc704b2 (strict verify: reviewed_with_limitations); paper-only, no MCP server"
     },
     {
+      "id": "researcher-portability",
+      "uri": "claude-code-session:4fc93eab-b7f7-4e1d-a80e-fed0a8fe25d6#requests",
+      "description": "Researcher's prompts in that session: portability test, NLCC pseudopotential procedure, and the request to package the result as C1-portability-check-claude"
+    },
+    {
       "id": "researcher-request",
       "uri": "claude-code-session:e3e745d8-25c4-4f71-9ca9-1ce91da60329#request",
       "description": "Researcher's objective: build a capsule from the agentified paper, BigDFT skills and Capsule-Maker, and reproduce the experimental E_T = 269 kJ/mol of 6a with BigDFT; endorsements and the dry-run requirement given in the same session on 2026-10-20"
@@ -1667,6 +2156,11 @@
       "id": "session-curation",
       "uri": "claude-code-session:e3e745d8-25c4-4f71-9ca9-1ce91da60329",
       "description": "Claude Code session (Claude Opus 5.5), 2026-10-20, that curated this capsule from the primary sources and re-derived energies, indices and hashes from the packaged files"
+    },
+    {
+      "id": "session-portability",
+      "uri": "claude-code-session:4fc93eab-b7f7-4e1d-a80e-fed0a8fe25d6",
+      "description": "Claude Code session (Claude Opus 5.5), 2026-10-21, portability test of C1 and NLCC thioxanthone calculations; per-round log kept by the researcher in conversation_log/"
     },
     {
       "id": "session-structures",
@@ -1694,8 +2188,8 @@
     {
       "path": "SUMMARY.md",
       "role": "summary",
-      "sha256": "be9215869cc70b8d5104cb861e6d47858e7e41f063072b6bebea51b0247b95d1",
-      "size": 29343
+      "sha256": "c07f7c83ad8894c9f04ab0e8e34d85d8dc199aa0a2a92fd94a5494a0b0b051b3",
+      "size": 39228
     },
     {
       "path": "bigdft/6a_S1.xyz",
@@ -2364,6 +2858,252 @@
       "size": 13453
     },
     {
+      "path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/SUMMARY.md",
+      "role": "summary",
+      "sha256": "be9215869cc70b8d5104cb861e6d47858e7e41f063072b6bebea51b0247b95d1",
+      "size": 29343
+    },
+    {
+      "path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/manifest.json",
+      "role": "data",
+      "sha256": "32b0a7a8ead91b597c854d1d1a6206f52327f51d0c12f2fc43f6362213dc6b16",
+      "size": 85492
+    },
+    {
+      "path": "nlcc/RESULTS.md",
+      "role": "instructions",
+      "sha256": "91a7df530e31652092959225bee348e52a8f7d699730b8f2edde24fb9c779385",
+      "size": 4706
+    },
+    {
+      "path": "nlcc/dryrun/dryrun_summary.json",
+      "role": "evidence",
+      "sha256": "d6634ae7412a933ad0bbc6ceaff92cd8c8bf4bd2ff4d7ad37f222c60f069ccb9",
+      "size": 1309
+    },
+    {
+      "path": "nlcc/inputs/index.json",
+      "role": "data",
+      "sha256": "a8d9a788eeadf469d1f410410d00990d913f91dcb81a8654889762cc6614b372",
+      "size": 3765
+    },
+    {
+      "path": "nlcc/inputs/tx_S0_pbe0_nlcc_at_S0pbe.yaml",
+      "role": "data",
+      "sha256": "dc4a4ddfdb8dcbaf111519fbfe084d6162fc4ca10812365890d6910b38b3957b",
+      "size": 4065
+    },
+    {
+      "path": "nlcc/inputs/tx_S0_pbe0_nlcc_at_T1pbe.yaml",
+      "role": "data",
+      "sha256": "c3eb09dc28c437c1b86f923c93713cccd022d426766a7e1f1a00b04e96822164",
+      "size": 4066
+    },
+    {
+      "path": "nlcc/inputs/tx_S0_pbe_krack_at_S0pbe.yaml",
+      "role": "data",
+      "sha256": "548db6cf7046911c6f2858cce484d4b43580e5f4e41d502f5d5eb399550e9c5d",
+      "size": 3922
+    },
+    {
+      "path": "nlcc/inputs/tx_S0_pbe_nlcc_at_S0pbe.yaml",
+      "role": "data",
+      "sha256": "fee6965686dec4a9478e1b347a8449c09ceb31e1c23d98372423b251b4b3fc1d",
+      "size": 4064
+    },
+    {
+      "path": "nlcc/inputs/tx_S0_pbe_nlcc_at_T1pbe.yaml",
+      "role": "data",
+      "sha256": "4e2ea6fc438c183caa1559ad47fe285fb25ebb89325dbc18b18fe76f331e57ae",
+      "size": 4065
+    },
+    {
+      "path": "nlcc/inputs/tx_T1_pbe0_nlcc_at_S0pbe.yaml",
+      "role": "data",
+      "sha256": "9f0de3ff378eb9a617d7916be4b68b043f4f3a9b03d92d4fb6c158b4a2fac225",
+      "size": 4086
+    },
+    {
+      "path": "nlcc/inputs/tx_T1_pbe0_nlcc_at_T1pbe.yaml",
+      "role": "data",
+      "sha256": "a180ca49f8245a0e606e8288994c2f4b156204fb8ab02e472c6e84a4c9cbed9a",
+      "size": 4087
+    },
+    {
+      "path": "nlcc/inputs/tx_T1_pbe_krack_at_T1pbe.yaml",
+      "role": "data",
+      "sha256": "ae7ca2e535d80b9bbb94047854550a95235d27aa947d3f809be7f5cce9800de8",
+      "size": 3944
+    },
+    {
+      "path": "nlcc/inputs/tx_T1_pbe_nlcc_at_S0pbe.yaml",
+      "role": "data",
+      "sha256": "b4d3254bc6c1c913a56f745750ab0dd55b982feb16b31b64a65eae07a60a41e9",
+      "size": 4085
+    },
+    {
+      "path": "nlcc/inputs/tx_T1_pbe_nlcc_at_T1pbe.yaml",
+      "role": "data",
+      "sha256": "ffb1c56f78ec348af85fbd721eee83f0611daf2aa7a3919a8654e12065f2b7ff",
+      "size": 4086
+    },
+    {
+      "path": "nlcc/nlcc_summary.json",
+      "role": "evidence",
+      "sha256": "267b116bad2173951393a03a8adc3efab83dc35deab06b0165188796c162ba44",
+      "size": 3430
+    },
+    {
+      "path": "nlcc/procedures/analyze_nlcc.py",
+      "role": "procedure",
+      "sha256": "d2ea366f074e8448cb309e6e54a29dfac6b835c857883ea6a363d2ed295c9867",
+      "size": 3512
+    },
+    {
+      "path": "nlcc/procedures/make_nlcc_inputs.py",
+      "role": "procedure",
+      "sha256": "9daec8d3326b22808be7eb205e636a0b9200a4d91a63c3054aea7da8b4bb5553",
+      "size": 3193
+    },
+    {
+      "path": "nlcc/procedures/run_bigdft.slurm",
+      "role": "procedure",
+      "sha256": "1241acc9c1c1fd97db8f167ea70477ab5944b0ea0589ddc42732a43e89a0aa92",
+      "size": 961
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe0_nlcc_at_S0pbe.818.out",
+      "role": "evidence",
+      "sha256": "03082d754239c267391cf3c7b54544c118ea65af4d98b598ccdef428a0cda82a",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe0_nlcc_at_S0pbe/log-tx_S0_pbe0_nlcc_at_S0pbe.yaml",
+      "role": "evidence",
+      "sha256": "383cc4b744cc504a530a9e4be0b9158f0dbb0f9da9b33516b9626311f19f1be1",
+      "size": 96231
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe0_nlcc_at_T1pbe.819.out",
+      "role": "evidence",
+      "sha256": "dab7d8d193b276dfd061fc19c64cf5e62bf3b3f3b55efb787756cda2d2b0006f",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe0_nlcc_at_T1pbe/log-tx_S0_pbe0_nlcc_at_T1pbe.yaml",
+      "role": "evidence",
+      "sha256": "ac06c8b220fb2c88f6edaae76be89b7542271ebe4beaf45cc00dedbbad9bcaea",
+      "size": 96233
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_krack_at_S0pbe.805.out",
+      "role": "evidence",
+      "sha256": "6c89b4d0c76157cb0fe84c8290d3c4011c20c91bda0af334028c5c0a014c81e2",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_krack_at_S0pbe/log-tx_S0_pbe_krack_at_S0pbe.yaml",
+      "role": "evidence",
+      "sha256": "9f546b47fa45c4e308cde3fb7705328635474d8e5e7717a56bb8732246daa581",
+      "size": 81380
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_nlcc_at_S0pbe.807.out",
+      "role": "evidence",
+      "sha256": "88f1fd10040c98e3681adae72a58e77213355249f00b8691aad263fe0a0ffe2a",
+      "size": 1056
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_nlcc_at_S0pbe/log-tx_S0_pbe_nlcc_at_S0pbe.yaml",
+      "role": "evidence",
+      "sha256": "2ba7ff1aed47359fe00625875b872142d14576954189accd7525d90169682e3e",
+      "size": 82067
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_nlcc_at_T1pbe.816.out",
+      "role": "evidence",
+      "sha256": "089fe3bcd622c4fe7db50fe2ab28119697e9a587eab1a3051221d33045854ca9",
+      "size": 1056
+    },
+    {
+      "path": "nlcc/runs/tx_S0_pbe_nlcc_at_T1pbe/log-tx_S0_pbe_nlcc_at_T1pbe.yaml",
+      "role": "evidence",
+      "sha256": "889422de298dc0a7d3a274f3cc1823b3b544f691f2a170f072eb92f1d1be2645",
+      "size": 82066
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe0_nlcc_at_S0pbe.821.out",
+      "role": "evidence",
+      "sha256": "18d4ec34aa365507609da43aed795f3a165d1a4f8c56e1030cdb36292a0e9d5e",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe0_nlcc_at_S0pbe/log-tx_T1_pbe0_nlcc_at_S0pbe.yaml",
+      "role": "evidence",
+      "sha256": "cc3ad3af0c621626bcad0c4b83433938e77907be295b876f7fe539b7d9fe87a9",
+      "size": 115278
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe0_nlcc_at_T1pbe.820.out",
+      "role": "evidence",
+      "sha256": "4f49c414e95db955ab15fa4dabb344767e89d9607c2a9631c4839854285e0387",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe0_nlcc_at_T1pbe/log-tx_T1_pbe0_nlcc_at_T1pbe.yaml",
+      "role": "evidence",
+      "sha256": "a39eec9a909670d452a616c6ffe30d81365529b71b34ca03a54a126dab8649b1",
+      "size": 116454
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_krack_at_T1pbe.806.out",
+      "role": "evidence",
+      "sha256": "d4d7736dc3882dc17f043a90e268086885ff0496cfd976d9c38d68b1d7047381",
+      "size": 1057
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_krack_at_T1pbe/log-tx_T1_pbe_krack_at_T1pbe.yaml",
+      "role": "evidence",
+      "sha256": "80f86cb332cdaada9b4a64c76d6f9b68b08db2492e2f14b6aa4f4dbb271cf0ee",
+      "size": 96668
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_nlcc_at_S0pbe.817.out",
+      "role": "evidence",
+      "sha256": "8c6e251024184dbe126f9f3583225cc90798f3ea8b2d92a3b480c5826a66bf1e",
+      "size": 1056
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_nlcc_at_S0pbe/log-tx_T1_pbe_nlcc_at_S0pbe.yaml",
+      "role": "evidence",
+      "sha256": "9ec26e3fc9b405f7fab640492b7bb4bd2ce3673e5b188b22b2e1b8731ebb1978",
+      "size": 97348
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_nlcc_at_T1pbe.815.out",
+      "role": "evidence",
+      "sha256": "ae820902f1c235d0abd61f89ac2ba54ee36a69d56ebd5163cb722ac3a4b02d81",
+      "size": 1056
+    },
+    {
+      "path": "nlcc/runs/tx_T1_pbe_nlcc_at_T1pbe/log-tx_T1_pbe_nlcc_at_T1pbe.yaml",
+      "role": "evidence",
+      "sha256": "2bba0a7af7dfda308140a17685be951ff43ec34ba40374fb6765b50631c7b2fc",
+      "size": 94408
+    },
+    {
+      "path": "portability/PORTABILITY.md",
+      "role": "instructions",
+      "sha256": "ff2629c27fb91497b59e04ba68a2293ca9c479e4b8d1550d4122f3da05871feb",
+      "size": 2726
+    },
+    {
+      "path": "portability/QUESTIONS.md",
+      "role": "evidence",
+      "sha256": "3c6a5a0c396d91bee90df87437dbf49bb698026dbf25ad4a2358372f7de932e5",
+      "size": 1536
+    },
+    {
       "path": "procedures/analyze_phase1.py",
       "role": "procedure",
       "sha256": "7c8aa956cc8d59882dc65e24368d0db6bdcc8595618820524c38db4c5a03156b",
@@ -2466,6 +3206,12 @@
       "size": 2779
     },
     {
+      "path": "tests/test_nlcc.py",
+      "role": "test",
+      "sha256": "2329440dc31f15841313e0415788c2470d406187347153fef7946a7ba1083bd1",
+      "size": 3651
+    },
+    {
       "path": "tests/test_structures.py",
       "role": "test",
       "sha256": "5f307d2a0f2d1abd0979aa21e27fca41d1444a578c00b7163771a4d9be29f50a",
@@ -2475,7 +3221,100 @@
   "conflicts": [],
   "review": {
     "reviewer": "LiiiiTx",
-    "approved_at": "2026-10-20T12:50:02.908754+00:00",
-    "digest": "e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661"
+    "approved_at": "2026-10-22T08:17:37.605434+00:00",
+    "digest": "581c0541a0b4192017ef39fba8c603124a7b98f8ea059e27708cfd8b4eceaa4b"
+  },
+  "external_artifacts": [],
+  "parent": {
+    "capsule_id": "sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661",
+    "manifest_sha256": "32b0a7a8ead91b597c854d1d1a6206f52327f51d0c12f2fc43f6362213dc6b16",
+    "manifest_path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/manifest.json",
+    "summary_path": "lineage/parent-e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661/SUMMARY.md",
+    "inherited_record_ids": [
+      "cor-index",
+      "cor-strain",
+      "cor-turn",
+      "ctx-env",
+      "ctx-p2a",
+      "ctx-paper",
+      "ctx-phos-data",
+      "ctx-request",
+      "ctx-target",
+      "dec-bounds",
+      "dec-calibration",
+      "dec-calibration-ok",
+      "dec-criteria",
+      "dec-criteria-ok",
+      "dec-dryrun-first",
+      "dec-psp",
+      "dec-psp-ok",
+      "dec-rebuild",
+      "dec-select",
+      "dec-select-ok",
+      "dec-state",
+      "dec-tx-grid",
+      "ev-lit-tx",
+      "ev-paper",
+      "ev-phase1",
+      "ev-runlog",
+      "ev-structures",
+      "fail-dryrun-env",
+      "fail-hookean",
+      "fail-pbe0-oom",
+      "fail-psp-api",
+      "fail-srun",
+      "hyp-group-min",
+      "hyp-pbe-underestimate",
+      "proc-generation",
+      "proc-inputs",
+      "q-complex",
+      "q-conditions",
+      "q-ensemble",
+      "q-hybrid-psp",
+      "q-pbe0-geometry",
+      "q-t1-character",
+      "q-tx-lit",
+      "q-versions",
+      "q-zpe",
+      "res-dryrun",
+      "res-dryrun-pbe0",
+      "res-format",
+      "res-functional-effect",
+      "res-index-old",
+      "res-mmff-v1",
+      "res-pbe0-memory",
+      "res-plain-xyz",
+      "res-s1",
+      "res-s2",
+      "res-s3",
+      "res-strain-old",
+      "res-thioxanthone",
+      "res-tx-calib-pbe",
+      "res-tx-calib-pbe0",
+      "res-tx-lit",
+      "res-tx-pbe",
+      "res-tx-pbe0"
+    ],
+    "new_record_ids": [
+      "pc-control",
+      "pc-cost",
+      "pc-dryrun",
+      "pc-env",
+      "pc-evidence",
+      "pc-fail-binding",
+      "pc-fail-rundir",
+      "pc-import",
+      "pc-log-comment",
+      "pc-nlcc-hybrid",
+      "pc-procedure",
+      "pc-psp-api-confirmed",
+      "pc-psp-procedure",
+      "pc-psp-sensitivity",
+      "pc-request",
+      "pc-requests",
+      "pc-tx-nlcc-pbe",
+      "pc-tx-nlcc-pbe0"
+    ],
+    "revised_record_ids": []
   }
 }

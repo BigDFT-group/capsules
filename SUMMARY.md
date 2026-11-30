@@ -1,8 +1,8 @@
 # Research Capsule
 
-Reproduce the experimental triplet energy E_T = 269 kJ/mol of photocatalytic tetrapeptide 6a (Irle et al., Nature Synthesis 2026) with BigDFT Delta-SCF, starting from the Paper2Agent paper skill and NMR-consistent 6a structures; Phase 0 (setup, dry-run-validated inputs) and Phase 1 (thioxanthone PBE/PBE0 calibration) are done, the 6a phases are next.
+Portability check of C1 on a new machine by Claude: import, verify and resume C1, reproduce its thioxanthone PBE energies with a different BigDFT build, and quantify the pseudopotential sensitivity of the Delta-SCF triplet energy by repeating the thioxanthone PBE/PBE0 calculation with NLCC pseudopotentials at the C1 PBE geometries; the 6a phases remain next.
 
-Origin: local-json — Curated by the agent from primary sources: the Paper2Agent paper skill, the project's 6a structure files and the session b8d95464 transcript; records tagged by provenance class [PAPER]/[TOOL]/[RESEARCHER]/[AI]
+Origin: local-json — Curated by the agent (Claude Opus 5.5) from the verified outputs of the portability session that imported C1 on a new machine and ran the NLCC thioxanthone study; records tagged by provenance class [RESEARCHER]/[TOOL]/[AI]
 
 ## Knowledge
 
@@ -278,6 +278,150 @@ Evidence: none
 Provenance: session-curation
 Supersedes: none
 
+### pc-control (result, verified)
+
+[TOOL] The local build reproduces C1's PBE/Krack thioxanthone energies at the C1 PBE minima as single points: S0 -104.958932175318 Ha (C1 -104.958932176445, diff 1.1e-9), T1 -104.868778637609 Ha (C1 -104.868778644431, diff 6.8e-9). Dry-run grid (101x75x62) and memory estimates (2044/4036 MB) are identical to C1.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-cost (result, verified)
+
+[TOOL] Local cost at 8 MPI x 4 OMP with two jobs sharing 32 cores (Slurm MaxRSS of the batch step): PBE points 1-3 min; PBE0 S0 30 min, 19.7 GB, 22 SCF iterations; PBE0 T1 91-92 min, 34.1 GB, 37-38 iterations. C1 measured 30 GB (S0) and 48.6-52.6 GB (T1) at 8 MPI x 8 OMP on the cluster; the measurement methods may differ.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-dryrun (result, verified)
+
+[TOOL] Dry run of the 10 NLCC-study inputs: 10/10 passed, 72 electrons, grid 101x75x62; serial memory estimates 2.4 GB (S0 NLCC) and 4.8 GB (T1 NLCC). Only warning, on PBE0 inputs: 'PSP generated with a different XC', as in C1.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-env (context, verified)
+
+[TOOL] Receiving environment: single workstation, Intel Xeon w7-3565X (32 cores, 64 hardware threads), 251 GB RAM, single-node Slurm (no task/affinity plugin, proctrack/cgroup), OpenMPI 5.0.7, local BigDFT 1.9.5 build (pkg-config 1.9.5.221-d546b) with libxc; PyBigDFT 1.9.6.1. Not the C1 cluster module (bigdft/rho0, AMD EPYC 7713).
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-evidence (evidence, verified)
+
+[TOOL] Packaged NLCC study: generated inputs with index.json (pseudopotential source per element), dry-run summary, BigDFT logs and Slurm outputs of all 10 runs (install prefix redacted; forces, timing files and dry-run logs kept outside the capsule because of the 200-file limit), nlcc_summary.json, RESULTS.md, the portability report, and tests/test_nlcc.py (stdlib: convergence, log/summary agreement, control vs C1, E_T, calibration verdicts, pseudopotential assignment, geometries equal to the C1 PBE minima).
+
+Evidence: none
+Provenance: session-portability
+Supersedes: none
+
+### pc-fail-binding (failed_attempt, verified)
+
+[TOOL] On a Slurm node without a task/affinity plugin, mpirun --map-by slot:PE=N:hwtcpus pins every job to the same first cores; two concurrent jobs shared cores 0-15 while 16-31 idled (PBE S0 point 10 min vs 1 min alone). Fixed with mpirun --bind-to none; queued jobs were resubmitted since sbatch stores a copy of the script. Results were unaffected.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-fail-rundir (failed_attempt, verified)
+
+[TOOL] PyBigDFT 1.9.6.1 SystemCalculator rejects any run_dir containing '/', not only absolute paths, so C1's dry_run.py with WORK_DIR 'a/b' fails all inputs ('must be a sub-directory'); run it from the parent directory with a single-level WORK_DIR. Also, sourcing bigdftvars.sh under 'set -u' kills a Slurm script; enable strict mode after sourcing.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-import (result, verified)
+
+[TOOL] On a new machine Capsule-Maker (main 4a37abe, Python 3.12.9 venv) imported C1.zip: integrity true, no conflicts, schema 1.0, approved by LiiiiTx 2026-10-20. Environment verification first failed only on missing ase, pybigdft, pyyaml, rdkit, tblite; after installing them from PyPI (ase 3.29.0, pybigdft 1.9.6.1, pyyaml 6.0.3, rdkit 2026.9.1, tblite 0.7.0, numpy 2.5.4) full verification passed. C1's bundled tests were not run (no --trust-code given). resume returned all 63 records.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-log-comment (context, verified)
+
+[TOOL] The local build prints '#DoLastRunThings triggered without convergence' on every final SCF cycle (cluster.f90 sets the flag for the last run regardless of convergence); convergence is shown by the #FINAL iteration below itermax with gnrm <= gnrm_cv. gnrm is printed to 3 digits, so a final 1.00E-05 can be converged.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-nlcc-hybrid (question, unresolved)
+
+[AI interpretation] With NLCC the PBE0 total energy lies 3.34 Ha above PBE (Krack: 0.04 Ha), consistent with the core charge entering only the semilocal exchange-correlation while exact exchange uses valence orbitals, so 25% of core-valence exchange is dropped. The shift largely cancels in E_T, but NLCC with a hybrid is not consistent and its effect on E_T is not quantified. S (no NLCC file) and the Saha H also make the set mixed.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-procedure (procedure, verified)
+
+[TOOL] nlcc/procedures/make_nlcc_inputs.py (PyBigDFT 1.9.6) writes 10 inputs from the C1 final PBE geometries with C1 settings (hgrid 0.35, rmult (6,9), gnrm_cv 1e-5, free BC, T1 nspin 2 mpol 2): two PBE/Krack controls and the S0/T1 x S0/T1-geometry matrix for PBE and PBE0 with NLCC. Run from the capsule root: python nlcc/procedures/make_nlcc_inputs.py . <outdir>. All passed C1's procedures/dry_run.py (launched from inside the work directory). nlcc/procedures/run_bigdft.slurm runs one input (mpirun --bind-to none; BigDFT prefix redacted); nlcc/procedures/analyze_nlcc.py (stdlib) writes nlcc_summary.json.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-psp-api-confirmed (result, verified)
+
+[TOOL] In PyBigDFT 1.9.6.1, Inputfile.set_psp_nlcc(elements=['C','H','O']) loads nothing (0 psppar keys) and set_psp_nlcc() loads all 31 SS elements, confirming C1's fail-psp-api. The bigdft@bigdft-skills plugin 0.12.1 'pseudopotentials' skill recommends the elements= form, which does not work with this version.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-psp-procedure (decision, verified)
+
+[RESEARCHER instruction, implemented by AI] NLCC set-up: load the C1 Krack PBE psppar files for every element present with set_psp_file, then overwrite with PyBigDFT Database/psppar/SS (Saha 2015, HGH-K + NLCC, XC -101130 = PBE) for every element that has a file. Thioxanthone: C and O become HGH-K + NLCC, H becomes the Saha HGH-K H (no core term), S has no SS file and keeps the C1 Krack file; 72 electrons.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-psp-sensitivity (result, verified)
+
+[TOOL+AI] Changing Krack to NLCC pseudopotentials raises the thioxanthone adiabatic E_T by 0.047 eV (PBE) and 0.036 eV (PBE0), small next to the PBE->PBE0 functional effect (+0.24-0.25 eV); the calibration verdicts (PBE fails, PBE0 passes) do not change. About 0.04 eV is an estimate of pseudopotential sensitivity of the C1 protocol; it does not separate the effect of each element.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-request (context, verified)
+
+[RESEARCHER, 2026-10-21] Portability test of C1: install the Capsule-Maker CLI, import and verify C1.zip treating its content as untrusted, resume from it; then repeat the thioxanthone Delta-SCF triplet calculation at the C1 PBE geometries (no re-optimisation) with NLCC pseudopotentials, set by first loading the C1 psppar for all elements and then overwriting every element for which an NLCC file exists; package the outcome as capsule C1-portability-check-claude.
+
+Evidence: pc-requests
+Provenance: researcher-portability, session-portability
+Supersedes: none
+
+### pc-requests (evidence, verified)
+
+[RESEARCHER] Verbatim prompts of the portability session (questions-only sheet kept by the researcher's request); the full per-round prompt/output log stays with the researcher.
+
+Evidence: none
+Provenance: researcher-portability
+Supersedes: none
+
+### pc-tx-nlcc-pbe (result, verified)
+
+[TOOL] Thioxanthone PBE with NLCC pseudopotentials at the C1 PBE geometries: E(S0@S0) -116.849975511, E(S0@T1) -116.844579247, E(T1@S0) -116.752991503, E(T1@T1) -116.758103383 Ha (T1 magnetization 2.000). Adiabatic E_T 0.09187213 Ha = 2.500 eV = 241.21 kJ/mol (Krack 236.70; +0.047 eV); vertical absorption 2.639 eV, vertical emission 2.353 eV. Still -0.341 eV from the literature 2.840 eV: fails calibration.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
+### pc-tx-nlcc-pbe0 (result, verified)
+
+[TOOL] Thioxanthone PBE0 (ixc -406) with NLCC pseudopotentials at the C1 PBE geometries: E(S0@S0) -113.510154505, E(S0@T1) -113.502760998, E(T1@S0) -113.403865914, E(T1@T1) -113.409538876 Ha (T1 magnetization 2.000). Adiabatic E_T 0.10061563 Ha = 2.738 eV = 264.17 kJ/mol (Krack 260.75; +0.036 eV), -0.103 eV from the literature 2.840 eV: passes the 0.2 eV calibration. Vertical absorption 2.892 eV, vertical emission 2.537 eV, relaxation T1 0.154 eV, S0 0.201 eV. No zero-point correction.
+
+Evidence: pc-evidence
+Provenance: session-portability
+Supersedes: none
+
 ### proc-generation (procedure, verified)
 
 [TOOL] build_6a.py: RDKit ETKDGv3 (seed 20261015, 600 attempts, prune 0.3 A) -> MMFF94 -> score vs Table S1 + turn H-bond -> best conformer refined with flat-bottom MMFF distance restraints (k 50), H-bond 1.8-2.5 A and II' torsion windows -> S2. relax_xtb.py: GFN2-xTB/ALPB(CH2Cl2), ASE BFGS fmax 0.02 eV/A; default mode applies FlatBottom restraints (k 2.5 eV/A^2) -> S1; '--free' -> unrestrained (S3 was made by an earlier version without restraint code that ran the same calculation). Versions: rdkit 2026.9.1, tblite 0.7.0, ase 3.29.0.
@@ -516,14 +660,22 @@ Supersedes: none
 - jbcs2010: https://doi.org/10.1590/S0103-50532010000600003 — Rodrigues, Silva & Netto-Ferreira, Laser flash photolysis study of the photochemistry of thioxanthone in organic solvents, J. Braz. Chem. Soc. 21 (2010); open access; secondary source for E_T(TX)
 - paper: https://doi.org/10.1038/s44160-026-01173-7 — Irle, Lazzarini, Hagn, Zacharias & Bach, Photocatalytic tetrapeptides for enantioselective visible light-induced transformations, Nature Synthesis (2026); CC BY 4.0
 - paper-skill: https://github.com/TengxiangLii/P2A-Robert-2026/tree/bc704b2 — Paper2Agent paper skill irle2026-tetrapeptide-photocatalysis-paper, commit bc704b2 (strict verify: reviewed_with_limitations); paper-only, no MCP server
+- researcher-portability: claude-code-session:4fc93eab-b7f7-4e1d-a80e-fed0a8fe25d6#requests — Researcher's prompts in that session: portability test, NLCC pseudopotential procedure, and the request to package the result as C1-portability-check-claude
 - researcher-request: claude-code-session:e3e745d8-25c4-4f71-9ca9-1ce91da60329#request — Researcher's objective: build a capsule from the agentified paper, BigDFT skills and Capsule-Maker, and reproduce the experimental E_T = 269 kJ/mol of 6a with BigDFT; endorsements and the dry-run requirement given in the same session on 2026-10-20
 - session-curation: claude-code-session:e3e745d8-25c4-4f71-9ca9-1ce91da60329 — Claude Code session (Claude Opus 5.5), 2026-10-20, that curated this capsule from the primary sources and re-derived energies, indices and hashes from the packaged files
+- session-portability: claude-code-session:4fc93eab-b7f7-4e1d-a80e-fed0a8fe25d6 — Claude Code session (Claude Opus 5.5), 2026-10-21, portability test of C1 and NLCC thioxanthone calculations; per-round log kept by the researcher in conversation_log/
 - session-structures: claude-code-session:b8d95464-d0d1-43eb-b855-93baccca4203 — Claude Code session (Claude Opus 5.5), 2026-10-15 08:46-09:00 UTC, in which the 6a structures were built; tool-call IDs in evidence/run_log.md; transcript retained by the researcher, not packaged
 - si: https://doi.org/10.1038/s44160-026-01173-7 — Supplementary Information of the paper (general methods, S4 NMR, Table S1 restraints)
 
 ## Conflicts
 
 None declared or detected.
+
+## Evolution
+
+Parent: sha256:e7fb9b94c73e78b8b9dae05a35a34721d4c4bf8755ff23c908e6a3767b951661
+New records: pc-control, pc-cost, pc-dryrun, pc-env, pc-evidence, pc-fail-binding, pc-fail-rundir, pc-import, pc-log-comment, pc-nlcc-hybrid, pc-procedure, pc-psp-api-confirmed, pc-psp-procedure, pc-psp-sensitivity, pc-request, pc-requests, pc-tx-nlcc-pbe, pc-tx-nlcc-pbe0
+Revised statuses: none
 
 ## Environment
 
