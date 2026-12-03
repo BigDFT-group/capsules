@@ -29,7 +29,7 @@
             "path": "capsules/2czpn-vibronic/v1/release.zip",
             "sha256": "86f2176ddea912b5d5da37bd75f1c1f2c480ddd9ddeb6d4bf4a34e49e662a411",
             "size": 90139,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/2czpn-vibronic/v1/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -66,7 +66,7 @@
             "path": "capsules/bigdft-runtime/v1/release.zip",
             "sha256": "af1c05539e1ee07eded6013ec13ef070463bd38746540d7132aeeff3ea7c4826",
             "size": 51179,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/bigdft-runtime/v1/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -104,7 +104,7 @@
             "path": "capsules/osi2026-6a/v1/release.zip",
             "sha256": "182bad1bcabf095967b383a7778f975bd91fab2e32757fb6944179c247dda37a",
             "size": 1737815,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/osi2026-6a/v1/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -134,7 +134,7 @@
             "path": "capsules/osi2026-6a/v2/release.zip",
             "sha256": "3bfa83a7c7d025f1f85a4d758d337c7dd52fc3f142a6afc8608562bc98fbfc50",
             "size": 1899449,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/osi2026-6a/v2/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -164,7 +164,7 @@
             "path": "capsules/osi2026-6a/portability-claude/v1/release.zip",
             "sha256": "684c3378df5d5b5ebc9028809f22213fe4d8f89e04f9fde53e7ffd207c041e91",
             "size": 2161048,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/osi2026-6a/portability-claude/v1/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -201,7 +201,7 @@
             "path": "capsules/psolver-periodic/v1/release.zip",
             "sha256": "7d3c261184581e6cac90943270974659c4c4602ac990142bb79a57d33f5e9197",
             "size": 12971,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/psolver-periodic/v1/release.zip"
           },
           "release": {
             "release_version": "1",
@@ -231,7 +231,7 @@
             "path": "capsules/psolver-periodic/v2/release.zip",
             "sha256": "d6ee4a3c05cdb1296b1c8cbbefaa38428a4c95d48a4b9a62b988578148e9be6b",
             "size": 42277,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/psolver-periodic/v2/release.zip"
           },
           "release": {
             "release_version": "1",

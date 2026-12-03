@@ -14,6 +14,9 @@ Commands
   fetch NAME@VERSION
       Make the archive available locally: keep it if present and matching, otherwise
       download it from the recorded HTTPS URL and check its SHA-256.
+  set-url NAME@VERSION URL
+      Record the HTTPS URL of a published archive (the release asset of the tag).
+      Only after the owner approved publishing it; the SHA-256 stays the reference.
 
 `add` needs the capsule-maker package (it computes content IDs and verifies);
 `check`, `render` and `fetch` use only the standard library.
@@ -266,6 +269,17 @@ def cmd_fetch(a):
     return 0
 
 
+def cmd_set_url(a):
+    if not a.url.startswith("https://"):
+        raise SystemExit("the archive URL must be HTTPS")
+    cat = load_catalog()
+    _, v = find_version(cat, a.ref)
+    v["archive"]["url"] = a.url
+    save_catalog(cat)
+    print(f"{a.ref}: url recorded")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
@@ -276,8 +290,10 @@ def main():
     add.add_argument("--requires", nargs="*", default=[])
     s.add_parser("check"); s.add_parser("render")
     f = s.add_parser("fetch"); f.add_argument("ref")
+    u = s.add_parser("set-url"); u.add_argument("ref"); u.add_argument("url")
     a = p.parse_args()
-    return {"add": cmd_add, "check": cmd_check, "render": cmd_render, "fetch": cmd_fetch}[a.cmd](a) or 0
+    return {"add": cmd_add, "check": cmd_check, "render": cmd_render, "fetch": cmd_fetch,
+            "set-url": cmd_set_url}[a.cmd](a) or 0
 
 
 if __name__ == "__main__":

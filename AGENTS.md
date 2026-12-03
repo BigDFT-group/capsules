@@ -44,3 +44,31 @@ commit. The tag points at the commit recorded in release.json and catalog.json.
 | committing on main | `python3 tools/catalog.py check` reports 0 errors |
 | an umbrella commit | `git subrepo status`: each component at a catalogued child commit |
 | any push | owner approval; list the branches and tags the push creates |
+
+## Publish a new capsule (from any machine)
+
+Remote: `https://github.com/BigDFT-group/capsules`. Version archives are GitHub release
+assets named `release.zip`, at `https://github.com/BigDFT-group/capsules/releases/download/<name>/<version>/release.zip`.
+
+1. The capsule directory is approved by a human (`capsule-maker approve`, never by the agent)
+   and `capsule-maker verify --integrity-only DIR` passes.
+2. `git clone https://github.com/BigDFT-group/capsules.git && cd capsules`
+3. First version, a new lineage: `git switch --orphan <name>/main`. Copy exactly the snapshot
+   files to the root, `capsule-maker verify --integrity-only .`, then `git add -A` and
+   `git commit -m "<name> v1: <objective>"`.
+   Next version: `git switch <name>/main`, replace the files with the approved child snapshot
+   (made with `capsule-maker extend` from the previous version), commit. A different line of
+   work: `git switch -c <name>/<line> <name>/v<k>`.
+4. `git tag <name>/v<n>`, then `capsule-maker release . --ref <name>/main --output /tmp/<name>-v<n>.zip`.
+5. `git switch main`, then
+   `python3 tools/catalog.py add <name> v<n> /tmp/<name>-v<n>.zip --kind <kind> --title "..." --source "..."`
+   (add `--requires NAME@VERSION` when needed). `python3 tools/catalog.py check` must report
+   0 errors. Commit on main.
+6. Only with the owner's explicit approval for this push, list the refs it creates, then:
+   - `git push origin main <name>/main <name>/v<n>`
+   - `gh release create <name>/v<n> "capsules/<name>/v<n>/release.zip#release.zip" --repo BigDFT-group/capsules --verify-tag`
+   - `python3 tools/catalog.py set-url <name>@v<n> https://github.com/BigDFT-group/capsules/releases/download/<name>/v<n>/release.zip`
+   - `python3 tools/catalog.py check`, commit, `git push origin main`.
+
+Without push rights, push the lineage branch and the main commit to a fork and open a pull
+request; the owner creates the tag and the release.

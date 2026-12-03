@@ -3,8 +3,9 @@
 Shared index of the research capsules produced around Capsule-Maker. The
 authoritative versions of the capsules are listed here; Slack is for discussion.
 
-**Status: local draft, not published.** Archive URLs are empty until the owner
-approves publishing them as release assets.
+**Status: published** at https://github.com/BigDFT-group/capsules. Each version's
+archive is the `release.zip` asset of its tag's GitHub release; `catalog.json`
+records the URL and the SHA-256 that `tools/catalog.py fetch` checks.
 
 ## Layout
 
