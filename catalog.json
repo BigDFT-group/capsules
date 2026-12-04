@@ -66,7 +66,7 @@
             "path": "capsules/bigdft-install/v1/release.zip",
             "sha256": "8b876f55b8208cf70ed324ba978965a5f2bfa933be766a590b054bf99d861998",
             "size": 350042,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/bigdft-install/v1/release.zip"
           },
           "release": {
             "release_version": "1",
