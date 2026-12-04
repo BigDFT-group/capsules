@@ -101,9 +101,10 @@ version.
   by URI and hash, never fetched automatically. Capsule integrity does not mean that
   external data is available.
 - **Licenses.** Each capsule may carry its own license, chosen by its authors and
-  reviewers when it is approved. *Status: being defined.* Until a capsule declares
-  one, ask its source (see the catalog `source` field and the review record) before
-  redistributing it.
+  reviewers when it is approved; see [Choosing a license](licenses.html) for what each
+  license means in practice and its impact on umbrellas. *Status: being defined.*
+  Until a capsule declares one, ask its source (see the catalog `source` field and the
+  review record) before redistributing it.
 - **No secrets, no private data.** Credentials, unpublished private data and
   unlicensed third-party material stay out of capsules.
 
