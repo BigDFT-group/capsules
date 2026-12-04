@@ -54,6 +54,7 @@ with your privileges, so read them first.
 | [osi2026-6a](capsules/osi2026-6a/portability-claude/v1/SUMMARY.md) | research | portability-claude/v1 | 1.1 | 81 | LiiiiTx | osi2026-6a@v1 | release-zip `684c3378df5d` |
 | [psolver-periodic](capsules/psolver-periodic/v1/SUMMARY.md) | demo | v1 | 1.0 | 7 | deterministic-fixture-review | — | release-zip `7d3c26118458` |
 | [psolver-periodic](capsules/psolver-periodic/v2/SUMMARY.md) | demo | v2 | 1.1 | 15 | deterministic-fixture-review | psolver-periodic@v1 | release-zip `d6ee4a3c05cd` |
+| [wise-slack-mcp](capsules/wise-slack-mcp/v1/SUMMARY.md) | focused | v1 | 1.0 | 13 | luigigenovese | — | release-zip `f952f72fb99f` |
 <!-- catalog:end -->
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add or update a capsule.

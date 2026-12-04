@@ -279,6 +279,43 @@
           "source": "CapsuleMaker docs/capsules/psolver-periodic-v1"
         }
       ]
+    },
+    {
+      "name": "wise-slack-mcp",
+      "kind": "focused",
+      "title": "Install and check the wise-slack MCP server on any computer, without WISE: own Slack app, one MCP entry for every agent, safety rules (Apache-2.0)",
+      "tags": [
+        "wise-slack"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "wise-slack-mcp/v1",
+          "capsule_id": "sha256:2135fffbc201a73596ae053a68b0c29f6da57905d59e64d71a9bd6033ca0f41d",
+          "schema_version": "1.0",
+          "parent": null,
+          "requires": [],
+          "records": 13,
+          "review": {
+            "reviewer": "luigigenovese",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/wise-slack-mcp/v1/release.zip",
+            "sha256": "f952f72fb99f7ea9b4a1bb3b96bd0ace9f88cc4f676d1cd9faf147095208ddfd",
+            "size": 49118,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/wise-slack-mcp/main",
+            "git_commit": "de24d015a9c7ca91a009f897f1a3dc0347a62437"
+          },
+          "git_commit": "de24d015a9c7ca91a009f897f1a3dc0347a62437",
+          "source": "wise-slack migration test and fixes (wise-slack 0.3.1, commit 520460a), second workstation, 2026-11-29..12-04"
+        }
+      ]
     }
   ]
 }

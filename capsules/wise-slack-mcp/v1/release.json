@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:2135fffbc201a73596ae053a68b0c29f6da57905d59e64d71a9bd6033ca0f41d",
+  "git_commit": "de24d015a9c7ca91a009f897f1a3dc0347a62437",
+  "git_ref": "refs/heads/wise-slack-mcp/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "5ef859f815199bdee08e65d283534b834435bb4f68aaf13cf37fc256258672ca",
+    "capsule.bundle": "2e576c1488772586faaace06ff186fe88643536518b80dca08e0abaae2844ea1"
+  }
+}

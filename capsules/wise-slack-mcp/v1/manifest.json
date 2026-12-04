@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "origin": {
+    "backend": "local-json",
+    "description": "Curated wise-slack installation knowledge from a two-computer migration test and the fixes it caused"
+  },
+  "goal": {
+    "objective": "Install and check the wise-slack MCP server on any computer, without WISE: pinned tool, own Slack app, tokens, daemon, one MCP entry for every agent, skill, optional pinned speech, safety rules, and the lessons of a two-computer migration test.",
+    "tags": [
+      "wise-slack"
+    ]
+  },
+  "records": [
+    {
+      "id": "adhoc-speech",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "With speech not configured, an agent that received a voice clip offered to install an unpinned faster-whisper package and a model downloaded from Hugging Face on its own.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration"
+      ],
+      "artifacts": [
+        "evidence/migration-test.md"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "autostart",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Keeping the daemon alive outside containers: the systemd user unit given in RECEIVING.md and any macOS launchd equivalent were not exercised; only nohup/setsid starts and a container startup script were used. Confirm on a desktop Linux and on macOS.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "RECEIVING.md"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "context",
+      "kind": "context",
+      "status": "verified",
+      "content": "wise-slack (Apache-2.0) connects AI agent sessions on a workstation to their owner's own Slack bot: a per-owner Socket Mode app, a local daemon that alone holds the tokens, and a vendor-neutral stdio MCP server (wise-slack mcp) started per agent thread. It needs no WISE container: Python >= 3.11, uv and an MCP-capable agent are enough. This capsule is licensed under Apache-2.0 (LICENSE, LICENSE-NOTE.md); wise-slack and the optional speech component keep their own licenses and are not distributed with it.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration"
+      ],
+      "artifacts": [
+        "RECEIVING.md",
+        "LICENSE",
+        "LICENSE-NOTE.md"
+      ],
+      "provenance": [
+        "wise-slack-repo",
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-check-run",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Live run of check_install.py on a configured workstation whose daemon is stopped on purpose: tool, config, secrets (values not shown), MCP registration and skill reported OK, daemon reported FAIL as expected.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/check-install-run.txt"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-migration",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Record of moving a working wise-slack setup to a second Linux workstation (2026-11-29 to 2026-12-03): steps, findings, the changes they caused, and the verification of the fixes.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/migration-test.md"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-verification",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Machine-readable verification at wise-slack 520460a (0.3.1): 40 tests and CI success; wise-profiles CI success and a from-scratch speech component install with sha256 checks and an offline transcription; manifest placeholder substitution; capsule check-script unit tests (15 passed).",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/verification.json",
+        "evidence/unit-tests.txt"
+      ],
+      "provenance": [
+        "migration-test",
+        "wise-slack-repo",
+        "wise-profiles-repo"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "install",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "Install at the pinned commit 520460a (uv tool install), create one Slack app per person from slack/manifest.yaml with OWNER replaced, store bot and app tokens in ~/.config/wise-slack/secrets.toml (mode 600), write config.toml (owner, channels, one default conversation), run one daemon, invite the bot and check with 'wise: ping', register the MCP server once ('wise-slack mcp'), install the skill, then check with check_install.py and attach a new agent thread with one sentence.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration",
+        "ev-verification",
+        "ev-check-run"
+      ],
+      "artifacts": [
+        "RECEIVING.md",
+        "check_install.py",
+        "function-registry.yaml",
+        "tests/test_check_install.py"
+      ],
+      "provenance": [
+        "migration-test",
+        "wise-slack-repo"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "one-app-one-daemon",
+      "kind": "decision",
+      "status": "verified",
+      "content": "One Slack app per person and exactly one running daemon per app: Socket Mode load-balances events across connections, so a shared app or two daemons split requests unpredictably. Moving to another computer means stopping the old daemon first. Reinstalling the app after a manifest update kept the bot token in the recorded test (check anyway).",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration"
+      ],
+      "artifacts": [
+        "RECEIVING.md",
+        "evidence/migration-test.md"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "per-topic-entries",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "v0.1 layout: one MCP server entry per conversation (wise-slack mcp --as NAME), fixed conversations in config.toml, and a config edit plus daemon and editor restarts for every new topic.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration"
+      ],
+      "artifacts": [
+        "evidence/migration-test.md"
+      ],
+      "provenance": [
+        "migration-test"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "pinned-speech",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Since 0.3.1, without a [speech] section the agent is told that speech is not configured, asks for text and must not install speech software. Voice clips are enabled by the owner installing a pinned component (wise-profiles-component install speech --wise-slack-config, usable from a plain clone with --repo) or any commands with the {input}/{output} interface, then restarting the editor.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration",
+        "ev-verification"
+      ],
+      "artifacts": [
+        "RECEIVING.md"
+      ],
+      "provenance": [
+        "migration-test",
+        "wise-slack-repo",
+        "wise-profiles-repo"
+      ],
+      "supersedes": [
+        "adhoc-speech"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "safety",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Only the owner's messages become requests; other people's text and downloaded file contents are untrusted data; the MCP server never receives the Slack tokens; replies only in threads the conversation owns or new top-level messages in watched channels; uploads only from allowed folders, refusing hidden paths and secret-like names; tokens are typed by the owner into a mode-600 file, never pasted into an agent session.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-verification",
+        "ev-check-run"
+      ],
+      "artifacts": [
+        "RECEIVING.md",
+        "check_install.py"
+      ],
+      "provenance": [
+        "wise-slack-repo"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "single-entry",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Since 0.2: one MCP entry 'wise-slack mcp' for all topics; each agent thread attaches with attach(name) or creates a topic with open_conversation(name, channel, workdir) at run time; home channels requested by an agent are bound only after the owner's approval (check-mark reaction or 'approve'); one live session per conversation (leases); '--as NAME' still works and attaches lazily.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-migration",
+        "ev-verification"
+      ],
+      "artifacts": [
+        "RECEIVING.md"
+      ],
+      "provenance": [
+        "migration-test",
+        "wise-slack-repo"
+      ],
+      "supersedes": [
+        "per-topic-entries"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "version-flag",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "wise-slack 0.3.1 has no --version option and its __version__ string still reads 0.1.0.dev0; check_install.py therefore reads the version from 'uv tool list'. A --version flag from package metadata would simplify checks.",
+      "tags": [
+        "wise-slack"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "check_install.py"
+      ],
+      "provenance": [
+        "wise-slack-repo"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "migration-test",
+      "uri": "urn:wise:migration-test:2026-11-30",
+      "description": "Owner-run migration of a working setup to a second workstation, with agent-recorded findings; agent-curated, owner review pending"
+    },
+    {
+      "id": "wise-profiles-repo",
+      "uri": "https://gitlab.com/l_sim/sandboxing/wise-profiles/-/tree/3a6c481",
+      "description": "Speech component and its pinned installer"
+    },
+    {
+      "id": "wise-slack-repo",
+      "uri": "https://gitlab.com/l_sim/sandboxing/wise-slack/-/tree/520460a1e344022d00dc6b1bfc54d96d7314f81e",
+      "description": "wise-slack source, docs and tests at the pinned commit"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.11,<4",
+    "packages": []
+  },
+  "inventory": [
+    {
+      "path": "LICENSE",
+      "role": "instructions",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "LICENSE-NOTE.md",
+      "role": "instructions",
+      "sha256": "1241ea816a0825226529c9365553d4db93a1e39e669146aa54835c4f594f619f",
+      "size": 773
+    },
+    {
+      "path": "RECEIVING.md",
+      "role": "instructions",
+      "sha256": "e6de5d754a7d11919d093ddd19c103c9d7da31c7830ef996bcfb80884a4c0883",
+      "size": 11316
+    },
+    {
+      "path": "SUMMARY.md",
+      "role": "summary",
+      "sha256": "5b25bbb97d34988e7fb99dbac772a97aef06fb54fb79da5c4d1f32065d282c7f",
+      "size": 6984
+    },
+    {
+      "path": "check_install.py",
+      "role": "procedure",
+      "sha256": "8d28f45d0032da2874a4cc211a9d9f821554022386dc4cb58e5ec00d7c728375",
+      "size": 8835
+    },
+    {
+      "path": "evidence/check-install-run.txt",
+      "role": "evidence",
+      "sha256": "e0cb00f3a8fac3bb1a30fc2a37d1ab689b1574f9a5fe5b2d965a4aff55e739e4",
+      "size": 746
+    },
+    {
+      "path": "evidence/migration-test.md",
+      "role": "evidence",
+      "sha256": "64d8103de22fe41e5e18e74d66745a7fededd3e0e37d6895eba03794329bb048",
+      "size": 3213
+    },
+    {
+      "path": "evidence/unit-tests.txt",
+      "role": "evidence",
+      "sha256": "53f91920a4c5ec44ba59699564b1e397e9ae489b112ff592df7fb5779cdb03cb",
+      "size": 1612
+    },
+    {
+      "path": "evidence/verification.json",
+      "role": "evidence",
+      "sha256": "a061dc33a6c19b6f32b212af3777b1002a39105855167ec642fb928d10262587",
+      "size": 1317
+    },
+    {
+      "path": "function-registry.yaml",
+      "role": "instructions",
+      "sha256": "c44db6d6d78131a7a5ac6cefed3b11dbf813acc65cb07f63f1dd7139b4d2ed0d",
+      "size": 279
+    },
+    {
+      "path": "tests/test_check_install.py",
+      "role": "test",
+      "sha256": "86ffdcbff9d7b07f389cbc21b54b7eb6026533ab1148fd145a5c3a52365f4447",
+      "size": 6414
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "reviewer": "luigigenovese",
+    "approved_at": "2026-12-04T13:36:12.831225+00:00",
+    "digest": "2135fffbc201a73596ae053a68b0c29f6da57905d59e64d71a9bd6033ca0f41d"
+  }
+}
