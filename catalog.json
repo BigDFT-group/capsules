@@ -305,7 +305,7 @@
             "path": "capsules/wise-slack-mcp/v1/release.zip",
             "sha256": "f952f72fb99f7ea9b4a1bb3b96bd0ace9f88cc4f676d1cd9faf147095208ddfd",
             "size": 49118,
-            "url": null
+            "url": "https://github.com/BigDFT-group/capsules/releases/download/wise-slack-mcp/v1/release.zip"
           },
           "release": {
             "release_version": "1",
