@@ -42,6 +42,43 @@
       ]
     },
     {
+      "name": "bigdft-install",
+      "kind": "focused",
+      "title": "BigDFT core SDK and Suite with CUDA, Kokkos and SIRIUS (CPU/GPU) via ContainerXP: build, GPU validation, bare-metal porting rules (Apache-2.0)",
+      "tags": [
+        "bigdft-install"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "bigdft-install/v1",
+          "capsule_id": "sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6",
+          "schema_version": "1.1",
+          "parent": null,
+          "requires": [],
+          "records": 52,
+          "review": {
+            "reviewer": "luigigenovese",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/bigdft-install/v1/release.zip",
+            "sha256": "8b876f55b8208cf70ed324ba978965a5f2bfa933be766a590b054bf99d861998",
+            "size": 350042,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/bigdft-install/main",
+            "git_commit": "411cfc201923633dc9f419bd9462b4268d7b50fd"
+          },
+          "git_commit": "411cfc201923633dc9f419bd9462b4268d7b50fd",
+          "source": "bigdft-install session on the reference workstation, 2026-12-01..04"
+        }
+      ]
+    },
+    {
       "name": "bigdft-runtime",
       "kind": "focused",
       "title": "BigDFT from the Docker runtime: smoke test, source alignment, scope of a build capsule",

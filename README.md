@@ -47,6 +47,7 @@ with your privileges, so read them first.
 | Capsule | Kind | Version | Schema | Records | Review | Parent | Archive |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | [2czpn-vibronic](capsules/2czpn-vibronic/v1/SUMMARY.md) | research | v1 | 1.0 | 26 | william-dawson | — | release-zip `86f2176ddea9` |
+| [bigdft-install](capsules/bigdft-install/v1/SUMMARY.md) | focused | v1 | 1.1 | 52 | luigigenovese | — | release-zip `8b876f55b820` |
 | [bigdft-runtime](capsules/bigdft-runtime/v1/SUMMARY.md) | focused | v1 | 1.0 | 4 | codex-agent (automated review; no human review) | — | release-zip `af1c05539e1e` |
 | [osi2026-6a](capsules/osi2026-6a/v1/SUMMARY.md) | research | v1 | 1.0 | 63 | LiiiiTx | — | release-zip `182bad1bcabf` |
 | [osi2026-6a](capsules/osi2026-6a/v2/SUMMARY.md) | research | v2 | 1.1 | 88 | LiiiiTx | osi2026-6a@v1 | release-zip `3bfa83a7c7d0` |
