@@ -1,0 +1,3 @@
+patching file modulesets/sirius.modules
+patching file rcfiles/oneapi-cuda-hpc-upstream.rc
+patching file rcfiles/oneapi-cuda-hpc.rc

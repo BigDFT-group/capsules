@@ -1,0 +1,25 @@
+--- UR trace (calls returning errors)
+   ---> urPlatformGetInfo
+   <--- urPlatformGetInfo(.hPlatform = 0x651d9e5c4600, .propName = UR_PLATFORM_INFO_BACKEND, .propSize = 4, .pPropValue = 0x7ffc5eb1ea7c (UR_BACKEND_CUDA), .pPropSizeRet = nullptr) -> UR_RESULT_SUCCESS;
+   ---> urDeviceGet
+   <--- urDeviceGet(.hPlatform = 0x651d9e5c4600, .DeviceType = UR_DEVICE_TYPE_ALL, .NumEntries = 0, .phDevices = nullptr, .pNumDevices = 0x7ffc5eb1e9ec (0)) -> UR_RESULT_ERROR_INVALID_BINARY;
+SYCL Exception encountered: cuda backend failed with error: 7 (UR_RESULT_ERROR_INVALID_BINARY)
+--- native CUDA sm_120
+h[7]=14 no error
+--- elf:
+cuobjdump info    : File '/opt/upstream/lib/ur-adapters/libur_adapter_cuda.so.0.12.0' does not contain device code
+--- ptx:
+cuobjdump info    : File '/opt/upstream/lib/ur-adapters/libur_adapter_cuda.so.0.12.0' does not contain device code
+--- needed:
+ 0x0000000000000001 (NEEDED)             Shared library: [libcuda.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnvidia-ml.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libumf.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmpicxx.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmpifort.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmpi.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsvml.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libirng.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libimf.so]
+--- strings:
+cuModuleLoadDataEx

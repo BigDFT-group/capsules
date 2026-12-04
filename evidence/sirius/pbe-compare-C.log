@@ -1,0 +1,4 @@
+sirius-C8-gk12 | rc=0 | E=-5.20518824470669870E+01 | [find] converged after 27 SCF iterations!
+sirius-C8-gk14 | rc=0 | E=-5.20519354053474430E+01 | [find] converged after 24 SCF iterations!
+bigdft-C8-h0.25 | rc=0 | E=-5.20519354345018641E+01 | 
+bigdft-C8-h0.18 | rc=0 | E=-5.20519373315365570E+01 | 

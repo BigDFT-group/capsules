@@ -1,0 +1,4 @@
+93:/usr/bin/x86_64-linux-gnu-ld.bfd: ../../../lib/libur_common.a(ur_util.cpp.o): relocation R_X86_64_32 against `.rodata.str1.1' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/x86_64-linux-gnu-ld.bfd: ../../../lib/libur_common.a(ur_util.cpp.o): relocation R_X86_64_32 against `.rodata.str1.1' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/x86_64-linux-gnu-ld.bfd: failed to set dynamic section sizes: bad value
+icpx: error: linker command failed with exit code 1 (use -v to see invocation)

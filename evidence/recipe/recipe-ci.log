@@ -1,0 +1,8 @@
+Maximum discrepancy: 7.531752999057062e-13
+Maximum discrepancy: 1.7763568394002505e-12
+Maximum discrepancy: 7.531752999057062e-13
+Test set (2 tests) succeeded!
+Si8-siriusgpu CI-gpu command exit=0
+Maximum discrepancy: 1.7763568394002505e-12
+Test set (2 tests) succeeded!
+Si8-sirius CI-cpu command exit=0

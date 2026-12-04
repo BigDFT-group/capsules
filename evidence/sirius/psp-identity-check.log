@@ -1,0 +1,2 @@
+SIRIUS Si.json local_potential vs SS HGH (Hartree): 535 grid points in 0.01<r<8 bohr, max |diff| = 1.08e-12 Ha
+header: Si.pbe-q4-hgh-Sahas.UPF | core_correction: True | z_valence: 4.0

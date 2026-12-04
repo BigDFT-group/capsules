@@ -1,0 +1,63 @@
+---
+Maximum discrepancy: 0.0
+Maximum tolerance applied: 5.0e-16
+Platform: aadfb664f790
+Seconds needed for the test: 0.78
+Test succeeded: true
+Remarks (Fock): !!map
+  Report:
+    Document: 0
+    Elapsed Time (s): 0.78491476
+    Failed_checks: 0
+    Max_Diff: 0.0
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 0.0
+Maximum tolerance applied: 5.0e-16
+Platform: aadfb664f790
+Seconds needed for the test: 1.24
+Test succeeded: true
+Remarks (Fock): !!map
+  Report:
+    Document: 1
+    Elapsed Time (s): 1.237696602
+    Failed_checks: 0
+    Max_Diff: 0.0
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 0.0
+Maximum tolerance applied: 5.0e-16
+Platform: aadfb664f790
+Seconds needed for the test: 0.67
+Test succeeded: true
+Remarks (Fock): !!map
+  Report:
+    Document: 2
+    Elapsed Time (s): 0.672270634
+    Failed_checks: 0
+    Max_Diff: 0.0
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 0.0
+Maximum tolerance applied: 5.0e-16
+Platform: aadfb664f790
+Seconds needed for the test: 0.6
+Test succeeded: true
+Remarks (Fock): !!map
+  Report:
+    Document: 3
+    Elapsed Time (s): 0.604957778
+    Failed_checks: 0
+    Max_Diff: 0.0
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Document number: 4
+Maximum discrepancy: 0.0
+Maximum tolerance applied: 5.0e-16
+Platform: aadfb664f790
+Seconds needed for the test: 3.3
+Test succeeded: true

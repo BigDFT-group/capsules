@@ -1,0 +1,41 @@
+# SIRIUS default build, Si test (validate/results-sirius)
+## original crash (no ScaLAPACK): Exception in function gemm<std::complex<double> > ... linalg.hpp:815 not compiled with ScaLAPACK
+
+# SIRIUS CPU rebuild attempts
+## attempt 3
+     24 /opt/upstream/include/fmt/format-inl.h:1394:33: error: call to consteval function 'fmt::basic_format_string<char, int>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+     24 /opt/upstream/include/fmt/format-inl.h:1391:33: error: call to consteval function 'fmt::basic_format_string<char, unsigned int &>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+     23 /opt/upstream/include/fmt/format-inl.h:60:22: error: call to consteval function 'fmt::basic_format_string<char, const char (&)[7], int &>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+     23 /opt/upstream/include/fmt/format-inl.h:59:24: error: call to consteval function 'fmt::basic_format_string<char, fmt::basic_string_view<char> &, const char (&)[3]>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+## attempt 4
+      4 collect2: error: ld returned 1 exit status
+      4 /usr/bin/x86_64-linux-gnu-ld.bfd: ../../src/libsirius_cxx.so: undefined reference to `pzhegvx_'
+      4 /usr/bin/x86_64-linux-gnu-ld.bfd: ../../src/libsirius_cxx.so: undefined reference to `pzheevx_'
+      4 /usr/bin/x86_64-linux-gnu-ld.bfd: ../../src/libsirius_cxx.so: undefined reference to `pzheevd_'
+## attempt 5
+      1 CMake Error at /usr/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:67 (message):
+      1     icx: error: linker command failed with exit code 1 (use -v to see invocation)
+      1     /usr/bin/x86_64-linux-gnu-ld.bfd: /opt/intel/oneapi/mkl/2026.1/lib/libmkl_scalapack_lp64.so: undefined reference to `ztrtrs_'
+      1     /usr/bin/x86_64-linux-gnu-ld.bfd: /opt/intel/oneapi/mkl/2026.1/lib/libmkl_scalapack_lp64.so: undefined reference to `ztrsv_'
+## attempt 6
+      1 CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+      1   Could NOT find OpenMP_Fortran (missing: OpenMP_Fortran_FLAGS
+
+# GPU stage
+## sirius-gpu.attempt1
+      1 CMake Error at /usr/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:928 (message):
+      1   to override this version check; however, using an unsupported host compiler
+      1   however, using an unsupported host compiler may cause compilation failure
+## sirius-gpu.attempt2
+     14 /opt/upstream/include/camp/resource.hpp:194:39: error: no type named 'Cuda' in namespace 'camp::resources'
+      1 /opt/upstream/lib/cmake/blt/tests/smoke/blt_cuda_runtime_smoke.cpp:38:21: error: no member named 'memoryClockRate' in 'cudaDeviceProp'
+      1 /opt/upstream/lib/cmake/blt/tests/smoke/blt_cuda_runtime_smoke.cpp:34:17: error: no member named 'memoryClockRate' in 'cudaDeviceProp'
+## umpire-new.attempt1
+      1 /opt/upstream/include/fmt/format-inl.h:60:22: error: call to consteval function 'fmt::basic_format_string<char, const char (&)[7], int &>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+      1 /opt/upstream/include/fmt/format-inl.h:59:24: error: call to consteval function 'fmt::basic_format_string<char, fmt::basic_string_view<char> &, const char (&)[3]>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+      1 /opt/upstream/include/fmt/format-inl.h:1387:35: error: call to consteval function 'fmt::basic_format_string<char, unsigned int &>::basic_format_string<FMT_COMPILE_STRING, 0>' is not a constant expression
+## Umpire 2024.07 vs CUDA 13: CudaAdviseOperation.cpp: no viable conversion from 'int' to 'struct cudaMemLocation'
+## SIRIUS CUDA without Umpire-CUDA: Umpire runtime_error: Allocator "PINNED" not found
+
+# relink: CheSS fakes
+(observed: 'FAKE DESCINIT' then exit status 0)

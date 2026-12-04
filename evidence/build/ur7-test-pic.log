@@ -1,0 +1,5 @@
+CONFIGURE_OK
+BUILD_OK
+libur_adapter_cuda.so
+libur_adapter_cuda.so.0
+libur_adapter_cuda.so.0.12.0

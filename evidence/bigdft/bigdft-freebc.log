@@ -1,0 +1,3 @@
+N2 free | psolver=none | E=-1.98872659858516414E+01 | charge=9.999999654892 | MODEL_NONE  |    Boundary Conditions                 : Free #Code: F
+N2 free | psolver=KOKKOSGPU | E=-1.98872659858516556E+01 | charge=9.999999654892 | MODEL_KOKKOS  |    Boundary Conditions                 : Free #Code: F
+N2 free | psolver=CUDA | E=-1.98872659858516556E+01 | charge=9.999999654892 | MODEL_CUDA  |    Boundary Conditions                 : Free #Code: F

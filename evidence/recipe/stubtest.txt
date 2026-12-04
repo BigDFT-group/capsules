@@ -1,0 +1,4 @@
+bigdft rebuild exit=0
+stub entries in regenerated bigdftvars.sh: 0
+18:44 /opt/bigdft/install/bin/bigdftvars.sh
+libcuda.so.1 -> libcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1

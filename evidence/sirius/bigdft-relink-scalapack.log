@@ -1,0 +1,18 @@
+rcfile patched
+with-ext-linalg=-lmkl_scalapack_lp64 -lmkl_blacs_intelmpi_lp64 -lmkl_intel_lp64
+*** Installing bigdft *** [1/1]
+make DESTDIR=/opt/bigdft/install/_jhbuild/root-bigdft install
+*** success *** [1/1]
+ldd bigdft scalapack/blacs: libmkl_blacs_intelmpi_lp64.so.2 libmkl_scalapack_lp64.so.2 
+Si (no preload) rc=0 
+rc=0
+Si
+Si.json
+Si.out.ref
+Si.out.ref.yaml
+input.yaml
+input_minimal.yaml
+log.yaml
+logfiles
+memstatus.yaml
+out.txt

@@ -1,0 +1,12 @@
+-- LD before:
+/usr/local/cuda-13.3/targets/x86_64-linux/lib/stubs
+-- LD after bigdftvars:
+/usr/local/cuda-13.3/targets/x86_64-linux/lib/stubs
+/usr/local/cuda-13.3/targets/x86_64-linux/lib/stubs
+-- stub dir:
+libcuda.so
+libcuda.so.1
+-- /opt/bigdft/install/lib/libpsolverkokkos.so
+	libcuda.so.1 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/stubs/libcuda.so.1 (0x0000754140c00000)
+-- /opt/bigdft/install/lib/libfutile-1.so
+	libcuda.so.1 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/stubs/libcuda.so.1 (0x00007a164d800000)

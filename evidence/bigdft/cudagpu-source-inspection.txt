@@ -1,0 +1,95 @@
+# CUDAGPU source/binary inspection (bigdft-suite 1cafd12b7, core-built image), 2026-12-01
+## cubins per installed library (cuobjdump -lelf)
+lib/libPSolver-1.so: 3
+lib/libbigdft-1.so: 1
+lib/libfutile-1.so: 1
+lib/libpsolverkokkos.so: 30
+## kernel functions in libbigdft-1.so (cuobjdump -sass | Function)
+0
+## kernel functions in libPSolver-1.so
+110
+## bigdft/src/CUDA objects in the build tree
+commonDef.o
+cudafct.o
+## bigdft/src/CUDA/Makefile.am (sources)
+EXTRA_DIST = Makefile.standalone \
+	precond.cu \
+	density.cu \
+	anasyn.cu \
+	locpot.cu locpot.h \
+	kinetic.cu kinetic.h \
+	compress.cu
+if USE_CUDA_GPU
+sources = \
+	commonDef.cpp commonDef.h \
+	cudafct.cu \
+	kernels_anasyn.hcu \
+	kernels_locpot.hcu \
+	kernels_kinetic.hcu \
+	kernels_compress.hcu \
+	GPUparameters.h \
+	structDef_anasyn.h \
+	structDef_locpot.h \
+	structDef_kinetic.h \
+	read_conf_exception.h \
+	cpp_utils.h
+
+#binding_s_gpu.c check_cuda.h locham.cu
+
+else
+sources = fake_s_gpu.c
+endif
+libCUDA_a_SOURCES = $(sources)
+## bigdft/src/initialization.f90 init_material_acceleration, iacceleration==1
+  if (matacc%iacceleration == 1) then
+     call MPI_COMM_SIZE(bigdft_mpi%mpi_comm,mproc,ierr)
+     !initialize the id_proc per node
+     call processor_id_per_node(iproc,mproc,GPU%id_proc,nproc_node)
+!!$     call sg_init(GPUshare,useGPU,iproc,nproc_node,initerror)
+     !detect if a GPU is present to accelerate blas
+     !if (useGPU == 1) then
+     !   iconv = 1
+        iblas = 1
+     !else
+        !iconv = 0
+      !  iblas = 0
+     !end if
+!!$     if (initerror == 1) then
+!!$        call yaml_warning('(iproc=' // trim(yaml_toa(iproc,fmt='(i0)')) // &
+!!$        &    ') S_GPU library init failed, aborting...')
+!!$        !write(*,'(1x,a)')'**** ERROR: S_GPU library init failed, aborting...'
+!!$        call MPI_ABORT(bigdft_mpi%mpi_comm,initerror,ierror)
+!!$     end if
+
+!!$     if (iconv == 1) then
+!!$        !change the value of the GPU convolution flag defined in the module_base
+!!$        GPUconv=.true.
+!!$     end if
+     if (iblas == 1) then
+        !change the value of the GPU convolution flag defined in the module_base
+        GPUblas=.true.
+     end if
+
+## futile/wrappers/cublas_fake.f90: routines and whether they stop
+cublas_CAXPY() stop
+cublas_CGEMM() stop
+cublas_CHERK() stop
+cublas_CSCAL() stop
+cublas_CTRMM() stop
+cublas_DDOT() stop
+cublas_DGEMM() stop
+cublas_DNRM2() stop
+cublas_DSYRK() stop
+cublas_DTRMM() stop
+cublas_SAXPY() stop
+cublas_SDOT() stop
+cublas_SGEMM() stop
+cublas_SNRM2() stop
+cublas_SSCAL() stop
+cublas_SSYRK() stop
+cublas_STRMM() stop
+poisson_cublas_daxpy() stop
+## futile/wrappers/Makefile.am
+19:CUBLAS_SOURCES = fortran.c
+21:CUBLAS_SOURCES = cublas_fake.f90
+35:libwrappers_a_SOURCES = $(DGEMMSY_SOURCES) $(CUBLAS_SOURCES) $(OCL_SOURCES) \

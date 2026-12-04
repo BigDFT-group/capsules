@@ -1,0 +1,8 @@
+      4      /opt/bigdft/sources/psolver/tests/psaccel-kokkos-gpu.yaml
+      8      MODEL_KOKKOS                      :  5
+      4      MODEL_KOKKOS            :  5
+      8      accel                             : KOKKOSGPU
+      4      keep_gpu_memory                   : Yes #    Do not deallocate GPU memory at each call of the (G)PS routine
+      4      use_gpu_direct                    : Yes #    Force (or not) the usage of GPUdirect communication, if available
+      8    Device acceleration setup:
+      4    GPU acceleration                    :  Yes

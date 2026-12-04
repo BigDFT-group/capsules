@@ -1,0 +1,8 @@
+Final report for writings in stdout ('passed' means all significant floats are correct):
+Final report for yaml outputs: if succeeded                       max diff (significant epsilon)
+.                                   Fock                           Succeeded: 0.0e+00 (5.0e-16)     5.33s
+.                                   PS_Basics_ortho                Succeeded: 1.8e-12 (5.0e-16)     1.43s
+---------------------------------------------------------------------------------------------------------
+                                                               Time Needed for timed tests:0h 0.1m 0.7599999999999998s
+Test set (2 tests) succeeded!
+

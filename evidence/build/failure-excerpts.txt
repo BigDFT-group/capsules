@@ -1,0 +1,111 @@
+# sdk attempt 1 (ground without g++-16): logs/sdk.attempt1.log l.5385-5420
+
+2026-12-01 09:25:29 (4.42 MB/s) - ‘/opt/bigdft/bigdft-upstream-tarballs/intellvm-6.3.0.tar.gz’ saved [264438214]
+
+-- The C compiler identification is IntelLLVM 2026.1.1
+-- The CXX compiler identification is unknown
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/intel/oneapi/mpi/2021.18/bin/mpicc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - failed
+-- Check for working CXX compiler: /opt/intel/oneapi/mpi/2021.18/bin/mpicxx
+-- Check for working CXX compiler: /opt/intel/oneapi/mpi/2021.18/bin/mpicxx - broken
+-- Configuring incomplete, errors occurred!
+CMake Error at /usr/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake:73 (message):
+  The C++ compiler
+
+    "/opt/intel/oneapi/mpi/2021.18/bin/mpicxx"
+
+  is not able to compile a simple test program.
+
+  It fails with the following output:
+
+    Change Dir: '/opt/bigdft/intellvm/CMakeFiles/CMakeScratch/TryCompile-h7EBXW'
+    
+    Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_757dc/fast
+    /usr/bin/gmake  -f CMakeFiles/cmTC_757dc.dir/build.make CMakeFiles/cmTC_757dc.dir/build
+    gmake[1]: Entering directory '/opt/bigdft/intellvm/CMakeFiles/CMakeScratch/TryCompile-h7EBXW'
+    Building CXX object CMakeFiles/cmTC_757dc.dir/testCXXCompiler.cxx.o
+    /opt/intel/oneapi/mpi/2021.18/bin/mpicxx    -o CMakeFiles/cmTC_757dc.dir/testCXXCompiler.cxx.o -c /opt/bigdft/intellvm/CMakeFiles/CMakeScratch/TryCompile-h7EBXW/testCXXCompiler.cxx
+    icpx: warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/usr/lib/gcc/x86_64-linux-gnu/15' would be chosen over '/usr/lib/gcc/x86_64-linux-gnu/16' [-Wgcc-install-dir-libstdcxx]
+    icpx: error: C++ header location not resolved; check installed C++ dependencies
+    gmake[1]: *** [CMakeFiles/cmTC_757dc.dir/build.make:81: CMakeFiles/cmTC_757dc.dir/testCXXCompiler.cxx.o] Error 1
+    gmake[1]: Leaving directory '/opt/bigdft/intellvm/CMakeFiles/CMakeScratch/TryCompile-h7EBXW'
+    gmake: *** [Makefile:134: cmTC_757dc/fast] Error 2
+
+# sdk attempt 2 (UR v6.3.0 vs CUDA 13): logs/sdk.attempt2.log l.5430-5452
+-- Checking for module 'tbb'
+--   Found tbb, version 2023.1.0
+-- Performing Test C_HAS_-Wno-covered-switch-default
+-- Performing Test C_HAS_-Wno-covered-switch-default - Success
+-- Performing Test CXX_HAS_-Wno-covered-switch-default
+-- Performing Test CXX_HAS_-Wno-covered-switch-default - Success
+-- Found Python3: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3.8") found components: Interpreter
+-- Adding 'docs' target for creating a documentation.
+-- Could NOT find Libbacktrace (missing: LIBBACKTRACE_LIBRARIES LIBBACKTRACE_INCLUDE_DIR) 
+-- Using default backtrace for validation
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found suitable version "13.3.73", minimum required is "10.1")
+CMake Error at source/adapters/cuda/CMakeLists.txt:70 (set_target_properties):
+  set_target_properties called with incorrect number of arguments.
+
+
+--   UR_FORMAT_CPP_STYLE not set. Targets: 'generate' and 'check-generated' are not available
+-- Configuring incomplete, errors occurred!
+*** Checking out intellvm *** [1/36]
+wget --continue https://github.com/intel/llvm/archive/refs/tags/v6.3.0.tar.gz -O /opt/bigdft/bigdft-upstream-tarballs/intellvm-6.3.0.tar.gz
+gzip -dc "/opt/bigdft/bigdft-upstream-tarballs/intellvm-6.3.0.tar.gz" | tar xf -
+*** Configuring intellvm *** [1/36]
+cmake -DCMAKE_INSTALL_PREFIX=/opt/upstream -DCMAKE_INSTALL_LIBDIR=lib  -DUR_BUILD_ADAPTER_CUDA=ON -DUR_BUILD_TESTS=OFF -DCMAKE_INSTALL_LIBDIR=lib/ur-adapters -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCUDA_cuda_driver_LIBRARY=/usr/local/cuda-13.3/targets/x86_64-linux/lib/s
+*** Error during phase configure of intellvm: ########## Error running cmake -DCMAKE_INSTALL_PREFIX=/opt/upstream -DCMAKE_INSTALL_LIBDIR=lib  -DUR_BUILD_ADAPTER_CUDA=ON -DUR_BUILD_TESTS=OFF -DCMAKE_INSTALL_LIBDIR=lib/ur-adapters -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DC
+
+# suite attempt 1 (compile wrapper): logs/suite.attempt1.log
+ 
+:: initializing oneAPI environment ...
+   container-entrypoint: BASH_VERSION = 5.3.9(1)-release
+   args: Using "$@" for setvars.sh arguments: 
+:: compiler -- latest
+:: debugger -- latest
+:: dev-utilities -- latest
+:: mkl -- latest
+:: mpi -- latest
+:: tbb -- latest
+:: tcm -- latest
+:: umf -- latest
+:: oneAPI environment initialized ::
+ 
+ 
+:: WARNING: setvars.sh has already been run. Skipping re-execution.
+   To force a re-execution of setvars.sh, use the '--force' option.
+   Using '--force' can result in excessive use of your environment variables.
+  
+usage: source setvars.sh [--force] [--config=file] [--help] [...]
+  --force        Force setvars.sh to re-run, doing so may overload environment.
+  --config=file  Customize env vars using a setvars.sh configuration file.
+  --help         Display this help message and exit.
+  ...            Additional args are passed to individual env/vars.sh scripts
+                 and should follow this script's arguments.
+  
+  Some POSIX shells do not accept command-line options. In that case, you can pass
+  command-line options via the SETVARS_ARGS environment variable. For example:
+  
+  $ SETVARS_ARGS="--config=config.txt" ; export SETVARS_ARGS
+  $ . path/to/setvars.sh
+  
+  The SETVARS_ARGS environment variable is cleared on exiting setvars.sh.
+  
+The oneAPI toolkits no longer support 32-bit libraries, starting with the 2025.0 toolkit release. See the oneAPI release notes for more details.
+  
+
+# ground attempt 1 (no buildx)
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+unknown flag: --progress
+
+Usage:  docker build [OPTIONS] PATH | URL | -
+
+Run 'docker build --help' for more information

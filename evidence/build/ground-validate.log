@@ -1,0 +1,31 @@
+name, compute_cap, driver_version
+NVIDIA GeForce RTX 5070 Ti Laptop GPU, 12.0, 595.99.02
+/usr/local/cuda-13
+/usr/local/cuda-13.3
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+/opt/intel/oneapi/compiler/2026.1/lib
+cuInit(0) = 0
+cuDeviceGetCount = 0 devices = 1
+LOADED: 71eb02400000-71eb02564000 r--p 00000000 103:02 114829249                 /usr/lib/x86_64-linux-gnu/libcuda.so.595.99.02
+LOADED: 71eb02564000-71eb03661000 r-xp 00164000 103:02 114829249                 /usr/lib/x86_64-linux-gnu/libcuda.so.595.99.02
+LOADED: 71eb03661000-71eb07a08000 r--p 01261000 103:02 114829249                 /usr/lib/x86_64-linux-gnu/libcuda.so.595.99.02
+LOADED: 71eb07a08000-71eb07b40000 r--p 05607000 103:02 114829249                 /usr/lib/x86_64-linux-gnu/libcuda.so.595.99.02
+LOADED: 71eb07b40000-71eb07b45000 rw-p 0573f000 103:02 114829249                 /usr/lib/x86_64-linux-gnu/libcuda.so.595.99.02
+/opt/intel/oneapi/compiler/2026.1/bin/icpx
+/opt/intel/oneapi/compiler/2026.1/bin/ifx
+/opt/intel/oneapi/mpi/2021.18/bin/mpirun
+/opt/intel/oneapi/compiler/2026.1/bin/sycl-ls
+icpx: warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/usr/lib/gcc/x86_64-linux-gnu/15' would be chosen over '/usr/lib/gcc/x86_64-linux-gnu/16' [-Wgcc-install-dir-libstdcxx]
+Intel(R) oneAPI DPC++/C++ Compiler 2026.1.1 (2026.1.1.20260724)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/compiler/2026.1/bin/compiler
+Configuration file: /opt/intel/oneapi/compiler/2026.1/bin/compiler/../icpx.cfg
+ifx (IFX) 2026.1.1 20260724
+Copyright (C) 1985-2026 Intel Corporation. All rights reserved.
+
+Intel(R) MPI Library for Linux* OS, Version 2021.18.1 Build 20260626 (id: b44796a)
+Copyright 2003-2026, Intel Corporation.
+UR CUDA adapter is not installed in this ground image.
+Ground validation A-C: OK; continue D-F from the SDK after intellvm v6.3.0 is built.

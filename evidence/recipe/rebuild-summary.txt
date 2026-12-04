@@ -1,0 +1,18 @@
+# recipe-validate.sh on bigdft/core-built:...-blackwell120-r1 (clean image), --gpus all, 2026-12-01 18:37-18:42
+patch applied: 3 files
+upstream camp built (3s)
+upstream umpire built (12s)
+upstream spfft built (17s)
+upstream spla built (21s)
+upstream sirius built (70s)
+/opt/upstream/lib/cmake/camp
+/opt/upstream/lib/cmake/umpire
+SIRIUS_USE_CUDA:BOOL=ON
+SIRIUS_USE_MKL:BOOL=ON
+SIRIUS_USE_SCALAPACK:BOOL=ON
+suite futile built (150s)
+suite chess built (191s)
+suite psolver built (218s)
+suite bigdft built (290s)
+CheSS exported descinit: 0 (0 = no fakes)
+stub entries in bigdftvars.sh: 1   (build env inherited the stub from the image's previous bigdftvars.sh; see stubtest.txt)

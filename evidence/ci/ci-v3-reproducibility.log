@@ -1,0 +1,6 @@
+chk-gpuimg-np2 Si8-sirius.out.report.yaml: Maximum discrepancy: 2.984279490192421e-13 Test succeeded: true 
+chk-gpuimg-np2 Si8-siriusgpu.out.report.yaml: Maximum discrepancy: 2.9416469260468148e-12 Test succeeded: true 
+chk-np1-omp1 Si8-sirius.out.report.yaml: Maximum discrepancy: 1.3997691894473974e-12 Test succeeded: true 
+chk-np2-avx2 Si8-sirius.out.report.yaml: Maximum discrepancy: 2.984279490192421e-13 Test succeeded: true 
+chk-np2-omp2 Si8-sirius.out.report.yaml: Maximum discrepancy: 2.984279490192421e-13 Test succeeded: true 
+chk-np4-compat Si8-sirius.out.report.yaml: Maximum discrepancy: 7.673861546209082e-13 Test succeeded: true 

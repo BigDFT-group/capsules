@@ -1,0 +1,34 @@
+ 
+   container-entrypoint: BASH_VERSION = 5.3.9(1)-release
+   args: Using "$@" for setvars.sh arguments: 
+ 
+UR_ADAPTERS_SEARCH_PATH=/opt/upstream/lib/ur-adapters
+libur_adapter_level_zero.so
+libur_adapter_level_zero.so.0
+libur_adapter_level_zero.so.0.12.0
+libur_adapter_level_zero_v2.so
+libur_adapter_level_zero_v2.so.0
+libur_adapter_level_zero_v2.so.0.12.0
+libur_adapter_opencl.so
+libur_adapter_opencl.so.0
+libur_adapter_opencl.so.0.12.0
+libur_loader.so
+libur_loader.so.0
+libur_loader.so.0.12.0
+<LOADER>[INFO]: loaded adapter 0x0x62d08d262d10 (/opt/upstream/lib/ur-adapters/libur_adapter_cuda.so.0) from /opt/upstream/lib/ur-adapters/libur_adapter_cuda.so.0
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_hip.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_hip.so.0: cannot open shared object file: No such file or directory
+<LOADER>[INFO]: failed to load adapter 'libur_adapter_hip.so.0' with error: libur_adapter_hip.so.0: cannot open shared object file: No such file or directory
+<LOADER>[INFO]: failed to load adapter '/opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_hip.so.0' with error: /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_hip.so.0: cannot open shared object file: No such file
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_level_zero.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_level_zero.so.0: cannot open shared object file: No such file o
+<LOADER>[INFO]: loaded adapter 0x0x62d08d267ea0 (libur_adapter_level_zero.so.0) from /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_level_zero.so.0
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_level_zero_v2.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_level_zero_v2.so.0: cannot open shared object file: No such 
+<LOADER>[INFO]: loaded adapter 0x0x62d08d267460 (libur_adapter_level_zero_v2.so.0) from /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_level_zero_v2.so.0
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_native_cpu.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_native_cpu.so.0: cannot open shared object file: No such file o
+<LOADER>[INFO]: failed to load adapter 'libur_adapter_native_cpu.so.0' with error: libur_adapter_native_cpu.so.0: cannot open shared object file: No such file or directory
+<LOADER>[INFO]: failed to load adapter '/opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_native_cpu.so.0' with error: /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_native_cpu.so.0: cannot open shared object file
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_offload.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_offload.so.0: cannot open shared object file: No such file or dire
+<LOADER>[INFO]: failed to load adapter 'libur_adapter_offload.so.0' with error: libur_adapter_offload.so.0: cannot open shared object file: No such file or directory
+<LOADER>[INFO]: failed to load adapter '/opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_offload.so.0' with error: /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_offload.so.0: cannot open shared object file: No s
+<LOADER>[INFO]: failed to load adapter '/opt/upstream/lib/ur-adapters/libur_adapter_opencl.so.0' with error: /opt/upstream/lib/ur-adapters/libur_adapter_opencl.so.0: cannot open shared object file: No such file or direct
+<LOADER>[INFO]: loaded adapter 0x0x62d08d26a8b0 (libur_adapter_opencl.so.0) from /opt/intel/oneapi/compiler/2026.1/lib/libur_adapter_opencl.so.0
+SYCL Exception encountered: cuda backend failed with error: 7 (UR_RESULT_ERROR_INVALID_BINARY)

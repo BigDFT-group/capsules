@@ -1,0 +1,24 @@
+ci-cpu-pos/Si8-sirius.make.log:Test succeeded: true
+ci-cpu-pos/Si8-sirius.make.log:Max discrepancy  (line 3215): 9.99999993922529e-09 (succeeded < 1e-07)
+ci-cpu-pos/Si8-sirius.make.log:Final report for yaml outputs: if succeeded                       max diff (significant epsilon)
+ci-cpu-pos/Si8-sirius.make.log:Test set (2 tests) succeeded!
+ci-cpu-pos/summary.txt:Si8-sirius CI-cpu command exit=0
+ci-cpu-neg-fakes/summary.txt:Si8-sirius CI-cpu command exit=2
+ci-cpu-neg-fakes/Si8-sirius.make.log:Failure reason: Missing Keys
+ci-cpu-neg-fakes/Si8-sirius.make.log:Test succeeded: false
+ci-cpu-neg-fakes/Si8-sirius.make.log:Max discrepancy : 0.0 (succeeded < 1e-07)
+ci-cpu-neg-fakes/Si8-sirius.make.log:Final report for yaml outputs: if succeeded                       max diff (significant epsilon)
+ci-cpu-neg-fakes/Si8-sirius.make.log:Si8-sirius                          Si8-sirius                     Failed:    0.0e+00 > 1.1e-11 (Missing Keys)    0.00s
+ci-cpu-neg-fakes/Si8-sirius.make.log:Test set failed (1 failed, 1 succeeded), check the above report!
+ci-cpu-neg-fakes/Si8-sirius.make.log:make: *** [Makefile:714: report] Error 1
+ci-gpu-pos/summary.txt:Si8-siriusgpu CI-gpu command exit=0
+ci-gpu-pos/Si8-siriusgpu.make.log:Test succeeded: true
+ci-gpu-pos/Si8-siriusgpu.make.log:Max discrepancy  (line 3350): 1.0000000050247593e-08 (succeeded < 1e-07)
+ci-gpu-pos/Si8-siriusgpu.make.log:Final report for yaml outputs: if succeeded                       max diff (significant epsilon)
+ci-gpu-pos/Si8-siriusgpu.make.log:Test set (2 tests) succeeded!
+ci-gpu-neg-badref/Si8-siriusgpu.make.log:Test succeeded: false
+ci-gpu-neg-badref/Si8-siriusgpu.make.log:Max discrepancy  (line 2763): 1.000000082740371e-08 (succeeded < 1e-07)
+ci-gpu-neg-badref/Si8-siriusgpu.make.log:Final report for yaml outputs: if succeeded                       max diff (significant epsilon)
+ci-gpu-neg-badref/Si8-siriusgpu.make.log:Test set failed (1 failed, 1 succeeded), check the above report!
+ci-gpu-neg-badref/Si8-siriusgpu.make.log:make: *** [Makefile:714: report] Error 1
+ci-gpu-neg-badref/summary.txt:Si8-siriusgpu CI-gpu command exit=2

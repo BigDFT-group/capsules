@@ -1,0 +1,12 @@
+Si8-h0.25-NO | rc=0 | E=-5.59219974072660264E+01 | iter=11 | wall=24.2s | grid=[  0.2443,  0.2443,  0.2443 ] | accel=  No #iproc=0 | 
+Si8-h0.25-OCLGPU | rc=0 | E=-5.59219974072674475E+01 | iter=11 | wall=9.2s | grid=[  0.2443,  0.2443,  0.2443 ] | accel= OpenCL #iproc=0 | 
+Si8-h0.30-NO | rc=0 | E=-5.59219967608221253E+01 | iter=11 | wall=15.0s | grid=[  0.2850,  0.2850,  0.2850 ] | accel=  No #iproc=0 | 
+Si8-h0.30-OCLGPU | rc=0 | E=-5.59219967608222390E+01 | iter=11 | wall=5.3s | grid=[  0.2850,  0.2850,  0.2850 ] | accel= OpenCL #iproc=0 | 
+Si8-h0.35-NO | rc=0 | E=-5.59219809668093646E+01 | iter=11 | wall=8.7s | grid=[  0.3420,  0.3420,  0.3420 ] | accel=  No #iproc=0 | 
+Si8-h0.35-OCLGPU | rc=0 | E=-5.59219809668095564E+01 | iter=11 | wall=3.4s | grid=[  0.3420,  0.3420,  0.3420 ] | accel= OpenCL #iproc=0 | 
+Si8-h0.40-NO | rc=0 | E=-5.59220053651573679E+01 | iter=11 | wall=7.0s | grid=[  0.3665,  0.3665,  0.3665 ] | accel=  No #iproc=0 | 
+Si8-h0.40-OCLGPU | rc=0 | E=-5.59220053651575455E+01 | iter=11 | wall=2.9s | grid=[  0.3665,  0.3665,  0.3665 ] | accel= OpenCL #iproc=0 | 
+Si8-h0.45-NO | rc=0 | E=-5.59220334840788382E+01 | iter=11 | wall=4.8s | grid=[  0.4275,  0.4275,  0.4275 ] | accel=  No #iproc=0 | 
+Si8-h0.45-OCLGPU | rc=0 | E=-5.59220334840788595E+01 | iter=11 | wall=2.1s | grid=[  0.4275,  0.4275,  0.4275 ] | accel= OpenCL #iproc=0 | 
+Si8-h0.50-NO | rc=0 | E=-5.59220334840788382E+01 | iter=11 | wall=4.6s | grid=[  0.4275,  0.4275,  0.4275 ] | accel=  No #iproc=0 | 
+Si8-h0.50-OCLGPU | rc=0 | E=-5.59220334840788595E+01 | iter=11 | wall=2.1s | grid=[  0.4275,  0.4275,  0.4275 ] | accel= OpenCL #iproc=0 | 

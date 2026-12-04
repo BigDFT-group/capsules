@@ -1,0 +1,6 @@
+Si64-h0.35-OCLGPU | rc=0 | E=-4.50124697583444629E+02 | iter=12 | wall=161.8s | grid=[  0.3420,  0.3420,  0.3420 ] | accel= OpenCL #iproc=0 | 
+Si64-h0.35-NO | rc=0 | E=-4.50124697583442810E+02 | iter=12 | wall=607.6s | grid=[  0.3420,  0.3420,  0.3420 ] | accel=  No #iproc=0 | 
+Si64-h0.45-OCLGPU | rc=0 | E=-4.50125103254654732E+02 | iter=12 | wall=80.5s | grid=[  0.4275,  0.4275,  0.4275 ] | accel= OpenCL #iproc=0 | 
+Si64-h0.45-NO | rc=0 | E=-4.50125103254654562E+02 | iter=12 | wall=320.6s | grid=[  0.4275,  0.4275,  0.4275 ] | accel=  No #iproc=0 | 
+Si64-h0.50-OCLGPU | rc=0 | E=-4.50124415781810853E+02 | iter=12 | wall=55.6s | grid=[  0.4886,  0.4886,  0.4886 ] | accel= OpenCL #iproc=0 | 
+Si64-h0.50-NO | rc=0 | E=-4.50124415781808239E+02 | iter=12 | wall=197.0s | grid=[  0.4886,  0.4886,  0.4886 ] | accel=  No #iproc=0 | 

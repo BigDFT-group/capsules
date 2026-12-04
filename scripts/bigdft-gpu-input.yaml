@@ -1,0 +1,26 @@
+  #---------------------------------------------------------------------- Minimal input file
+  #This file indicates the minimal set of input variables which has to be given to perform 
+  #the run. The code would produce the same output if this file is used as input.
+ dft:
+   rmult: 20.0
+   itermax: 10
+   ncong: 3
+ perf:
+   accel: CUDAGPU
+   check_sumrho: 2
+   check_overlap: 2
+ posinp:
+   units: angstroem
+   cell: [5.429810047149657, 5.429810047149657, 5.429810047149657]
+   positions:
+   - Si: [0.0, 0.0, 0.0]
+   - Si: [2.714905023574829, 2.714905023574829, 0.0]
+   - Si: [2.714905023574829, 0.0, 2.714905023574829]
+   - Si: [0.0, 2.714905023574829, 2.714905023574829]
+   - Si: [1.357452034950256, 1.357452034950256, 1.357452034950256]
+   - Si: [4.072357177734375, 4.072357177734375, 1.357452034950256]
+   - Si: [4.072357177734375, 1.357452034950256, 4.072357177734375]
+   - Si: [1.357452034950256, 4.072357177734375, 4.072357177734375]
+   properties:
+     format: xyz
+     source: posinp.xyz

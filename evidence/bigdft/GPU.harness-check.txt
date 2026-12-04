@@ -1,0 +1,7 @@
+python3 /opt/bigdft/install/lib/python3.14/site-packages/futile/fldiff.py --mode=bigdft --discrepancy=1.1e-10 GPU.out.out GPU.out.ref
+max_discrepancy=1.10e-10   file=GPU.out.out   ref=GPU.out.ref
+[0;32mMax discrepancy : 0.0 (succeeded < 1.1e-10)[m
+make check exit=0
+Maximum discrepancy: 343.31791
+Test succeeded: false
+make yaml-check exit=0

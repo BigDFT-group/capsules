@@ -1,0 +1,7 @@
+cpu | perf=NO psolver=none | E=-3.13456915821326234E+01 | charge=31.999999999945 | wfn-accel=  No #iproc= | ps-model=MODEL_NONE  | gpu-process-seen=0
+ps-kokkosgpu | perf=NO psolver=KOKKOSGPU | E= | charge= | wfn-accel= | ps-model= | gpu-process-seen=0
+ps-cuda | perf=NO psolver=CUDA | E= | charge= | wfn-accel= | ps-model= | gpu-process-seen=0
+wfn-cudagpu | perf=CUDAGPU psolver=none | E=-3.47783394424345360E+01 | charge=0.000000000000 | wfn-accel= CUDA #iproc | ps-model=MODEL_NONE  | gpu-process-seen=1
+ps-kokkosgpu | perf=NO psolver=KOKKOSGPU | E=-3.36779824195969013E+01 | charge=31.999999999945 | wfn-accel=  No #iproc= | ps-model=MODEL_KOKKOS  | gpu-process-seen=1
+ps-cuda | perf=NO psolver=CUDA | E=-3.36779824195969013E+01 | charge=31.999999999945 | wfn-accel=  No #iproc= | ps-model=MODEL_CUDA  | gpu-process-seen=1
+cpu-psblock | perf=NO psolver=none | E=-3.13456915821326234E+01 | charge=31.999999999945 | wfn-accel=  No #iproc= | ps-model=MODEL_NONE  | gpu-process-seen=0

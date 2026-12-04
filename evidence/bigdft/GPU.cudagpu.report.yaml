@@ -1,0 +1,497 @@
+---
+All tolerances: !!map
+  Atomic Forces (Ha/Bohr):
+  - Si:
+    - 1.1846105147420003e-07
+  Average noise forces:
+    total: 3.1380436723722884e-08
+    x: 1.8117510559370864e-08
+    y: 1.811750825455322e-08
+    z: 1.8117491854151747e-08
+  Clean forces norm (Ha/Bohr):
+    maxval: 2.051805521748e-07
+  DFT parameters:
+    eXchange Correlation:
+      Exchange-Correlation reference: null
+  Data Writing directory: null
+  Electric Dipole Moment (AU):
+    P vector:
+    - 37.981
+    norm(P): 65.78459
+  Electric Dipole Moment (Debye):
+    P vector:
+    - 96.53699999999999
+    norm(P): 167.20769999999996
+  Geometry Optimization Parameters:
+    Algorithm: null
+  Ground State Optimization:
+  - Hamiltonian Optimization:
+    - Subspace Optimization:
+        Orbitals:
+        - e: 0.2706153848495
+        Wavefunctions Iterations:
+        - NOT SAME LENGTH
+  Input Hamiltonian:
+    Deviation from normalization: 0.9307
+    EKS: NOT SAME KIND
+    Energies:
+      EH: null
+      EXC: 9.43309400974
+      Ekin: NOT SAME KIND
+      Enl: NOT SAME KIND
+      Epot: NOT SAME KIND
+      EvXC: 12.3007509919
+    Orbitals:
+    - e: 0.6526896380284
+    Total electronic charge: 31.999999999945
+  Ion-Ion interaction energy: 8.42140224222021e-09
+  Last Iteration:
+    D: 4.08e-08
+    EKS: 3.432647860147277
+    Energies:
+      EH: null
+      EXC: 9.7314447539
+      Eion: 8.399993589591759e-09
+      Ekin: null
+      Enl: null
+      Epot: null
+      EvXC: 12.6934461611
+    Total electronic charge: 31.999999999825
+    gnrm: null
+    iter: 7.0
+  Reference Paper: null
+  Self-Consistent Cycle Parameters:
+    Wavefunction:
+      Input wavefunction policy: null
+      Output grid policy: null
+      Output wavefunction policy: null
+  Stress Tensor:
+    Pressure:
+      GPa: 343.31791
+      Ha/Bohr^3: 0.011669151906371307
+      PV (Ha): 12.6063628953856
+    Total stress tensor matrix (Ha/Bohr^3):
+    - - 0.0116691519063715
+  Total electronic charge: 31.999999999825
+Failure reason: Missing Keys
+Maximum discrepancy: 343.31791
+Maximum tolerance applied: 6.0
+Missed Reference Items:
+- EH
+- gnrm
+- Ekin
+- Epot
+- Enl
+- EH
+Platform: a69cce9b7fa6
+Seconds needed for the test: 2.12
+Test succeeded: false
+Remarks (GPU): !!map
+  FAILURE:
+    D:
+      Path:
+      - - Last Iteration
+        - D
+      bigtol: 0.6526896267538
+      diff: 4.08e-08
+      ref: -4.08e-08
+      tols: null
+      val: 0.0
+    Deviation from normalization:
+      Path:
+      - - Input Hamiltonian
+        - Deviation from normalization
+      bigtol: 1.1e-11
+      diff: 0.9307
+      ref: 0.0693
+      tols: null
+      val: 1.0
+    EKS:
+      Path:
+      - - Input Hamiltonian
+        - EKS
+      - - - Last Iteration
+          - EKS
+      bigtol: 0.6526896267538
+      diff: 3.432647860147277
+      ref: -31.34569158228726
+      tols: null
+      val: -34.778339442434536
+    EXC:
+      Path:
+      - - Input Hamiltonian
+        - Energies
+        - EXC
+      - - - Last Iteration
+          - Energies
+          - EXC
+      bigtol: 0.6526896267538
+      diff: 9.7314447539
+      ref: -9.43309400974
+      tols: null
+      val: -3.12996166747e-24
+    Eion:
+      Path:
+      - - Last Iteration
+        - Energies
+        - Eion
+      bigtol: 0.6526896267538
+      diff: 8.399993589591759e-09
+      ref: -34.778339434
+      tols: null
+      val: -34.7783394424
+    Ekin:
+      Path:
+      - - Input Hamiltonian
+        - Energies
+        - Ekin
+      bigtol: 1.1e-11
+      diff: 0.0
+      ref: 11.5176088772
+      tols: null
+      val: NaN
+    Enl:
+      Path:
+      - - Input Hamiltonian
+        - Energies
+        - Enl
+      bigtol: 1.1e-11
+      diff: 0.0
+      ref: 8.02024126537
+      tols: null
+      val: NaN
+    Epot:
+      Path:
+      - - Input Hamiltonian
+        - Energies
+        - Epot
+      bigtol: 1.1e-11
+      diff: 0.0
+      ref: -17.8297592745
+      tols: null
+      val: NaN
+    EvXC:
+      Path:
+      - - Input Hamiltonian
+        - Energies
+        - EvXC
+      - - - Last Iteration
+          - Energies
+          - EvXC
+      bigtol: 0.6526896267538
+      diff: 12.6934461611
+      ref: -12.3007509919
+      tols: 1.1e-10
+      val: -4.17327879898e-24
+    GPa:
+      Path:
+      - - Stress Tensor
+        - Pressure
+        - GPa
+      bigtol: 6.0
+      diff: 343.31791
+      ref: -6.19291
+      tols: null
+      val: 337.125
+    Ha/Bohr^3:
+      Path:
+      - - Stress Tensor
+        - Pressure
+        - Ha/Bohr^3
+      bigtol: 6.0
+      diff: 0.011669151906371307
+      ref: -0.000210492883871506
+      tols: null
+      val: 0.0114586590224998
+    Ion-Ion interaction energy:
+      Path:
+      - - Ion-Ion interaction energy
+      bigtol: 1.1e-11
+      diff: 8.42140224222021e-09
+      ref: -34.7783394340131
+      tols: null
+      val: -34.7783394424345
+    P vector:
+      Path:
+      - - Electric Dipole Moment (AU)
+        - P vector
+        - - 0
+      - - - Electric Dipole Moment (Debye)
+          - P vector
+          - - 0
+      bigtol: 6.0
+      diff: 96.53699999999999
+      ref: -37.981
+      tols: 5
+      val: -3.551559e-15
+    PV (Ha):
+      Path:
+      - - Stress Tensor
+        - Pressure
+        - PV (Ha)
+      bigtol: 6.0
+      diff: 12.6063628953856
+      ref: -0.2273986750746
+      tols: null
+      val: 12.378964220311
+    Si:
+      Path:
+      - - Atomic Forces (Ha/Bohr)
+        - - 0
+        - Si
+        - - 0
+      - - - Atomic Forces (Ha/Bohr)
+          - &id001
+            - 4
+          - Si
+          - - 0
+      - - - Atomic Forces (Ha/Bohr)
+          - *id001
+          - Si
+          - - 1
+      bigtol: 6.0
+      diff: 1.1846105147420003e-07
+      ref: 1.620171748577e-07
+      tols: 1.1846104928750004e-07
+      val: 2.804782241452e-07
+    Total electronic charge:
+      Path:
+      - - Input Hamiltonian
+        - Total electronic charge
+      - - - Last Iteration
+          - Total electronic charge
+      - - - Total electronic charge
+      bigtol: 0.6526896267538
+      diff: 31.999999999945
+      ref: 31.999999999945
+      tols: null
+      val: 0.0
+    Total stress tensor matrix (Ha/Bohr^3):
+      Path:
+      - - Stress Tensor
+        - Total stress tensor matrix (Ha/Bohr^3)
+        - - 0
+        - - 0
+      bigtol: 6.0
+      diff: 0.0116691519063715
+      ref: -0.0002104928838715
+      tols: null
+      val: 0.0114586590225
+    e:
+      Path:
+      - - Input Hamiltonian
+        - Orbitals
+        - - 0
+        - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 13
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 14
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 16
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 18
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 19
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 21
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 22
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 23
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 24
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 25
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 26
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 27
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 29
+          - e
+      - - - Input Hamiltonian
+          - Orbitals
+          - - 31
+          - e
+      - - - Ground State Optimization
+          - &id002
+            - 0
+          - Hamiltonian Optimization
+          - &id003
+            - 0
+          - Subspace Optimization
+          - Orbitals
+          - - 0
+          - e
+      - - - Ground State Optimization
+          - *id002
+          - Hamiltonian Optimization
+          - *id003
+          - Subspace Optimization
+          - Orbitals
+          - - 13
+          - e
+      - - - Ground State Optimization
+          - *id002
+          - Hamiltonian Optimization
+          - *id003
+          - Subspace Optimization
+          - Orbitals
+          - - 14
+          - e
+      bigtol: 0.6526896267538
+      diff: 0.6526896380284
+      ref: 0.6526896380284
+      tols: 0.2706151541466
+      val: 6.2440542481314e-310
+    iter:
+      Path:
+      - - Last Iteration
+        - iter
+      bigtol: 0.6526896267538
+      diff: 7.0
+      ref: 9
+      tols: null
+      val: 2
+    maxval:
+      Path:
+      - - Clean forces norm (Ha/Bohr)
+        - maxval
+      bigtol: 6.0
+      diff: 2.051805521748e-07
+      ref: 2.806219824615e-07
+      tols: null
+      val: 4.858025346363e-07
+    norm(P):
+      Path:
+      - - Electric Dipole Moment (AU)
+        - norm(P)
+      - - - Electric Dipole Moment (Debye)
+          - norm(P)
+      bigtol: 6.0
+      diff: 167.20769999999996
+      ref: 167.2077
+      tols: 6
+      val: 1.56355027e-14
+    total:
+      Path:
+      - - Average noise forces
+        - total
+      bigtol: 6.0
+      diff: 3.1380436723722884e-08
+      ref: 3.13804368e-08
+      tols: null
+      val: 7.62771201e-17
+    x:
+      Path:
+      - - Average noise forces
+        - x
+      bigtol: 6.0
+      diff: 1.8117510559370864e-08
+      ref: 1.81175106e-08
+      tols: null
+      val: 4.06291358e-17
+    y:
+      Path:
+      - - Average noise forces
+        - y
+      bigtol: 6.0
+      diff: 1.811750825455322e-08
+      ref: 1.81175083e-08
+      tols: null
+      val: 4.54467832e-17
+    z:
+      Path:
+      - - Average noise forces
+        - z
+      bigtol: 6.0
+      diff: 1.8117491854151747e-08
+      ref: 1.81174919e-08
+      tols: null
+      val: 4.58482526e-17
+  KEY NOT FOUND:
+  - EH: 1.83669139244
+    Path:
+    - Input Hamiltonian
+    - Energies
+  - Path:
+    - Last Iteration
+    gnrm: 7.0e-05
+  - Ekin: 13.4408507031
+    Path: &id004
+    - Last Iteration
+    - Energies
+  - Epot: -16.700615545
+    Path: *id004
+  - Enl: 6.27301326165
+    Path: *id004
+  - EH: 2.54260197521
+    Path: *id004
+  Report:
+    Document: 0
+    Elapsed Time (s): 2.11619747
+    Failed_checks: 52
+    Max_Diff: 343.31791
+    Memory_leaks (B): 0
+    Missed_items: 6
+  problem with length 2:
+  - - Ground State Optimization
+    - *id002
+    - Hamiltonian Optimization
+    - *id003
+    - Subspace Optimization
+    - Wavefunctions Iterations
+---
+Suggestion for tolerances (WARNING! Beware of too high values): !!map
+  GPU:
+    D: 4.081e-08
+    Deviation from normalization: 0.9308
+    EKS: 3.4327
+    EXC: 9.7315
+    Eion: 8.401e-09
+    Ekin: 0.01
+    Enl: 0.01
+    Epot: 0.01
+    EvXC: 12.693999999999999
+    GPa: 343.33
+    Ha/Bohr^3: 0.01168
+    Ion-Ion interaction energy: 8.422e-09
+    P vector: 96.53800000000001
+    PV (Ha): 12.607
+    Si: 1.186e-07
+    Total electronic charge: 32.001
+    Total stress tensor matrix (Ha/Bohr^3): 0.01168
+    e: 0.6528
+    iter: 7.0001
+    maxval: 2.053e-07
+    norm(P): 167.22
+    total: 3.139e-08
+    x: 1.813e-08
+    y: 1.813e-08
+    z: 1.813e-08

@@ -1,0 +1,8 @@
+      8      MODEL_CUDA                        :  1
+      4      MODEL_CUDA              :  1
+      4      accel                             : CUDA
+      4      accel                             : CUDA #   Material Acceleration
+      4      keep_gpu_memory                   : Yes #    Do not deallocate GPU memory at each call of the (G)PS routine
+      4      use_gpu_direct                    : Yes #    Force (or not) the usage of GPUdirect communication, if available
+      8    Device acceleration setup:
+      4    GPU acceleration                    :  Yes

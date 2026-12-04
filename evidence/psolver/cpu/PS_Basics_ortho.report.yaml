@@ -1,0 +1,63 @@
+---
+Maximum discrepancy: 7.771561172376096e-16
+Maximum tolerance applied: 5.0e-16
+Platform: unknown
+Seconds needed for the test: 0.3
+Test succeeded: true
+Remarks (PS_Basics_ortho): !!map
+  Report:
+    Document: 0
+    Elapsed Time (s): 0.302608951
+    Failed_checks: 0
+    Max_Diff: 7.771561172376096e-16
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 1.8474111129762605e-13
+Maximum tolerance applied: 5.0e-16
+Platform: unknown
+Seconds needed for the test: 0.31
+Test succeeded: true
+Remarks (PS_Basics_ortho): !!map
+  Report:
+    Document: 1
+    Elapsed Time (s): 0.310942951
+    Failed_checks: 0
+    Max_Diff: 1.8474111129762605e-13
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 1.8189894035458565e-12
+Maximum tolerance applied: 5.0e-16
+Platform: unknown
+Seconds needed for the test: 0.29
+Test succeeded: true
+Remarks (PS_Basics_ortho): !!map
+  Report:
+    Document: 2
+    Elapsed Time (s): 0.291053631
+    Failed_checks: 0
+    Max_Diff: 1.8189894035458565e-12
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Maximum discrepancy: 7.549516567451064e-15
+Maximum tolerance applied: 5.0e-16
+Platform: unknown
+Seconds needed for the test: 0.52
+Test succeeded: true
+Remarks (PS_Basics_ortho): !!map
+  Report:
+    Document: 3
+    Elapsed Time (s): 0.522751571
+    Failed_checks: 0
+    Max_Diff: 7.549516567451064e-15
+    Memory_leaks (B): 0
+    Missed_items: 0
+---
+Document number: 4
+Maximum discrepancy: 1.8189894035458565e-12
+Maximum tolerance applied: 5.0e-16
+Platform: unknown
+Seconds needed for the test: 1.43
+Test succeeded: true

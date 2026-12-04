@@ -1,0 +1,55 @@
+ 
+:: initializing oneAPI environment ...
+   container-entrypoint: BASH_VERSION = 5.3.9(1)-release
+   args: Using "$@" for setvars.sh arguments: 
+:: compiler -- latest
+:: debugger -- latest
+:: dev-utilities -- latest
+:: mkl -- latest
+:: mpi -- latest
+:: tbb -- latest
+:: tcm -- latest
+:: umf -- latest
+:: oneAPI environment initialized ::
+ 
+== env
+CODENAME=oneapi-cuda-hpc BIGDFT_KOKKOS_CUDA_ARCH=BLACKWELL120
+== stub hygiene (LD_LIBRARY_PATH must not contain stubs)
+OK: no stubs
+== nvidia-smi
+NVIDIA GeForce RTX 5070 Ti Laptop GPU, 12.0, 595.99.02
+== clinfo platforms
+Platform #0: Intel(R) OpenCL
+ `-- Device #0: Intel(R) Core(TM) Ultra 9 275HX
+Platform #1: Portable Computing Language
+ `-- Device #0: cpu-haswell-Intel(R) Core(TM) Ultra 9 275HX
+Platform #2: NVIDIA CUDA
+ `-- Device #0: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+== sycl-ls
+libur_adapter_cuda.so
+libur_adapter_cuda.so.0
+libur_adapter_cuda.so.0.12.0
+SYCL Exception encountered: cuda backend failed with error: 7 (UR_RESULT_ERROR_INVALID_BINARY)
+
+== kokkos config
+/opt/upstream/include/KokkosCore_config.h
+#define KOKKOS_ENABLE_CUDA
+/* #undef KOKKOS_ENABLE_CUDA_RELOCATABLE_DEVICE_CODE */
+/* #undef KOKKOS_ENABLE_CUDA_CONSTEXPR */
+/* #undef KOKKOS_ARCH_ARMV80 */
+/* #undef KOKKOS_ARCH_ARMV8_THUNDERX */
+/* #undef KOKKOS_ARCH_ARMV81 */
+set(PACKAGE_VERSION "5.2.2")
+  set(PACKAGE_VERSION "${PACKAGE_VERSION} (${installedBits}bit)")
+== cuda arch in built libraries
+== onemath header + DFT on the default SYCL device
+header: /opt/upstream/include/oneapi/math.hpp
+libonemath.so
+libonemath.so.0
+libonemath_dft_cufft.so
+libonemath_dft_cufft.so.0
+libonemath_dft_mklcpu.so
+terminate called after throwing an instance of 'sycl::_V1::exception'
+  what():  cuda backend failed with error: 7 (UR_RESULT_ERROR_INVALID_BINARY)
+onemath exit=134
+/v/sdk-validate.sh: line 35:   426 Aborted                    (core dumped) /tmp/om

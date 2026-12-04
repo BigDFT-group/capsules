@@ -1,0 +1,9 @@
+CheSS descinit exports: 0
+futile probe: 
+chess probe: 
+bigdft probe: 
+bigdft links: libmkl_blacs_intelmpi_lp64.so.2 libmkl_scalapack_lp64.so.2 
+Si rc=0
+[find] Total energy                   :    -269.30532785 (Ha),    -538.61065570 (Ry)
+[find] Total energy                   :    -269.30532785 (Ha),    -538.61065570 (Ry)
+ Energy (Hartree)                      : -2.69305328214293866E+02

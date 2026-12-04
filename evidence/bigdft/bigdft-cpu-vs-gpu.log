@@ -1,0 +1,13 @@
+psp: /opt/bigdft/sources/bigdft/utils/PSPfiles/HGH/psppar.Si
+== ACCEL NO rc=0
+ iter:  1, EKS: -3.10812605229982317E+01, gnrm:  9.38E-02, D:  9.58E-01, 
+ iter:  2, EKS: -3.12666691512495376E+01, gnrm:  4.86E-02, D: -1.85E-01, 
+ iter:  3, EKS: -3.13253161145132388E+01, gnrm:  2.83E-02, D: -5.86E-02, 
+ Energy (Hartree)                      : -3.13456915722057019E+01
+   Total electronic charge             :  31.999999999943
+== ACCEL CUDAGPU rc=0
+ iter:  1, EKS: -3.10812605229982317E+01, gnrm:  9.38E-02, D:  9.58E-01, 
+ iter:  2, EKS: -3.12666691512495376E+01, gnrm:  4.86E-02, D: -1.85E-01, 
+ iter:  3, EKS: -3.13253161145132388E+01, gnrm:  2.83E-02, D: -5.86E-02, 
+ Energy (Hartree)                      : -3.13456915722057019E+01
+   Total electronic charge             :  31.999999999943
