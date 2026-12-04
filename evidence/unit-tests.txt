@@ -1,0 +1,21 @@
+# python3 -m unittest discover tests (from the capsule root), 2026-12-03, Python 3.14.4
+test_example_values_fail (test_check_install.ConfigAndSecrets.test_example_values_fail) ... ok
+test_good_config (test_check_install.ConfigAndSecrets.test_good_config) ... ok
+test_missing_workdir_fails (test_check_install.ConfigAndSecrets.test_missing_workdir_fails) ... ok
+test_placeholders_fail (test_check_install.ConfigAndSecrets.test_placeholders_fail) ... ok
+test_readable_secrets_fail (test_check_install.ConfigAndSecrets.test_readable_secrets_fail) ... ok
+test_secrets_ok_and_values_never_shown (test_check_install.ConfigAndSecrets.test_secrets_ok_and_values_never_shown) ... ok
+test_user_token_refused (test_check_install.ConfigAndSecrets.test_user_token_refused) ... ok
+test_codex_and_claude (test_check_install.Registrations.test_codex_and_claude) ... ok
+test_nothing_registered_warns (test_check_install.Registrations.test_nothing_registered_warns) ... ok
+test_per_topic_entries_warn (test_check_install.Registrations.test_per_topic_entries_warn) ... ok
+test_zed_with_comments (test_check_install.Registrations.test_zed_with_comments) ... ok
+test_daemon_down (test_check_install.SkillSpeechTool.test_daemon_down) ... ok
+test_old_skill_warns (test_check_install.SkillSpeechTool.test_old_skill_warns) ... ok
+test_speech_optional_and_missing_command (test_check_install.SkillSpeechTool.test_speech_optional_and_missing_command) ... ok
+test_tool_versions (test_check_install.SkillSpeechTool.test_tool_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.003s
+
+OK

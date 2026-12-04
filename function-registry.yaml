@@ -1,0 +1,6 @@
+functions:
+  check_install:
+    source_file: check_install.py
+    function: check_install
+    description: Read-only check of a wise-slack installation (tool, config, token file permissions, daemon, MCP registrations, skill, speech); never prints token values.
+    file_args: []

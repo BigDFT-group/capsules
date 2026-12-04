@@ -1,0 +1,9 @@
+# python3 check_install.py, run on 2026-12-03 on the computer that handed the Slack app over
+# (its daemon is stopped on purpose: the other computer runs it; one daemon per app).
+OK   tool     ~/.local/bin/wise-slack: v0.3.1
+OK   config   ~/.config/wise-slack/config.toml: owner set, 2 channel(s), default conversation main
+OK   secrets  ~/.config/wise-slack/secrets.toml: mode 600, bot and app tokens present (values not shown)
+FAIL daemon   daemon not reachable (step 5): wise-slack: wise-slack daemon not reachable at ~/.local/state/wise-slack/daemon.sock
+OK   mcp      registered in: Zed
+OK   skill    skill ~/.claude/skills/wise-slack/SKILL.md
+OK   speech   speech not configured (optional): voice clips are answered with a request for text

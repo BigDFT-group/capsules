@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-03",
+  "wise_slack": {
+    "repository": "https://gitlab.com/l_sim/sandboxing/wise-slack",
+    "commit": "520460a1e344022d00dc6b1bfc54d96d7314f81e",
+    "version": "0.3.1",
+    "license": "Apache-2.0",
+    "tests": {"passed": 40, "failed": 0},
+    "ci_pipeline": {"id": 3149473047, "status": "success"}
+  },
+  "wise_profiles": {
+    "repository": "https://gitlab.com/l_sim/sandboxing/wise-profiles",
+    "commits": ["c35236c", "3a6c481"],
+    "tests": {"passed": 29, "failed": 0},
+    "ci_pipeline": {"id": 3149486842, "status": "success", "jobs": ["signatures:push", "lint", "test", "pages"]},
+    "speech_component_install": {
+      "target": "empty temporary directory",
+      "wall_time_s": 17.5,
+      "voice_files_sha256": "4 of 4 match",
+      "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "self_check_transcript": "Hello from the profile",
+      "rerun_changes": "none"
+    }
+  },
+  "slack_manifest_at_commit": {
+    "path": "slack/manifest.yaml",
+    "after_sed_OWNER_to_someone_sha256": "85f08315ee44ae55663fe43d9fdf0ff53b3d4b3eaef2b058d64ca29307202342",
+    "remaining_OWNER_placeholders": 0
+  },
+  "capsule_check_install": {
+    "unit_tests": {"passed": 15, "failed": 0, "file": "evidence/unit-tests.txt"},
+    "live_run": "evidence/check-install-run.txt"
+  }
+}
