@@ -1,8 +1,8 @@
 # Research Capsule
 
-Install BigDFT core SDK and Suite with CUDA and Kokkos (and SIRIUS CPU/GPU) on a local workstation via ContainerXP, validated on GPU, with bare-metal recipes and CI proposal
+Install and validate BigDFT devel on bare-metal remote HPC systems and port the build to additional architectures
 
-Origin: local-json — Curated from the 2026-12-01 bigdft-install session on the reference workstation (journal, logs, validation scripts); assembled by the agent, not yet reviewed.
+Origin: local-json — Bare-metal HPC extension curated from the December 2026 Summer and Adastra installation and RemoteManager staging work.
 
 ## Knowledge
 
@@ -230,6 +230,86 @@ Evidence: ev-build
 Provenance: run-2026-12-01
 Supersedes: none
 
+### hpc-adastra-genoa-result (result, verified)
+
+Genoa native compilation and client imports passed with Cray GNU wrappers, Cray MPICH, FFTW and LibSci. Slurm and threaded MPI probes worked. BigDFT H2 runs timed out during startup on compute nodes and the numerical gate remains unresolved.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session
+Supersedes: none
+
+### hpc-adastra-genoa-startup (failed_attempt, verified)
+
+A compute-node debugger sample caught startup in the dynamic loader. Scratch staging still left both CLI help and H2 runs timing out. The sample identifies a startup stage but does not establish a root cause.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session
+Supersedes: none
+
+### hpc-h2-smoke-example (procedure, unverified)
+
+A reconstructed H2 input and Python sanity check provide a portable start for a CPU smoke. The observed Summer run was -1.135757398372 Ha. The included checker requires a finite energy in a deliberately broad interval rather than claiming convergence or GPU equivalence.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session, hpc-tested-suite
+Supersedes: none
+
+### hpc-native-ledger (evidence, verified)
+
+Sanitized evidence from native HPC builds, H2 checks, cluster access, and the RemoteManager staging tests. The evidence ledger distinguishes observed results from candidate procedures.
+
+Evidence: none
+Provenance: hpc-native-installation-session
+Supersedes: none
+
+### hpc-native-porting (procedure, unverified)
+
+Carry a pinned source, per-ABI prefixes, matched MPI, PIC dependency handling, and separate link, launch, client and numerical checks to each new architecture. The porting checklist distinguishes Summer recovery observations from decisions to revalidate on another site.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session
+Supersedes: none
+
+### hpc-native-procedure (procedure, unverified)
+
+The native installation guide specifies source staging, separate prefixes, matching compiler and MPI modules, shared/PIC dependencies, explicit ASE and Biopython, and a build and client validation sequence. Capsule reference rcfiles represent the observed settings. They were checked offline and the underlying cluster observations are recorded separately.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session, hpc-tested-suite, hpc-cines-guide
+Supersedes: none
+
+### hpc-native-remotemanager (procedure, verified)
+
+The RemoteComputer integration was staged offline for Summer CPU and Adastra Genoa, MI250X and MI300A. A localhost stub reached the configured native build driver. Live submission evidence comes from direct site schedulers and does not establish live use of the new RemoteManager-generated jobs.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session, hpc-remotecomputer-catalog, hpc-rookery-adastra-pr, hpc-marketplace-pr
+Supersedes: none
+
+### hpc-native-scope (correction, verified)
+
+The previously open native remote installation was carried out for Summer CPU and Adastra Genoa. Summer passed an H2 calculation on Torque. Adastra Genoa installed and still needs an end-to-end compute-node pass. HPC Rookery was identified as a facility integration. The parent’s ContainerXP client/Suite SDK, runtime image and issue follow-ups remain separate.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session, hpc-rookery-adastra-pr
+Supersedes: q-next
+
+### hpc-outstanding-gpu (question, unresolved)
+
+MI250X oneAPI syntax checking passed for gfx90a. MI250X and MI300A still need a native Suite build, HIP Kokkos and SYCL/oneMath feature and runtime verification, then a small CPU-versus-GPU numerical cross-check. MI300A uses gfx942 and the MI300 Slurm constraint.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session, hpc-cines-guide
+Supersedes: none
+
+### hpc-summer-result (result, verified)
+
+BigDFT devel 1a73391b6 installed natively on Summer using GNU 9.3 through Intel MPI 2020, MKL and Python 3.12. A Torque job with four reserved slots ran H2 at two ranks and produced -1.135757398372 Ha. PyBigDFT, Futile, ASE and Bio.PDB imports passed.
+
+Evidence: hpc-native-ledger
+Provenance: hpc-native-installation-session
+Supersedes: none
+
 ### hyp-g0 (hypothesis, hypothesis)
 
 The periodic-BC offset comes from a different G=0 (average potential) convention in the GPU PSolver kernels compared with the CPU solver. Supported by the identical trajectories and by its absence in free BC; not yet confirmed in the code. The project owner confirms this is a known issue that would require a partial restructuring of the PSolver acceleration approach; for now it is documented, not fixed.
@@ -294,7 +374,7 @@ Evidence: none
 Provenance: run-2026-12-01, owner-2026-12-01
 Supersedes: none
 
-### q-next (question, unresolved)
+### q-next (question, superseded)
 
 Not covered yet: client and suite SDK types (ContainerXP catalog/matrix), installation on a remote machine ("HPC rookery", project to be identified), a published runtime image to upgrade the bigdft-runtime capsule, and fixes for the bugs in notes/BUGS.md (21 entries). A bare-metal installation (host compilers/MPI/CUDA, bigdft-upstream into a prefix, then Installer.py) was not executed; records tagged baremetal-applicable are expected to carry over, container-tagged ones not.
 
@@ -424,6 +504,12 @@ Supersedes: none
 
 ## Source references
 
+- hpc-cines-guide: https://dci.dci-gitlab.cines.fr/webextranet/user_support/index.html — CINES Adastra access, accelerator and Slurm documentation.
+- hpc-marketplace-pr: https://github.com/BigDFT-group/BigDFT-Agents/pull/11 — BigDFT-Agents marketplace integration PR, open at capsule preparation.
+- hpc-native-installation-session: urn:bigdft:install:native-hpc:2026-12-09 — Sanitized observations from the Summer and Adastra native build, scheduler and smoke sessions.
+- hpc-remotecomputer-catalog: https://gitlab.com/l_sim/remote/computers — RemoteComputer machine catalog. Local integration and its availability boundary are described in REMOTEMANAGER.md.
+- hpc-rookery-adastra-pr: https://github.com/william-dawson/hpc-rookery/pull/17 — Adastra facility integration PR, open at capsule preparation.
+- hpc-tested-suite: https://gitlab.com/l_sim/bigdft-suite/-/tree/1a73391b6b0e9feaa883fed8de05bfdafbbe4801 — Recorded BigDFT Suite source revision, including Adastra rcfiles and Futile allocation behavior.
 - owner-2026-12-01: urn:bigdft:install:owner-review:2026-12-01 — Statements by the project owner in the capsules conversation on 2026-12-01 (G=0 offset known; scope question bare-metal vs Docker).
 - owner-2026-12-04: urn:bigdft:install:owner-review:2026-12-04 — Decisions of the project owner in the capsules conversation on 2026-12-04: the SIRIUS-related build changes are provided as BigDFT Suite commits; license Apache-2.0 for the capsule.
 - run-2026-12-01: urn:bigdft:install:workstation:2026-12-01 — Ground/SDK/Suite builds and GPU validation run on the reference workstation; ContainerXP 7765ad82240881d906c0d6e71682c8915301f69c, BigDFT Suite devel 1cafd12b7 (https://gitlab.com/l_sim/bigdft-suite), Intel LLVM UR v6.3.0/v7.0.0 sources (https://github.com/intel/llvm).
@@ -431,6 +517,12 @@ Supersedes: none
 ## Conflicts
 
 None declared or detected.
+
+## Evolution
+
+Parent: sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6
+New records: hpc-adastra-genoa-result, hpc-adastra-genoa-startup, hpc-h2-smoke-example, hpc-native-ledger, hpc-native-porting, hpc-native-procedure, hpc-native-remotemanager, hpc-native-scope, hpc-outstanding-gpu, hpc-summer-result
+Revised statuses: q-next
 
 ## External artifacts (not automatically fetched)
 
@@ -447,7 +539,7 @@ None declared or detected.
 
 ## Environment
 
-Python >=3.9
+Python >=3.11,>=3.9
 
 ## Receiving instructions
 

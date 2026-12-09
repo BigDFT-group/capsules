@@ -1,13 +1,14 @@
 {
   "schema_version": "1.1",
+  "capsule_id": "sha256:cfc643614cdbba5f87ba80c098b9014b3d6c1b2a89907c678cb73d3f5db0d7be",
   "origin": {
     "backend": "local-json",
-    "description": "Curated from the 2026-12-01 bigdft-install session on the reference workstation (journal, logs, validation scripts); assembled by the agent, not yet reviewed."
+    "description": "Bare-metal HPC extension curated from the December 2026 Summer and Adastra installation and RemoteManager staging work."
   },
   "goal": {
-    "objective": "Install BigDFT core SDK and Suite with CUDA and Kokkos (and SIRIUS CPU/GPU) on a local workstation via ContainerXP, validated on GPU, with bare-metal recipes and CI proposal",
+    "objective": "Install and validate BigDFT devel on bare-metal remote HPC systems and port the build to additional architectures",
     "tags": [
-      "bigdft-install"
+      "bare-metal-hpc"
     ]
   },
   "records": [
@@ -745,6 +746,253 @@
       "sensitive": false
     },
     {
+      "id": "hpc-adastra-genoa-result",
+      "kind": "result",
+      "status": "verified",
+      "content": "Genoa native compilation and client imports passed with Cray GNU wrappers, Cray MPICH, FFTW and LibSci. Slurm and threaded MPI probes worked. BigDFT H2 runs timed out during startup on compute nodes and the numerical gate remains unresolved.",
+      "tags": [
+        "bare-metal-hpc",
+        "adastra",
+        "genoa"
+      ],
+      "references": [],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "hpc-native-installation-session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-adastra-genoa-startup",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "A compute-node debugger sample caught startup in the dynamic loader. Scratch staging still left both CLI help and H2 runs timing out. The sample identifies a startup stage but does not establish a root cause.",
+      "tags": [
+        "bare-metal-hpc",
+        "adastra",
+        "genoa"
+      ],
+      "references": [
+        "hpc-adastra-genoa-result"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "hpc-native-installation-session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-h2-smoke-example",
+      "kind": "procedure",
+      "status": "unverified",
+      "content": "A reconstructed H2 input and Python sanity check provide a portable start for a CPU smoke. The observed Summer run was -1.135757398372 Ha. The included checker requires a finite energy in a deliberately broad interval rather than claiming convergence or GPU equivalence.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [
+        "hpc-summer-result"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [
+        "remote-hpc/smoke/README.md",
+        "remote-hpc/smoke/input.yaml",
+        "remote-hpc/smoke/check.py"
+      ],
+      "provenance": [
+        "hpc-native-installation-session",
+        "hpc-tested-suite"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-native-ledger",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Sanitized evidence from native HPC builds, H2 checks, cluster access, and the RemoteManager staging tests. The evidence ledger distinguishes observed results from candidate procedures.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "remote-hpc/EVIDENCE.md"
+      ],
+      "provenance": [
+        "hpc-native-installation-session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-native-porting",
+      "kind": "procedure",
+      "status": "unverified",
+      "content": "Carry a pinned source, per-ABI prefixes, matched MPI, PIC dependency handling, and separate link, launch, client and numerical checks to each new architecture. The porting checklist distinguishes Summer recovery observations from decisions to revalidate on another site.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [
+        "proc-porting",
+        "hpc-native-procedure"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [
+        "remote-hpc/PORTING.md"
+      ],
+      "provenance": [
+        "hpc-native-installation-session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-native-procedure",
+      "kind": "procedure",
+      "status": "unverified",
+      "content": "The native installation guide specifies source staging, separate prefixes, matching compiler and MPI modules, shared/PIC dependencies, explicit ASE and Biopython, and a build and client validation sequence. Capsule reference rcfiles represent the observed settings. They were checked offline and the underlying cluster observations are recorded separately.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [
+        "proc-build",
+        "proc-porting"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [
+        "remote-hpc/INSTALL.md",
+        "remote-hpc/rcfiles/native-upstream.rc",
+        "remote-hpc/rcfiles/native-cpu.rc",
+        "remote-hpc/rcfiles/adapt-adastra-gpu.py"
+      ],
+      "provenance": [
+        "hpc-native-installation-session",
+        "hpc-tested-suite",
+        "hpc-cines-guide"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-native-remotemanager",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "The RemoteComputer integration was staged offline for Summer CPU and Adastra Genoa, MI250X and MI300A. A localhost stub reached the configured native build driver. Live submission evidence comes from direct site schedulers and does not establish live use of the new RemoteManager-generated jobs.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [
+        "remote-hpc/REMOTEMANAGER.md"
+      ],
+      "provenance": [
+        "hpc-native-installation-session",
+        "hpc-remotecomputer-catalog",
+        "hpc-rookery-adastra-pr",
+        "hpc-marketplace-pr"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-native-scope",
+      "kind": "correction",
+      "status": "verified",
+      "content": "The previously open native remote installation was carried out for Summer CPU and Adastra Genoa. Summer passed an H2 calculation on Torque. Adastra Genoa installed and still needs an end-to-end compute-node pass. HPC Rookery was identified as a facility integration. The parent’s ContainerXP client/Suite SDK, runtime image and issue follow-ups remain separate.",
+      "tags": [
+        "bare-metal-hpc"
+      ],
+      "references": [
+        "hpc-summer-result",
+        "hpc-adastra-genoa-result",
+        "hpc-outstanding-gpu"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "hpc-native-installation-session",
+        "hpc-rookery-adastra-pr"
+      ],
+      "supersedes": [
+        "q-next"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-outstanding-gpu",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "MI250X oneAPI syntax checking passed for gfx90a. MI250X and MI300A still need a native Suite build, HIP Kokkos and SYCL/oneMath feature and runtime verification, then a small CPU-versus-GPU numerical cross-check. MI300A uses gfx942 and the MI300 Slurm constraint.",
+      "tags": [
+        "bare-metal-hpc",
+        "adastra",
+        "mi250x",
+        "mi300a"
+      ],
+      "references": [
+        "hpc-native-procedure"
+      ],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "hpc-native-installation-session",
+        "hpc-cines-guide"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hpc-summer-result",
+      "kind": "result",
+      "status": "verified",
+      "content": "BigDFT devel 1a73391b6 installed natively on Summer using GNU 9.3 through Intel MPI 2020, MKL and Python 3.12. A Torque job with four reserved slots ran H2 at two ranks and produced -1.135757398372 Ha. PyBigDFT, Futile, ASE and Bio.PDB imports passed.",
+      "tags": [
+        "bare-metal-hpc",
+        "summer"
+      ],
+      "references": [],
+      "evidence": [
+        "hpc-native-ledger"
+      ],
+      "artifacts": [],
+      "provenance": [
+        "hpc-native-installation-session"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
       "id": "hyp-g0",
       "kind": "hypothesis",
       "status": "hypothesis",
@@ -944,7 +1192,7 @@
     {
       "id": "q-next",
       "kind": "question",
-      "status": "unresolved",
+      "status": "superseded",
       "content": "Not covered yet: client and suite SDK types (ContainerXP catalog/matrix), installation on a remote machine (\"HPC rookery\", project to be identified), a published runtime image to upgrade the bigdft-runtime capsule, and fixes for the bugs in notes/BUGS.md (21 entries). A bare-metal installation (host compilers/MPI/CUDA, bigdft-upstream into a prefix, then Installer.py) was not executed; records tagged baremetal-applicable are expected to carry over, container-tagged ones not.",
       "tags": [
         "bigdft-install"
@@ -1334,6 +1582,36 @@
   ],
   "sources": [
     {
+      "id": "hpc-cines-guide",
+      "uri": "https://dci.dci-gitlab.cines.fr/webextranet/user_support/index.html",
+      "description": "CINES Adastra access, accelerator and Slurm documentation."
+    },
+    {
+      "id": "hpc-marketplace-pr",
+      "uri": "https://github.com/BigDFT-group/BigDFT-Agents/pull/11",
+      "description": "BigDFT-Agents marketplace integration PR, open at capsule preparation."
+    },
+    {
+      "id": "hpc-native-installation-session",
+      "uri": "urn:bigdft:install:native-hpc:2026-12-09",
+      "description": "Sanitized observations from the Summer and Adastra native build, scheduler and smoke sessions."
+    },
+    {
+      "id": "hpc-remotecomputer-catalog",
+      "uri": "https://gitlab.com/l_sim/remote/computers",
+      "description": "RemoteComputer machine catalog. Local integration and its availability boundary are described in REMOTEMANAGER.md."
+    },
+    {
+      "id": "hpc-rookery-adastra-pr",
+      "uri": "https://github.com/william-dawson/hpc-rookery/pull/17",
+      "description": "Adastra facility integration PR, open at capsule preparation."
+    },
+    {
+      "id": "hpc-tested-suite",
+      "uri": "https://gitlab.com/l_sim/bigdft-suite/-/tree/1a73391b6b0e9feaa883fed8de05bfdafbbe4801",
+      "description": "Recorded BigDFT Suite source revision, including Adastra rcfiles and Futile allocation behavior."
+    },
+    {
       "id": "owner-2026-12-01",
       "uri": "urn:bigdft:install:owner-review:2026-12-01",
       "description": "Statements by the project owner in the capsules conversation on 2026-12-01 (G=0 offset known; scope question bare-metal vs Docker)."
@@ -1350,7 +1628,7 @@
     }
   ],
   "dependencies": {
-    "python": ">=3.9",
+    "python": ">=3.11,>=3.9",
     "packages": []
   },
   "inventory": [
@@ -1387,8 +1665,8 @@
     {
       "path": "SUMMARY.md",
       "role": "summary",
-      "sha256": "eb8a90dea7d42671757b1c2b28b84307f59a47dd2fe01cc33556ddd7c0a3315a",
-      "size": 24071
+      "sha256": "29a8ae1501a650f23f66c855b557f133a7916ae4431f3a421e54a3b78792dbfc",
+      "size": 29613
     },
     {
       "path": "evidence/bigdft/GPU.cudagpu.report.yaml",
@@ -1715,6 +1993,18 @@
       "size": 1628
     },
     {
+      "path": "lineage/parent-39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6/SUMMARY.md",
+      "role": "summary",
+      "sha256": "eb8a90dea7d42671757b1c2b28b84307f59a47dd2fe01cc33556ddd7c0a3315a",
+      "size": 24071
+    },
+    {
+      "path": "lineage/parent-39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6/manifest.json",
+      "role": "data",
+      "sha256": "a863ca119e7ec79b26ce79b2eef39d81ed9b2303eb70c2b9846236ee8f4940a6",
+      "size": 68493
+    },
+    {
       "path": "notes/BUGS.md",
       "role": "instructions",
       "sha256": "1a9b235c8809f8a3d002150b1454a46168c4b4580fc45040e7447d53043eefaf",
@@ -1755,6 +2045,66 @@
       "role": "procedure",
       "sha256": "402c26d453dd68d81b2dfa16d2c414e4c5727c8207727de8e87fa1dd95849de2",
       "size": 1489
+    },
+    {
+      "path": "remote-hpc/EVIDENCE.md",
+      "role": "evidence",
+      "sha256": "cff44d8a9f27a7f551502b661cb129061030fc21f7bf5ef065e3acb80650b9cb",
+      "size": 4119
+    },
+    {
+      "path": "remote-hpc/INSTALL.md",
+      "role": "procedure",
+      "sha256": "bad064019a359ac6232a005d6d6dabf36f1748e6435f15019ba54e24cc3dd3f6",
+      "size": 8144
+    },
+    {
+      "path": "remote-hpc/PORTING.md",
+      "role": "procedure",
+      "sha256": "0f0cd2b639455be1dd1dd751ea7a4eccdc4fcbb6b20622ad15b704c39ea8dfba",
+      "size": 5092
+    },
+    {
+      "path": "remote-hpc/REMOTEMANAGER.md",
+      "role": "procedure",
+      "sha256": "f936819a63e92239d49cbacbf756662d403492a3df97c15e9863949fc5897075",
+      "size": 4056
+    },
+    {
+      "path": "remote-hpc/rcfiles/adapt-adastra-gpu.py",
+      "role": "procedure",
+      "sha256": "2568f6474c6a4d2efc6f6098604f42870fe4f2ef72fc427432b19f00bd1b4677",
+      "size": 1267
+    },
+    {
+      "path": "remote-hpc/rcfiles/native-cpu.rc",
+      "role": "procedure",
+      "sha256": "3eb97fd124d6a1da6fdaf8ebadf00be72c96704b84c344b867804ec15228928a",
+      "size": 2428
+    },
+    {
+      "path": "remote-hpc/rcfiles/native-upstream.rc",
+      "role": "procedure",
+      "sha256": "dd5d4170ddf004d07e1b177f98152a460c56591c95a49e5bb07a490f75daa4bf",
+      "size": 1773
+    },
+    {
+      "path": "remote-hpc/smoke/README.md",
+      "role": "procedure",
+      "sha256": "7d9ec7742c0fd16766820196db23b2472e36f1f3bcae9e39425de5f3db4e9560",
+      "size": 1393
+    },
+    {
+      "path": "remote-hpc/smoke/check.py",
+      "role": "procedure",
+      "sha256": "128a13cd6f344d5b8652725abcc8af1ed035372f2d98a6b67bdab2c0a533f1c2",
+      "size": 790
+    },
+    {
+      "path": "remote-hpc/smoke/input.yaml",
+      "role": "data",
+      "sha256": "43f5cd1a37e3cf8113104052f1de3af42128316f209584256a22a7db6c1c061b",
+      "size": 148
     },
     {
       "path": "scripts/bigdft-freebc.sh",
@@ -1910,11 +2260,9 @@
   "conflicts": [],
   "review": {
     "reviewer": "luigigenovese",
-    "approved_at": "2026-12-04T11:44:14.556821+00:00",
-    "digest": "39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6"
+    "approved_at": "2026-12-09T23:05:21.575915+00:00",
+    "digest": "cfc643614cdbba5f87ba80c098b9014b3d6c1b2a89907c678cb73d3f5db0d7be"
   },
-  "capsule_id": "sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6",
-  "parent": null,
   "external_artifacts": [
     {
       "id": "image-core-built",
@@ -2021,5 +2369,80 @@
       "dependencies": [],
       "required_for_reproduction": false
     }
-  ]
+  ],
+  "parent": {
+    "capsule_id": "sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6",
+    "manifest_sha256": "a863ca119e7ec79b26ce79b2eef39d81ed9b2303eb70c2b9846236ee8f4940a6",
+    "manifest_path": "lineage/parent-39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6/manifest.json",
+    "summary_path": "lineage/parent-39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6/SUMMARY.md",
+    "inherited_record_ids": [
+      "corr-cudagpu-dead",
+      "corr-sirius-gpu",
+      "ctx-host",
+      "ctx-license",
+      "ctx-sources",
+      "dec-chain",
+      "dec-ci-v3",
+      "dec-gcc16",
+      "dec-sirius-scalapack",
+      "dec-suite-commits",
+      "dec-umpire2026",
+      "dec-ur7",
+      "ev-accuracy",
+      "ev-bigdft",
+      "ev-build",
+      "ev-ci",
+      "ev-owner-2026-12-04",
+      "ev-psolver",
+      "ev-recipe",
+      "ev-sdk-validate",
+      "ev-sirius",
+      "fail-buildx",
+      "fail-gcc16",
+      "fail-mpi-fc",
+      "fail-sirius",
+      "fail-stubs",
+      "fail-ur63",
+      "fail-wrapper",
+      "hyp-g0",
+      "proc-build",
+      "proc-hgh2sirius",
+      "proc-porting",
+      "proc-recipes",
+      "q-ci-crosscheck",
+      "q-gitlab-issues",
+      "q-large-cell-int-overflow",
+      "q-next",
+      "q-si-fullpot",
+      "q-sirius-gpu",
+      "q-sycl",
+      "res-accuracy-si8",
+      "res-bigdft-free",
+      "res-bigdft-periodic",
+      "res-ci-v3",
+      "res-cudagpu",
+      "res-pbe-c8",
+      "res-pbe-si8",
+      "res-psolver",
+      "res-recipes-validated",
+      "res-sdk",
+      "res-sirius-cpu",
+      "res-sirius-gpu"
+    ],
+    "new_record_ids": [
+      "hpc-adastra-genoa-result",
+      "hpc-adastra-genoa-startup",
+      "hpc-h2-smoke-example",
+      "hpc-native-ledger",
+      "hpc-native-porting",
+      "hpc-native-procedure",
+      "hpc-native-remotemanager",
+      "hpc-native-scope",
+      "hpc-outstanding-gpu",
+      "hpc-summer-result"
+    ],
+    "revised_record_ids": [
+      "q-next"
+    ]
+  }
 }

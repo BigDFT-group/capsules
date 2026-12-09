@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+dft:
+  hgrids: 0.4
+posinp:
+  units: angstroem
+  positions:
+    - H: [0.0, 0.0, 0.0]
+    - H: [0.0, 0.0, 0.74]

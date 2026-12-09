@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Capsule reference rcfile for a separate, shared-library upstream prefix.
+import os
+import shlex
+
+prefix = os.environ["BIGDFT_UPSTREAM_PREFIX"]
+jobs = int(os.environ.get("BUILD_JOBS", "2"))
+conditions.add("ase")
+modules = ["upstream-suite", "biopython"]
+
+for name in ("FC", "CC", "CXX"):
+    os.environ[name] = os.environ["BIGDFT_" + name]
+
+fortran = shlex.quote(os.environ["FC"])
+module_autogenargs["GaIn"] = "FC=" + fortran + " FCFLAGS='-O2 -fPIC'"
+module_cmakeargs["ntpoly"] = " ".join(
+    ("-DFORTRAN_ONLY=ON", "-DBUILD_SHARED_LIBS=ON",
+     "-DCMAKE_POSITION_INDEPENDENT_CODE=ON", "-DCMAKE_Fortran_COMPILER=" + fortran)
+)
+
+gpu_arch = os.environ.get("BIGDFT_GPU_ARCH")
+if gpu_arch:
+    roc = os.environ["ROCM_PATH"]
+    karch = os.environ["BIGDFT_KOKKOS_ARCH"]
+    hip = "-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=hipcc -DCMAKE_CXX_STANDARD=20"
+    module_cmakeargs["kokkos"] = (
+        f"{hip} -DKokkos_ARCH_{karch}=ON -DKokkos_ENABLE_HIP=ON "
+        "-DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_COMPLEX_ALIGN=ON "
+        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF"
+    )
+    module_cmakeargs["kokkosfft"] = (
+        f"{hip} -DKokkosFFT_ENABLE_FFTW=ON -DKokkosFFT_ENABLE_ROCFFT=ON "
+        "-DKokkosFFT_ENABLE_HIPFFT=OFF -DKokkosFFT_ENABLE_TESTS=OFF "
+        "-DCMAKE_PREFIX_PATH=" + shlex.quote(f"{prefix};{roc}")
+    )
+    module_cmakeargs["onemath"] = (
+        "-DCMAKE_CXX_COMPILER=icpx -DENABLE_ROCFFT_BACKEND=ON "
+        "-DENABLE_MKLCPU_BACKEND=OFF -DENABLE_MKLGPU_BACKEND=OFF "
+        "-DTARGET_DOMAINS=dft -DBUILD_FUNCTIONAL_TESTS=OFF -DBUILD_EXAMPLES=OFF "
+        "-DCMAKE_INSTALL_LIBDIR=lib -DHIP_TARGETS=" + shlex.quote(gpu_arch)
+        + " -DROCFFT_ROOT=" + shlex.quote(roc)
+    )

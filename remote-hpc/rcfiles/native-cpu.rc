@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# Capsule reference rcfile. Select a CPU profile after loading the site modules.
+import os
+from pathlib import Path
+import shlex
+
+prefix = os.environ["BIGDFT_PREFIX"]
+upstream = os.environ["BIGDFT_UPSTREAM_PREFIX"]
+extra_prefixes = [upstream]
+jobs = int(os.environ.get("BUILD_JOBS", "2"))
+flavour = os.environ["BIGDFT_NATIVE_FLAVOUR"]
+fc = os.environ["BIGDFT_FC"]
+f_flags = "-O2 -fPIC -fopenmp"
+flags = [name + "=" + shlex.quote(os.environ["BIGDFT_" + name])
+         for name in ("FC", "CC", "CXX")]
+flags.extend(("--enable-dynamic-libraries", "CFLAGS='-O2 -fPIC'"))
+
+if flavour == "summer":
+    mkl = os.environ["MKLROOT"] + "/lib/intel64"
+    linalg = (
+        f"-L{mkl} -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl"
+    )
+elif flavour == "genoa":
+    fftw = Path(os.environ["FFTW_DIR"])
+    libsci = os.environ["CRAY_LIBSCI_PREFIX_DIR"]
+    mpich = os.environ["CRAY_MPICH_DIR"]
+    f_flags += " -g"
+    linalg = "-lsci_gnu_mpi"
+    paths = [str(Path(upstream) / lib / "pkgconfig") for lib in ("lib", "lib64")]
+    paths += [str(fftw / "pkgconfig"), os.environ.get("PKG_CONFIG_PATH", "")]
+    os.environ["PKG_CONFIG_PATH"] = ":".join(path for path in paths if path)
+    flags.extend((
+        "F77=" + shlex.quote(fc),
+        "--with-fftw-incs=" + shlex.quote(f"-I{fftw.parent / 'include'}"),
+        "--with-fftw-libs=" + shlex.quote(f"-L{fftw} -lfftw3 -lfftw3_omp"),
+        "--with-ext-linalg-path=" + shlex.quote(f"-L{libsci}/lib"),
+        "--with-mpi-include=" + shlex.quote(f"-I{mpich}/include"),
+        "--with-mpi-ldflags=" + shlex.quote(f"-L{mpich}/lib"),
+        "--with-mpi-libs='-lmpi -lmpifort'",
+        "--with-yaml-path=" + shlex.quote(upstream),
+    ))
+else:
+    raise ValueError(f"Unknown BigDFT CPU flavour: {flavour}")
+
+flags.extend(("FCFLAGS=" + shlex.quote(f_flags), "--with-ext-linalg=" + shlex.quote(linalg)))
+autogenargs = " ".join(flags)
+os.environ["BIGDFT_CONFIGURE_FLAGS"] = autogenargs
+module_cmakeargs["ntpoly"] = (
+    "-DFORTRAN_ONLY=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON "
+    "-DCMAKE_Fortran_COMPILER=" + shlex.quote(fc)
+    + " -DCMAKE_Fortran_FLAGS_RELEASE=" + shlex.quote("-O2 -fPIC -fopenmp")
+)
+if flavour == "summer":
+    module_autogenargs["atlab"] = autogenargs + " CPPFLAGS=-DHAVE_STRNDUP=1"
+else:
+    for package in ("futile", "atlab", "psolver"):
+        module_autogenargs[package] = autogenargs

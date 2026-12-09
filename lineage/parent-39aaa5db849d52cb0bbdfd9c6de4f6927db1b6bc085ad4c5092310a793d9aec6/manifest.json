@@ -1,0 +1,2025 @@
+{
+  "schema_version": "1.1",
+  "origin": {
+    "backend": "local-json",
+    "description": "Curated from the 2026-12-01 bigdft-install session on the reference workstation (journal, logs, validation scripts); assembled by the agent, not yet reviewed."
+  },
+  "goal": {
+    "objective": "Install BigDFT core SDK and Suite with CUDA and Kokkos (and SIRIUS CPU/GPU) on a local workstation via ContainerXP, validated on GPU, with bare-metal recipes and CI proposal",
+    "tags": [
+      "bigdft-install"
+    ]
+  },
+  "records": [
+    {
+      "id": "corr-cudagpu-dead",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Correction of res-cudagpu (its remark 'kernels are compiled for sm_120' was wrong): accel CUDAGPU is a dead option. init_material_acceleration has the GPUconv switch commented out and only sets futile's GPUblas; src/CUDA/Makefile.am compiles only commonDef.cpp and cudafct.cu (kernel sources are EXTRA_DIST); libbigdft-1.so contains 0 kernel functions (libPSolver 110). GPUblas routes futile BLAS wrappers to cublas_fake.f90, whose every routine is stop 'FAKE ...' (exit 0). Use OCLGPU for convolutions and PSolver CUDA/KOKKOSGPU for the Poisson solver.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable",
+        "cuda"
+      ],
+      "references": [
+        "res-cudagpu"
+      ],
+      "evidence": [
+        "ev-bigdft"
+      ],
+      "artifacts": [
+        "evidence/bigdft/cudagpu-source-inspection.txt",
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [
+        "res-cudagpu"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "corr-sirius-gpu",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Correction of q-sirius-gpu: SIRIUS is no longer CPU-only. With MKL ScaLAPACK, Umpire/camp v2026.07.2 and CUDA flags for spfft/spla/umpire/sirius (sm_120, g++ host), SIRIUS runs on the GPU and reproduces the CPU energy to 4e-13 Ha (res-sirius-gpu).",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [
+        "res-sirius-gpu",
+        "dec-umpire2026"
+      ],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/pbe-gpu.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [
+        "q-sirius-gpu"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ctx-host",
+      "kind": "context",
+      "status": "verified",
+      "content": "Reference workstation: RTX 5070 Ti Laptop GPU (Blackwell, compute capability 12.0, 12 GB), driver 595.99.02, Docker 29.1.3 with NVIDIA runtime and legacy builder (no buildx), 24 cores, 62 GB RAM.",
+      "tags": [
+        "bigdft-install",
+        "container"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build",
+        "ev-sdk-validate"
+      ],
+      "artifacts": [
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "verified",
+      "references": [
+        "dec-suite-commits"
+      ],
+      "evidence": [
+        "ev-owner-2026-12-04"
+      ],
+      "provenance": [
+        "owner-2026-12-04"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "ctx-license",
+      "kind": "context",
+      "tags": [
+        "bigdft-install"
+      ],
+      "content": "License decided by the owner on 2026-12-04: Apache-2.0 for the material of this capsule (LICENSE, LICENSE-NOTE.md). Changes to BigDFT Suite files are Suite commits under the Suite's license; external artifacts are referenced by digest only.",
+      "artifacts": [
+        "LICENSE-NOTE.md",
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "ctx-sources",
+      "kind": "context",
+      "status": "verified",
+      "content": "Sources: ContainerXP 7765ad82240881d906c0d6e71682c8915301f69c; BigDFT Suite devel 1cafd12b7 exported with git archive (the local checkout had 267 uncommitted changes and was not used); local one-line rcfile patch for UR v7.0.0.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-chain",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Use codename oneapi-cuda-hpc (Ubuntu 26.04, oneAPI 2026.1, CUDA 13.3) with BIGDFT_KOKKOS_CUDA_ARCH=BLACKWELL120: sm_120 requires CUDA >= 12.8 and oneapi-cuda128-hpc-upstream.rc hard-codes sm_75. Core SDK (core-upstream-suite).",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-ci-v3",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Owner decisions on the BigDFT CI proposal (2026-12-01): (1) the stand-alone crosscheck script is only a blueprint; tests must use references and tolerance files in the usual scheme; (2) no cross-code comparison in CI: the SIRIUS reference is validated offline against BigDFT, CI protects the SIRIUS code path against regression, BigDFT is covered by other tests.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "tests"
+      ],
+      "references": [
+        "q-ci-crosscheck"
+      ],
+      "evidence": [
+        "ev-ci"
+      ],
+      "artifacts": [
+        "notes/CI-PROPOSAL.md"
+      ],
+      "provenance": [
+        "run-2026-12-01",
+        "owner-2026-12-01"
+      ],
+      "supersedes": [
+        "q-ci-crosscheck"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-gcc16",
+      "kind": "decision",
+      "status": "verified",
+      "content": "On Ubuntu 26.04 build the ground image with --build-arg EXTRA_APT_PACKAGES='g++-16' so that every installed GCC has C++ headers; no change to the oneAPI configuration is then needed.",
+      "tags": [
+        "bigdft-install",
+        "container"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-sirius-scalapack",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Build SIRIUS 7.10 with -DSIRIUS_USE_MKL=ON -DSIRIUS_USE_SCALAPACK=ON -DMKL_MPI=intelmpi, g++ as C++ compiler and SIRIUS_BUILD_APPS=OFF; put MKL ScaLAPACK/BLACS inside --with-ext-linalg (mkl_configuration) for futile, chess, psolver and bigdft. With --with-ext-linalg, linalg.m4 detects ScaLAPACK only inside that line; this removes CheSS's exit-0 fake BLACS routines.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "BUILD.md",
+        "scripts/sirius/suite-scalapack-rebuild.sh",
+        "scripts/sirius/sirius-rebuild.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "verified",
+      "references": [
+        "proc-recipes",
+        "res-ci-v3",
+        "dec-ur7"
+      ],
+      "evidence": [
+        "ev-owner-2026-12-04"
+      ],
+      "provenance": [
+        "owner-2026-12-04"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "dec-suite-commits",
+      "kind": "decision",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "baremetal-applicable"
+      ],
+      "content": "The BigDFT Suite changes found and validated in this work (UR v7 rcfile arguments; CUDA stub off LD_LIBRARY_PATH and MKL ScaLAPACK for futile/chess in oneapi-cuda-hpc.rc; Umpire/camp v2026.07.2; SIRIUS CPU/GPU settings in a dedicated rcfile pair oneapi-cuda-sirius(.rc, -upstream.rc); Si8-sirius/Si8-siriusgpu regression tests; CI jobs gated by RUN_SIRIUS_TESTS) are provided as Suite commits on branch feat/sirius-oneapi-cuda (devel 1e61016a4), proposed for merging. SUITE-CHANGES.md lists them with the bugs they fix.",
+      "artifacts": [
+        "SUITE-CHANGES.md"
+      ]
+    },
+    {
+      "id": "dec-umpire2026",
+      "kind": "decision",
+      "status": "verified",
+      "content": "For SIRIUS on the GPU with CUDA 13, bump Umpire and camp to v2026.07.2 (release tarballs with bundled BLT); build Umpire with g++, CUDA host compiler g++ for all CUDA modules, CMAKE_CUDA_ARCHITECTURES=120.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "BUILD.md",
+        "scripts/sirius/umpire-new.sh",
+        "scripts/sirius/umpire-new-sirius.sh",
+        "scripts/sirius/umpire-fixup-sirius.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dec-ur7",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Use +oneapi (intellvm-oneapi-2026.1, Unified Runtime v7.0.0) and give it the CUDA adapter arguments via a local rcfile patch. UR v6.3.0 cannot configure against CUDA 13 (unquoted CUDAToolkit_INCLUDE_DIRS, two dirs in CUDA 13); v7.0.0 quotes them and builds with PIC.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "BUILD.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "verified",
+      "references": [],
+      "evidence": [],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "ev-accuracy",
+      "kind": "evidence",
+      "content": "Logs of the BigDFT grid scans (Si8, Si64) and the SIRIUS cutoff scan with the identical SS HGH-K+NLCC psp, used to validate the SIRIUS build against BigDFT.",
+      "artifacts": [
+        "evidence/study/hscan-Si64.log",
+        "evidence/study/hscan-Si8.log",
+        "evidence/study/sirius-conv.log",
+        "scripts/study/hscan.sh",
+        "scripts/study/sirius-conv.sh"
+      ],
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "accuracy"
+      ]
+    },
+    {
+      "id": "ev-bigdft",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "BigDFT variant runs (Si8 periodic; N2 free BC), GPU usage probe, CPU vs CUDAGPU comparison, harness text vs yaml check.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/bigdft/bigdft-variants.log",
+        "evidence/bigdft/bigdft-freebc.log",
+        "evidence/bigdft/bigdft-gpu-usage.log",
+        "evidence/bigdft/bigdft-cpu-vs-gpu.log",
+        "evidence/bigdft/GPU.cudagpu.report.yaml",
+        "evidence/bigdft/GPU.harness-check.txt",
+        "scripts/bigdft-variants.sh",
+        "scripts/bigdft-freebc.sh",
+        "scripts/bigdft-gpu-input.yaml",
+        "tests/test_recorded_numbers.py"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-build",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Build evidence: ground validation, failure excerpts of the failed attempts, SHA-256 of the full logs, UR v7.0.0 PIC/no-PIC tests, stub diagnosis.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/build/ground-validate.log",
+        "evidence/build/failure-excerpts.txt",
+        "evidence/build/full-log-sha256.txt",
+        "evidence/build/ur7-link-error.log",
+        "evidence/build/ur7-test-pic.log",
+        "evidence/build/stub-diagnosis.log",
+        "notes/JOURNAL.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "external_artifacts": [
+        "image-ground-r2",
+        "image-core-sdk",
+        "image-core-built",
+        "log-ground2-log",
+        "log-sdk-log",
+        "log-suite-log",
+        "log-sdk-attempt1-log",
+        "log-sdk-attempt2-log"
+      ]
+    },
+    {
+      "id": "ev-ci",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Outputs of the CI v3 harness runs (exit codes of the exact CI commands, fldiff_yaml report verdicts per configuration) and the owner's CI decisions as recorded in notes/CI-PROPOSAL.md.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/ci/ci-v3-commands.log",
+        "evidence/ci/ci-v3-reproducibility.log",
+        "notes/CI-PROPOSAL.md"
+      ],
+      "provenance": [
+        "run-2026-12-01",
+        "owner-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-owner-2026-12-04",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Owner decisions in the capsules conversation, 2026-12-04: the SIRIUS-related build changes are BigDFT Suite commits (SUITE-CHANGES.md); the capsule is licensed under Apache-2.0 (LICENSE-NOTE.md).",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "LICENSE-NOTE.md",
+        "SUITE-CHANGES.md"
+      ],
+      "provenance": [
+        "owner-2026-12-04"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "external_artifacts": [
+        "image-ground-r2",
+        "image-core-sdk",
+        "image-core-built",
+        "log-ground2-log",
+        "log-sdk-log",
+        "log-suite-log",
+        "log-sdk-attempt1-log",
+        "log-sdk-attempt2-log"
+      ]
+    },
+    {
+      "id": "ev-psolver",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "PSolver regression reports (PS_Basics_ortho, Fock) for CPU, Kokkos-CUDA and native CUDA, with the backend actually used.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/psolver/cpu/PS_Basics_ortho.report.yaml",
+        "evidence/psolver/cpu/Fock.report.yaml",
+        "evidence/psolver/cpu/report.log",
+        "evidence/psolver/cpu/accel-evidence.txt",
+        "evidence/psolver/kokkosgpu/PS_Basics_ortho.report.yaml",
+        "evidence/psolver/kokkosgpu/Fock.report.yaml",
+        "evidence/psolver/kokkosgpu/report.log",
+        "evidence/psolver/kokkosgpu/accel-evidence.txt",
+        "evidence/psolver/cuda/PS_Basics_ortho.report.yaml",
+        "evidence/psolver/cuda/Fock.report.yaml",
+        "evidence/psolver/cuda/report.log",
+        "evidence/psolver/cuda/accel-evidence.txt",
+        "scripts/psolver-validate.sh",
+        "scripts/psaccel-cuda.yaml",
+        "tests/test_recorded_numbers.py"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-recipe",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Outputs of the recipe validation: patch application, rebuild summary, CI tests on the rebuilt image, stub-free bigdftvars.sh check.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/recipe/patch.log",
+        "evidence/recipe/rebuild-summary.txt",
+        "evidence/recipe/recipe-ci.log",
+        "evidence/recipe/stubtest.txt"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-sdk-validate",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "SDK validation output: environment, stub hygiene, nvidia-smi, clinfo, sycl-ls failure with UR traces, Kokkos config, onemath header and libraries.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/build/sdk-validate.log",
+        "evidence/build/sycl-debug.log",
+        "evidence/build/sycl-trace.log",
+        "scripts/sdk-validate.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "ev-sirius",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "SIRIUS evidence: CPU+ScaLAPACK final run, rcfile relink logs, PBE cross-checks Si8 and C8, GPU vs CPU, generated-psp run, psp identity check, failure excerpts of the SIRIUS/Umpire attempts, generated C.json.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "evidence/sirius/sirius-cpu-final.log",
+        "evidence/sirius/bigdft-relink-scalapack.log",
+        "evidence/sirius/sirius-cpu-preload.log",
+        "evidence/sirius/pbe-compare.log",
+        "evidence/sirius/pbe-compare-C.log",
+        "evidence/sirius/pbe-gpu.log",
+        "evidence/sirius/pbe-gen.log",
+        "evidence/sirius/psp-identity-check.log",
+        "evidence/sirius/failure-excerpts.txt",
+        "evidence/sirius/C.gen.json",
+        "tests/test_recorded_numbers.py"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "external_artifacts": [
+        "image-core-built-sirius-cpu",
+        "image-core-built-sirius-gpu"
+      ]
+    },
+    {
+      "id": "fail-buildx",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "docker build --progress=plain failed instantly: no buildx on the host; the legacy builder rejects --progress. Fixed by dropping the flag.",
+      "tags": [
+        "bigdft-install",
+        "container"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "evidence/build/failure-excerpts.txt"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-gcc16",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "First SDK build: intellvm configure failed, 'icpx: error: C++ header location not resolved'. Ubuntu 26.04 installs gcc-16 (via gfortran-16) without g++-16; icpx picks GCC 16. Fixed by dec-gcc16 (a cfg-based GCC 15 pin also worked).",
+      "tags": [
+        "bigdft-install",
+        "container"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "evidence/build/failure-excerpts.txt",
+        "scripts/ground-gcc15-workaround.Dockerfile"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-mpi-fc",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "make check in the build tree failed: Intel MPI mpif90 called gfortran because I_MPI_F90/CC/CXX are only set inside the Installer. Worked around by exporting I_MPI_F90=ifx I_MPI_CC=icx I_MPI_CXX=icpx.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-psolver"
+      ],
+      "artifacts": [
+        "scripts/psolver-validate.sh",
+        "notes/BUGS.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-sirius",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "SIRIUS path failures and fixes: default build aborts after SCF (no ScaLAPACK); icpx breaks fmt consteval (use g++); MKL_MPI defaulted to mpich; SIRIUS apps fail to link ScaLAPACK (apps off); global linker flags break CMake OpenMP_Fortran detection; libsirius_cxx lacks ScaLAPACK dependency (link it in BigDFT linalg); CheSS fakes stop with exit status 0; nvcc rejects icx host; Umpire 2024.07 incompatible with CUDA 13; SIRIUS+CUDA needs Umpire PINNED allocator; Umpire 2026 installs into its source dir under jhbuild.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/failure-excerpts.txt",
+        "notes/BUGS.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-stubs",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "First GPU test runs failed with 'cudaErrorStubLibrary' (Kokkos) and 'GPUassert: CUDA driver is a stub library' (futile): oneapi-cuda-hpc.rc l.27 prepends the CUDA stub dir to LD_LIBRARY_PATH and the Installer freezes it into bigdftvars.sh. Worked around by stripping /stubs from LD_LIBRARY_PATH.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build",
+        "ev-psolver"
+      ],
+      "artifacts": [
+        "evidence/build/stub-diagnosis.log",
+        "notes/BUGS.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-ur63",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "Second SDK build: UR v6.3.0 CUDA adapter configure failed at source/adapters/cuda/CMakeLists.txt:70 (set_target_properties wrong argument count) against CUDA 13.3. Fixed by dec-ur7.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "evidence/build/failure-excerpts.txt"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "fail-wrapper",
+      "kind": "failed_attempt",
+      "status": "verified",
+      "content": "/bin/compile_bigdft-suite.sh exits 3 in 1 s: it re-sources oneAPI setvars.sh already sourced by the container entrypoint, and set -e aborts. Worked around by calling Installer.py build directly.",
+      "tags": [
+        "bigdft-install",
+        "container"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build"
+      ],
+      "artifacts": [
+        "evidence/build/failure-excerpts.txt"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "hyp-g0",
+      "kind": "hypothesis",
+      "status": "hypothesis",
+      "content": "The periodic-BC offset comes from a different G=0 (average potential) convention in the GPU PSolver kernels compared with the CPU solver. Supported by the identical trajectories and by its absence in free BC; not yet confirmed in the code. The project owner confirms this is a known issue that would require a partial restructuring of the PSolver acceleration approach; for now it is documented, not fixed.",
+      "tags": [
+        "bigdft-install",
+        "gpu-psolver",
+        "baremetal-applicable"
+      ],
+      "references": [
+        "res-bigdft-free"
+      ],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "run-2026-12-01",
+        "owner-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "proc-build",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "Exact ground, core SDK and Suite build commands, runtime environment workarounds and validation commands for the local workstation (BUILD.md). Scope: container route only (ContainerXP ground + SDK images); no bare-metal installation was executed.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-build",
+        "ev-sdk-validate",
+        "ev-psolver",
+        "ev-bigdft"
+      ],
+      "artifacts": [
+        "BUILD.md",
+        "scripts/sdk-validate.sh",
+        "scripts/psolver-validate.sh",
+        "scripts/bigdft-variants.sh",
+        "scripts/bigdft-freebc.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "proc-hgh2sirius",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "scripts/sirius/hgh2sirius.py converts BigDFT HGH/HGH-K(+NLCC) psppar YAML to SIRIUS species JSON (beta = 2 r p, D = h/4, core = c/(4 pi) exp(-r^2/2rc^2), Hartree, log grid). Validated: all fields of the shipped Si.json reproduced to <= 6e-11; Si8 energy with the generated file 4e-11 Ha from the shipped one; used for C8. Initial-guess valence density approximated by a Gaussian.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "scripts/sirius/hgh2sirius.py",
+        "evidence/sirius/pbe-gen.log",
+        "scripts/sirius/pbe-gen.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "proc-porting",
+      "kind": "procedure",
+      "status": "unverified",
+      "content": "Porting rules for another machine (PORTING-RULES.md): GPU arch to Kokkos arch and minimum CUDA, driver/toolkit, builder, UR v7 + PIC, distribution compilers, clean export, stub hygiene, MPI variables, driver requirement, validation pitfalls. Derived from one machine; to be confirmed by a second installation.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "PORTING-RULES.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "verified",
+      "references": [],
+      "evidence": [
+        "ev-recipe"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "proc-recipes",
+      "kind": "procedure",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable",
+        "sirius",
+        "cuda"
+      ],
+      "content": "Recipes for other machines (container or bare metal): recipes/bigdft-suite-cuda-sirius.patch (patch -p1 on bigdft-suite 1cafd12b7) changes oneapi-cuda-hpc.rc (no CUDA stub on LD_LIBRARY_PATH; MKL ScaLAPACK/BLACS inside --with-ext-linalg also for futile/chess), oneapi-cuda-hpc-upstream.rc (UR v7 CUDA args; SIRIUS 7.x options MKL/ScaLAPACK/OpenMP/MKL_MPI=intelmpi/apps off/g++; SIRIUS+SpFFT+SpLA CUDA with g++ host, switch BIGDFT_SIRIUS_CUDA=0; camp/Umpire CUDA, tests off) and sirius.modules (Umpire/camp v2026.07.2). recipes/bare-metal-env.sh sets the runtime environment. Knobs: BIGDFT_KOKKOS_CUDA_ARCH, CUDA root, /opt/upstream prefix.",
+      "artifacts": [
+        "recipes/README.md",
+        "recipes/bare-metal-env.sh"
+      ]
+    },
+    {
+      "id": "q-ci-crosscheck",
+      "kind": "question",
+      "status": "superseded",
+      "content": "Owner request: add a BigDFT CI test cross-checking BigDFT wavelets and SIRIUS plane waves on Si8/C8 PBE with identical SS psp (tolerance from the observed convergence), plus SIRIUS GPU vs CPU on GPU runners. Proposal written in notes/CI-PROPOSAL.md (test layout, references, tolerances, integration); nothing committed.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "tests"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "notes/CI-PROPOSAL.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-gitlab-issues",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "GitLab issue drafts for BigDFT Suite on installation/build problems (issue-drafts/, INDEX.md): bugs 12, 6/16/18/19/21, 20, 14, 13, 15/17; ContainerXP items (bugs 1, 3, 4, 7) listed separately. Runtime/physics drafts (07 SCF divergence, 08 virtual states, 09 GGA+NLCC grid) are kept outside this capsule. Posting requires the owner's explicit go per issue.",
+      "tags": [
+        "bigdft-install",
+        "issues"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "issue-drafts/INDEX.md",
+        "issue-drafts/01-cuda-stub-in-ld-library-path.md",
+        "issue-drafts/02-sirius-build-chain.md",
+        "issue-drafts/03-fake-routines-exit-zero.md",
+        "issue-drafts/04-cudagpu-accel-dead.md",
+        "issue-drafts/05-psolver-gpu-periodic-offset.md",
+        "issue-drafts/06-harness-false-pass-and-si-pseudo.md"
+      ],
+      "provenance": [
+        "run-2026-12-01",
+        "owner-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "unresolved",
+      "references": [],
+      "evidence": [],
+      "provenance": [
+        "run-2026-12-01",
+        "owner-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "q-large-cell-int-overflow",
+      "kind": "question",
+      "tags": [
+        "bigdft-install",
+        "stability"
+      ],
+      "content": "Known runtime limitation outside the scope of installation: on one MPI rank with a large per-process size (Si64 h 0.244) the SCF diverges once the DIIS history is full (bug 22). Leading hypothesis (owner): an integer-kind overflow in size computations (default integer instead of futile's f_size_t), expected to be fixed by the f_size_t campaign. Details are in a separate issue draft, not in this capsule.",
+      "artifacts": [
+        "PORTING-RULES.md"
+      ]
+    },
+    {
+      "id": "q-next",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Not covered yet: client and suite SDK types (ContainerXP catalog/matrix), installation on a remote machine (\"HPC rookery\", project to be identified), a published runtime image to upgrade the bigdft-runtime capsule, and fixes for the bugs in notes/BUGS.md (21 entries). A bare-metal installation (host compilers/MPI/CUDA, bigdft-upstream into a prefix, then Installer.py) was not executed; records tagged baremetal-applicable are expected to carry over, container-tagged ones not.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "notes/BUGS.md",
+        "notes/DOCS-SKILLS-SURVEY.md"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-si-fullpot",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "tests/DFT/sirius/Si (full potential) runs without any XC functional (XC terms 0 in both runs); SIRIUS 7.10 gives -269.30532785 Ha vs reference -268.97384241 Ha from SIRIUS 7.2.6, the gap lying in core/valence eigenvalue sums. Proposal: add an explicit functional to the test and regenerate the reference once the solver change is understood; Si_pseudo reference naming broken (bug 17).",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "tests"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-sirius-gpu",
+      "kind": "question",
+      "status": "superseded",
+      "content": "The SIRIUS family (spfft, spla, umpire, sirius) is built CPU-only: the GPU option is commented out in oneapi-sirius.rc (CUDA 10.1 relic) and the CUDA rcfile has no overrides. Planned step 2b: add CUDA overrides with CMAKE_CUDA_ARCHITECTURES=120. Superseded by res-sirius-gpu (2026-12-01).",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "q-sycl",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "SYCL on CUDA fails: urDeviceGet returns UR_RESULT_ERROR_INVALID_BINARY with the UR v7.0.0 CUDA adapter (no device code inside; links libumf.so.1 and MPI). Suspected mismatch between UMF 1.0.0-rc2 fetched by the UR build and oneAPI's UMF 1.1. Known to the owner; not resolved.",
+      "tags": [
+        "bigdft-install",
+        "sycl",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-accuracy-si8",
+      "kind": "result",
+      "status": "verified",
+      "content": "Si8 PBE (SS HGH-K+NLCC, Gamma) reference E_ref = -55.9219959 Ha = mean of SIRIUS gk16 (-55.92199307) and BigDFT h0.2138 (-55.92199873), which agree to 7e-7 Ha/atom. SIRIUS error vs gk: 6:8.1e-4, 8:9.7e-5, 10:4.1e-6, 16:3.6e-7 Ha/atom (monotonic, slow tail, gk 9 failed rc 2 uninvestigated). Si64: SIRIUS gk10 vs BigDFT h0.244 differ by 4.3e-6 Ha/atom. C8 (psp from hgh2sirius.py): 2.4e-7 Ha/atom.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "accuracy"
+      ],
+      "references": [
+        "res-pbe-si8",
+        "res-pbe-c8"
+      ],
+      "evidence": [
+        "ev-accuracy"
+      ],
+      "artifacts": [
+        "evidence/study/hscan-Si8.log",
+        "evidence/study/sirius-conv.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-bigdft-free",
+      "kind": "result",
+      "status": "verified",
+      "content": "BigDFT N2 in free BC: CPU PSolver -19.8872659858516414 Ha; KOKKOSGPU and CUDA PSolver -19.8872659858516556 Ha; difference 1.4e-14 Ha (< 1.1e-10 Ha harness threshold).",
+      "tags": [
+        "bigdft-install",
+        "gpu-psolver",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-bigdft"
+      ],
+      "artifacts": [
+        "evidence/bigdft/bigdft-freebc.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-bigdft-periodic",
+      "kind": "result",
+      "status": "verified",
+      "content": "BigDFT Si8 periodic cell: CPU -31.3456915821326234 Ha; KOKKOSGPU and CUDA PSolver -33.6779824195969013 Ha with an identical SCF trajectory (same gnrm and D); constant offset -2.3322908375 Ha from iteration 1 to the end (-0.0729 Ha per electron). An explicit CPU psolver block reproduces the CPU energy.",
+      "tags": [
+        "bigdft-install",
+        "gpu-psolver",
+        "baremetal-applicable"
+      ],
+      "references": [
+        "hyp-g0"
+      ],
+      "evidence": [
+        "ev-bigdft"
+      ],
+      "artifacts": [
+        "evidence/bigdft/bigdft-variants.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-ci-v3",
+      "kind": "result",
+      "status": "verified",
+      "content": "CI proposal v3 (tests/DFT/sirius/Si8-sirius in SHORT_TESTDIRS, opt-in Si8-siriusgpu via make check-gpu, default tolerances, text precision 1e-7) validated with BigDFT's real harness in the SDK containers: CPU job command exit 0; reproducible to <= 1.4e-12 Ha over 1/2/4 ranks, 1-4 threads, MKL_CBWR AVX2/COMPATIBLE and the CUDA-build image; GPU 2.9e-12 Ha; negative cases fail with exit 2 (pre-fix image with CheSS fakes: Missing Keys; reference shifted by 5.6e-8 Ha). Harness facts: run name = text after the first '_' of the reference; make X.check always exits 0, only report.py fails; the text report passes broken runs (FAKE goes to stderr). Not committed.",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "tests"
+      ],
+      "references": [
+        "dec-ci-v3"
+      ],
+      "evidence": [
+        "ev-ci"
+      ],
+      "artifacts": [
+        "notes/CI-PROPOSAL.md",
+        "evidence/ci/ci-v3-commands.log",
+        "evidence/ci/ci-v3-reproducibility.log",
+        "scripts/ci/ci-harness.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-cudagpu",
+      "kind": "result",
+      "status": "superseded",
+      "content": "BigDFT native CUDA wavefunction path (perf accel CUDAGPU) uses the GPU but yields total electronic charge 0.0 and NaN energies from iteration 1, with no CUDA error printed; kernels are compiled for sm_120. The same input on CPU converges to -31.3456915821 Ha. BigDFT's text check falsely passes this run; yaml-check reports failure.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-bigdft"
+      ],
+      "artifacts": [
+        "evidence/bigdft/bigdft-variants.log",
+        "evidence/bigdft/GPU.harness-check.txt"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-pbe-c8",
+      "kind": "result",
+      "status": "verified",
+      "content": "PBE cross-check C8 diamond (a = 6.7406 bohr) with SS psp, SIRIUS species generated by hgh2sirius.py: SIRIUS gk12 -52.05188245, gk14 -52.05193541 Ha; BigDFT h0.25 -52.05193543, h0.18 -52.05193733 Ha; difference 1.9e-6 Ha = 2.4e-7 Ha/atom.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/pbe-compare-C.log",
+        "evidence/sirius/C.gen.json",
+        "scripts/sirius/pbe-compare-C.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-pbe-si8",
+      "kind": "result",
+      "status": "verified",
+      "content": "PBE cross-check Si8 diamond (a = 10.2609 bohr, Gamma) with the identical SS HGH-K+NLCC psp: SIRIUS gk8 -55.92122716, gk10 -55.92196362 Ha; BigDFT h0.35 -55.92198097, h0.25 -55.92199741 Ha; difference 3.4e-5 Ha = 4.2e-6 Ha/atom, below 1 mHa/atom and below SIRIUS's cutoff change.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/pbe-compare.log",
+        "evidence/sirius/psp-identity-check.log",
+        "scripts/sirius/pbe-compare.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-psolver",
+      "kind": "result",
+      "status": "verified",
+      "content": "PSolver regressions pass in three modes against *.ref.yaml with tols.yaml: CPU (Fock 0.0, PS_Basics_ortho 1.8e-12), Kokkos-CUDA KOKKOSGPU (0.0, 9.4e-12), native CUDA (0.0, 9.4e-12); outputs confirm MODEL_KOKKOS and MODEL_CUDA.",
+      "tags": [
+        "bigdft-install",
+        "baremetal-applicable"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-psolver"
+      ],
+      "artifacts": [
+        "evidence/psolver/cpu/report.log",
+        "evidence/psolver/kokkosgpu/report.log",
+        "evidence/psolver/cuda/report.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "status": "verified",
+      "references": [
+        "proc-recipes",
+        "res-ci-v3"
+      ],
+      "evidence": [
+        "ev-recipe"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false,
+      "id": "res-recipes-validated",
+      "kind": "result",
+      "tags": [
+        "bigdft-install",
+        "sirius",
+        "cuda"
+      ],
+      "content": "The recipe patch, applied as written to the clean r1 image, rebuilds camp/umpire/spfft/spla/sirius (CUDA, MKL, ScaLAPACK ON; Umpire installs into the prefix) and futile/chess/psolver/bigdft (0 CheSS fakes); CI v3 tests pass on it (CPU 1.8e-12, GPU 7.5e-13 Ha). bigdftvars.sh is stub-free when bigdft is built from a stub-free environment. Not validated: fresh Installer build from scratch, bare metal, other GPU archs. Pitfall: docker commit after a --gpus run leaves empty driver placeholder files that break CPU-only runs.",
+      "artifacts": [
+        "recipes/VALIDATION.md",
+        "evidence/recipe/rebuild-summary.txt",
+        "evidence/recipe/recipe-ci.log",
+        "evidence/recipe/stubtest.txt",
+        "scripts/ci/recipe-validate.sh"
+      ]
+    },
+    {
+      "id": "res-sdk",
+      "kind": "result",
+      "status": "verified",
+      "content": "Core SDK validated: BIGDFT_KOKKOS_CUDA_ARCH=BLACKWELL120, no stubs in the SDK environment, GPU cc 12.0 visible, NVIDIA CUDA OpenCL platform, Kokkos 5.2.2 with CUDA, onemath header and cuFFT backend library present, native nvcc sm_120 kernel runs.",
+      "tags": [
+        "bigdft-install"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sdk-validate"
+      ],
+      "artifacts": [
+        "evidence/build/sdk-validate.log"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-sirius-cpu",
+      "kind": "result",
+      "status": "verified",
+      "content": "SIRIUS CPU with ScaLAPACK through the rcfile (no preload): CheSS exports 0 descinit, bigdft links MKL ScaLAPACK/BLACS, tests/DFT/sirius/Si completes (rc 0) with -269.305328214 Ha.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/sirius-cpu-final.log",
+        "scripts/sirius/sirius-cpu-validate.sh",
+        "scripts/sirius/bigdft-relink-scalapack.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "res-sirius-gpu",
+      "kind": "result",
+      "status": "verified",
+      "content": "SIRIUS on the GPU (Blackwell sm_120, CUDA 13.3, Umpire 2026.07.2): Si8 PBE gk10 processing_unit gpu -55.9219636242125 Ha vs cpu -55.9219636242129 Ha (4e-13 Ha); output reports processing unit GPU.",
+      "tags": [
+        "bigdft-install",
+        "sirius"
+      ],
+      "references": [],
+      "evidence": [
+        "ev-sirius"
+      ],
+      "artifacts": [
+        "evidence/sirius/pbe-gpu.log",
+        "scripts/sirius/pbe-gpu.sh",
+        "scripts/sirius/sirius-gpu-test.sh"
+      ],
+      "provenance": [
+        "run-2026-12-01"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "owner-2026-12-01",
+      "uri": "urn:bigdft:install:owner-review:2026-12-01",
+      "description": "Statements by the project owner in the capsules conversation on 2026-12-01 (G=0 offset known; scope question bare-metal vs Docker)."
+    },
+    {
+      "id": "owner-2026-12-04",
+      "uri": "urn:bigdft:install:owner-review:2026-12-04",
+      "description": "Decisions of the project owner in the capsules conversation on 2026-12-04: the SIRIUS-related build changes are provided as BigDFT Suite commits; license Apache-2.0 for the capsule."
+    },
+    {
+      "id": "run-2026-12-01",
+      "uri": "urn:bigdft:install:workstation:2026-12-01",
+      "description": "Ground/SDK/Suite builds and GPU validation run on the reference workstation; ContainerXP 7765ad82240881d906c0d6e71682c8915301f69c, BigDFT Suite devel 1cafd12b7 (https://gitlab.com/l_sim/bigdft-suite), Intel LLVM UR v6.3.0/v7.0.0 sources (https://github.com/intel/llvm)."
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.9",
+    "packages": []
+  },
+  "inventory": [
+    {
+      "path": "BUILD.md",
+      "role": "procedure",
+      "sha256": "4568a2568bf89df3900110a3e409c768381494ae1ec6aa4b820d76eaa1e7a79e",
+      "size": 10719
+    },
+    {
+      "path": "LICENSE",
+      "role": "instructions",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "LICENSE-NOTE.md",
+      "role": "instructions",
+      "sha256": "4cc53bd7c1289398bd4a7013cb7321cbffdf4166c3b2f742b5909a781d3e2a56",
+      "size": 859
+    },
+    {
+      "path": "PORTING-RULES.md",
+      "role": "instructions",
+      "sha256": "8464969e1eda2b0ce1b586fb73e89c12c78d9acee1a0bace8b47d064abc6ea19",
+      "size": 7035
+    },
+    {
+      "path": "SUITE-CHANGES.md",
+      "role": "procedure",
+      "sha256": "aa3c7593e2cd1ecf69cf2ea4b4de1d94725051fb1ee6b629d2c7d49e72b5ffb2",
+      "size": 1827
+    },
+    {
+      "path": "SUMMARY.md",
+      "role": "summary",
+      "sha256": "eb8a90dea7d42671757b1c2b28b84307f59a47dd2fe01cc33556ddd7c0a3315a",
+      "size": 24071
+    },
+    {
+      "path": "evidence/bigdft/GPU.cudagpu.report.yaml",
+      "role": "evidence",
+      "sha256": "6f3f703a07986c9668de3ffee52b6679932ee13e54d6935f74b966f61c9cb230",
+      "size": 10918
+    },
+    {
+      "path": "evidence/bigdft/GPU.harness-check.txt",
+      "role": "evidence",
+      "sha256": "b7b714a143513af9f9dc186a980b97a55b9449a0a9b97fa602aa5da68dc638fd",
+      "size": 344
+    },
+    {
+      "path": "evidence/bigdft/bigdft-cpu-vs-gpu.log",
+      "role": "evidence",
+      "sha256": "40a3cffd11eab5a24e702ee643827d36f6f5e3d3e2d8ea664c045d7698db7d60",
+      "size": 792
+    },
+    {
+      "path": "evidence/bigdft/bigdft-freebc.log",
+      "role": "evidence",
+      "sha256": "a609af5952ec8faab8e825ea770bc8e604cd800f2e36f7bc262b72eb718fc165",
+      "size": 448
+    },
+    {
+      "path": "evidence/bigdft/bigdft-gpu-usage.log",
+      "role": "evidence",
+      "sha256": "9e954083e8f838005edf93027fe04f3ca32f1c7dfc3d2001e4582bb1bf75342a",
+      "size": 789
+    },
+    {
+      "path": "evidence/bigdft/bigdft-variants.log",
+      "role": "evidence",
+      "sha256": "fe50745cb11cdd03938e108f3ba8ce115c0689c5569864e9f92fe2fae5f74cd0",
+      "size": 984
+    },
+    {
+      "path": "evidence/bigdft/cudagpu-source-inspection.txt",
+      "role": "evidence",
+      "sha256": "806975c10595db98a12bcecb524492f38d6d78f43d3b6816cb25649829e235ef",
+      "size": 2748
+    },
+    {
+      "path": "evidence/build/failure-excerpts.txt",
+      "role": "evidence",
+      "sha256": "e5c780f467e9326cbb446c5699d7c8d99443a63d59b5efb44c40f50f9b5ada7e",
+      "size": 6205
+    },
+    {
+      "path": "evidence/build/full-log-sha256.txt",
+      "role": "evidence",
+      "sha256": "e7d09c9ea8c6b65bfb6dcb52a88b346aa0239b157e5268eebb6f096dc436064a",
+      "size": 471
+    },
+    {
+      "path": "evidence/build/ground-validate.log",
+      "role": "evidence",
+      "sha256": "23cbc0ee523c71dba6c966051830db33c113c2ed25cbdebdbef6f54dd9ec53fc",
+      "size": 1974
+    },
+    {
+      "path": "evidence/build/sdk-validate.log",
+      "role": "evidence",
+      "sha256": "a80677d09eef27c7a002089fdc460386ea2a9034b6d74012ceddec612d839e75",
+      "size": 1873
+    },
+    {
+      "path": "evidence/build/stub-diagnosis.log",
+      "role": "evidence",
+      "sha256": "0225091a660ca4067ee6d6db20896b7ffac3a37831bb810a510360c420b29061",
+      "size": 526
+    },
+    {
+      "path": "evidence/build/sycl-debug.log",
+      "role": "evidence",
+      "sha256": "c43c7b2a51fd10b627a3d4f903df81ff4813834e2ebedfde4cb644a6cc9e7fd6",
+      "size": 3692
+    },
+    {
+      "path": "evidence/build/sycl-trace.log",
+      "role": "evidence",
+      "sha256": "47e50d0918bfa8bc3bfc4c9896d4a07b36162aa5cc6a6b4760c9b1a18ed1b7b1",
+      "size": 1632
+    },
+    {
+      "path": "evidence/build/ur7-link-error.log",
+      "role": "evidence",
+      "sha256": "a64ffe0d2397109c62d4ee192590e5e900191750939be9bb51891715742df3c7",
+      "size": 547
+    },
+    {
+      "path": "evidence/build/ur7-test-pic.log",
+      "role": "evidence",
+      "sha256": "364b517a890060b50581f197d4f24ab825ce226288b4bb686664b753cee84854",
+      "size": 97
+    },
+    {
+      "path": "evidence/ci/ci-v3-commands.log",
+      "role": "evidence",
+      "sha256": "050ced294750287c9a3b1cbf7a1be30912270e32d8000c09387263206beb629d",
+      "size": 2120
+    },
+    {
+      "path": "evidence/ci/ci-v3-reproducibility.log",
+      "role": "evidence",
+      "sha256": "572279dd0aa121c2658fd0600a88917f251de7cb93221e865bc625cfca8673bb",
+      "size": 647
+    },
+    {
+      "path": "evidence/psolver/cpu/Fock.report.yaml",
+      "role": "evidence",
+      "sha256": "ceb8545f33e241cf63fe233477f28d52349bcc0b7725b975006a744ae97139d4",
+      "size": 1388
+    },
+    {
+      "path": "evidence/psolver/cpu/PS_Basics_ortho.report.yaml",
+      "role": "evidence",
+      "sha256": "4e7bffecdeb1796b1c093a82fd7ed02e313ce4cefbc6d2d9c906d4eded89a60d",
+      "size": 1574
+    },
+    {
+      "path": "evidence/psolver/cpu/accel-evidence.txt",
+      "role": "evidence",
+      "sha256": "eec07911cf1959fee7e3b951104c6be0f6012ddd8e56cf53beb3f76d7fe50538",
+      "size": 118
+    },
+    {
+      "path": "evidence/psolver/cpu/report.log",
+      "role": "evidence",
+      "sha256": "87c2a261a99329f1d7ee3b86970e53fef8a71bd78c84be7aada4a6e3f5038f25",
+      "size": 654
+    },
+    {
+      "path": "evidence/psolver/cuda/Fock.report.yaml",
+      "role": "evidence",
+      "sha256": "675a181e708cc3cfb5d9360c0584f6b4af9ac06d1f10987bc27b8b30dbe15020",
+      "size": 1386
+    },
+    {
+      "path": "evidence/psolver/cuda/PS_Basics_ortho.report.yaml",
+      "role": "evidence",
+      "sha256": "7df5efb6e2ff734ab74e9fdce2e46a49cbd8b8f809641d374bdcd976dddeb742",
+      "size": 1571
+    },
+    {
+      "path": "evidence/psolver/cuda/accel-evidence.txt",
+      "role": "evidence",
+      "sha256": "56867278aa34ffb37a89a2b1afa01b662f48e7d1aa3d3cf714c65d3ef111f8ac",
+      "size": 565
+    },
+    {
+      "path": "evidence/psolver/cuda/report.log",
+      "role": "evidence",
+      "sha256": "2d8749a45f7cf969c2a03c1cc1b7dd314b4bdb697732336e41d4c2cbeae5aa1a",
+      "size": 670
+    },
+    {
+      "path": "evidence/psolver/kokkosgpu/Fock.report.yaml",
+      "role": "evidence",
+      "sha256": "8ddc979e601e5b8dec60132e5c1934e8f53476610e111814e36a512190264f75",
+      "size": 1385
+    },
+    {
+      "path": "evidence/psolver/kokkosgpu/PS_Basics_ortho.report.yaml",
+      "role": "evidence",
+      "sha256": "6e127f5f4fb72158422f21fd431c6f558aaf8269c3294d9ec3f551afa228d17e",
+      "size": 1572
+    },
+    {
+      "path": "evidence/psolver/kokkosgpu/accel-evidence.txt",
+      "role": "evidence",
+      "sha256": "4093c3600377241789ce19e46d5bfdd4bb46097d295deff577cf7b69c5fe39b2",
+      "size": 561
+    },
+    {
+      "path": "evidence/psolver/kokkosgpu/report.log",
+      "role": "evidence",
+      "sha256": "24cb5bcad1678ec424bcdb06e6340e0bf42fbcf86f76033a40646a988abe9307",
+      "size": 670
+    },
+    {
+      "path": "evidence/recipe/patch.log",
+      "role": "evidence",
+      "sha256": "aba455a9a7faf2317cff588ba4f683b53433b26cc4b75ba162357fedeb9c9ea2",
+      "size": 131
+    },
+    {
+      "path": "evidence/recipe/rebuild-summary.txt",
+      "role": "evidence",
+      "sha256": "f9e0a95d1cf8344ed9a1c3894dc5978e7cd6c3dfff039f2d2d71bf66cfff8fbd",
+      "size": 675
+    },
+    {
+      "path": "evidence/recipe/recipe-ci.log",
+      "role": "evidence",
+      "sha256": "06fa0a234be1d649d7c69cbdd2f34fe30d3e555db2e1ddbd287e6c6feb1043ff",
+      "size": 303
+    },
+    {
+      "path": "evidence/recipe/stubtest.txt",
+      "role": "evidence",
+      "sha256": "e678ebd035c89ec2b48ee4a8764a8a8c57f5fce1b1e753cdf65e3c6c6f64d8d5",
+      "size": 182
+    },
+    {
+      "path": "evidence/sirius/C.gen.json",
+      "role": "evidence",
+      "sha256": "5790f5c51cc987fd5bfbd80cd3d82a4c9fe0324c38c650e317f466f9c1ac310d",
+      "size": 131710
+    },
+    {
+      "path": "evidence/sirius/bigdft-relink-scalapack.log",
+      "role": "evidence",
+      "sha256": "865a0bca448c20232f93986055d1a5662bd7b65adfca4bb8a5014f6f89043654",
+      "size": 435
+    },
+    {
+      "path": "evidence/sirius/failure-excerpts.txt",
+      "role": "evidence",
+      "sha256": "88f9dff7e609d11cc965ca7b7195540bd2d11d9f799d8f4ef9c12492f1dcf4b8",
+      "size": 3843
+    },
+    {
+      "path": "evidence/sirius/pbe-compare-C.log",
+      "role": "evidence",
+      "sha256": "7d2e065bf9e8ba99103364c3aaa6f65cb177fc61bdc06b1b08e98f526ff2482e",
+      "size": 300
+    },
+    {
+      "path": "evidence/sirius/pbe-compare.log",
+      "role": "evidence",
+      "sha256": "2a894d580a5bce11bbc684a0b6d449456df44634c39d721a22646aa44e5f28a8",
+      "size": 282
+    },
+    {
+      "path": "evidence/sirius/pbe-gen.log",
+      "role": "evidence",
+      "sha256": "4864a2764a1f88fcad67e3ec341811517ecfd9f99e276ed7e5b83f45d63c490f",
+      "size": 108
+    },
+    {
+      "path": "evidence/sirius/pbe-gpu.log",
+      "role": "evidence",
+      "sha256": "b908ffcca9895e931e317e305b74d742424fa4717cff8e377a5a5465c3044400",
+      "size": 210
+    },
+    {
+      "path": "evidence/sirius/psp-identity-check.log",
+      "role": "evidence",
+      "sha256": "bba98543bb2ac95a51d94ec5d24cb238f1c4807c2f7f3b03bd98af4e5a0ed8f6",
+      "size": 184
+    },
+    {
+      "path": "evidence/sirius/sirius-cpu-final.log",
+      "role": "evidence",
+      "sha256": "8d073063b5b97e56ef144e29978cf7adf7fe59dd540a9b3d8dd7f934e109ac75",
+      "size": 388
+    },
+    {
+      "path": "evidence/sirius/sirius-cpu-preload.log",
+      "role": "evidence",
+      "sha256": "5ced76582d8e2015caa8cdc964543cea8816c8af4c8505072540e2256f63f931",
+      "size": 326
+    },
+    {
+      "path": "evidence/study/hscan-Si64.log",
+      "role": "evidence",
+      "sha256": "ebf207cca3a535b94e75044805c4c51c1ce0abf55454fad6a0481ff1dfd6fa33",
+      "size": 835
+    },
+    {
+      "path": "evidence/study/hscan-Si8.log",
+      "role": "evidence",
+      "sha256": "7e582b6338d8ad79e04cc13fc7a7262a4eaee48bb25b3b79c219804e7d53be14",
+      "size": 1640
+    },
+    {
+      "path": "evidence/study/sirius-conv.log",
+      "role": "evidence",
+      "sha256": "22b8b6d9e613111f6630759cd934f14979b2e3b387595fd084a957ab0cdb3e29",
+      "size": 485
+    },
+    {
+      "path": "issue-drafts/01-cuda-stub-in-ld-library-path.md",
+      "role": "instructions",
+      "sha256": "ea88126279858d025fb5e823b78c626ebf642f2f4c929db3e4b320721e18f9de",
+      "size": 1569
+    },
+    {
+      "path": "issue-drafts/02-sirius-build-chain.md",
+      "role": "instructions",
+      "sha256": "d5f2ec72cdb06e0275ff8566ba7057adf54c0f898f8fe488d1a8085c08e08aec",
+      "size": 2967
+    },
+    {
+      "path": "issue-drafts/03-fake-routines-exit-zero.md",
+      "role": "instructions",
+      "sha256": "000a8e1c755b029d142d3ec083324a88a82770e7f2dbfc2ec6ab3526cba72576",
+      "size": 1237
+    },
+    {
+      "path": "issue-drafts/04-cudagpu-accel-dead.md",
+      "role": "instructions",
+      "sha256": "4cc89d74ac6710ea34159f746f93c55ad582feeb6e1b4862ecd5ca693241c541",
+      "size": 1927
+    },
+    {
+      "path": "issue-drafts/05-psolver-gpu-periodic-offset.md",
+      "role": "instructions",
+      "sha256": "00ab355593565541db48a5d675f674d28191ab53dca830ceb3382e312354a414",
+      "size": 1411
+    },
+    {
+      "path": "issue-drafts/06-harness-false-pass-and-si-pseudo.md",
+      "role": "instructions",
+      "sha256": "6b59dff21aaa5a372207e1075d3f15a8b9cbba2d9e6af7db5d5dab22ab869518",
+      "size": 1535
+    },
+    {
+      "path": "issue-drafts/INDEX.md",
+      "role": "instructions",
+      "sha256": "24cbc78990b16093236ae387452c8c85347b757373baba9159fff10146132a2f",
+      "size": 1628
+    },
+    {
+      "path": "notes/BUGS.md",
+      "role": "instructions",
+      "sha256": "1a9b235c8809f8a3d002150b1454a46168c4b4580fc45040e7447d53043eefaf",
+      "size": 16875
+    },
+    {
+      "path": "notes/CI-PROPOSAL.md",
+      "role": "instructions",
+      "sha256": "8b7b0a98e077ef406b4d35222a59b366851837295fc806caf1e3f67f071faeec",
+      "size": 2338
+    },
+    {
+      "path": "notes/DOCS-SKILLS-SURVEY.md",
+      "role": "instructions",
+      "sha256": "bc5a9bb135e5f36be31974feba1999a2867128e03d6b881d03f96139e0c49243",
+      "size": 5056
+    },
+    {
+      "path": "notes/JOURNAL.md",
+      "role": "instructions",
+      "sha256": "3c366ee0444b150e91351e3794007c666290db5467efc7ba89c6849127498304",
+      "size": 19243
+    },
+    {
+      "path": "recipes/README.md",
+      "role": "instructions",
+      "sha256": "60c00af3ce4df63d29fdfa56269d585fd9066162d5f4f95f202753e03322c7c9",
+      "size": 2557
+    },
+    {
+      "path": "recipes/VALIDATION.md",
+      "role": "instructions",
+      "sha256": "d3c5571cf566be039529c0a1b0050eae4fadab175081f7265ddcc154d93b7097",
+      "size": 2385
+    },
+    {
+      "path": "recipes/bare-metal-env.sh",
+      "role": "procedure",
+      "sha256": "402c26d453dd68d81b2dfa16d2c414e4c5727c8207727de8e87fa1dd95849de2",
+      "size": 1489
+    },
+    {
+      "path": "scripts/bigdft-freebc.sh",
+      "role": "procedure",
+      "sha256": "345a8250d4eacb6c996f9ecd3fd6e793da5d5ebba0725ff1dd086bd3d7b3c5ca",
+      "size": 1025
+    },
+    {
+      "path": "scripts/bigdft-gpu-input.yaml",
+      "role": "procedure",
+      "sha256": "2e7283531d0ec8d62acf311863d59a4fedea91b73b0706be6a5ba5b1b532c627",
+      "size": 997
+    },
+    {
+      "path": "scripts/bigdft-variants.sh",
+      "role": "procedure",
+      "sha256": "6a2e4e3bab97523df4b8a397bcca5a6431358f75fc57a60c57fc3a507436f4e7",
+      "size": 1381
+    },
+    {
+      "path": "scripts/ci/ci-harness.sh",
+      "role": "procedure",
+      "sha256": "29a993632e4f076ab271eed8a99cb567a0aff591db18f2fbf69b117d13f3756f",
+      "size": 2994
+    },
+    {
+      "path": "scripts/ci/recipe-validate.sh",
+      "role": "procedure",
+      "sha256": "ba87ac47166ce0634e90cb4007fe709a699a1ce2eba5d27e10170cde4d57f7c7",
+      "size": 2108
+    },
+    {
+      "path": "scripts/ground-gcc15-workaround.Dockerfile",
+      "role": "procedure",
+      "sha256": "fff05abd6831695f28df6c76c4d2e2768582056c84aaeb5a87a0bce85653a271",
+      "size": 449
+    },
+    {
+      "path": "scripts/psaccel-cuda.yaml",
+      "role": "procedure",
+      "sha256": "1bc009373b1e7a81379175e577ee2b80abc8b24bb0cc9ad00c1bcff75cb8d140",
+      "size": 21
+    },
+    {
+      "path": "scripts/psolver-validate.sh",
+      "role": "procedure",
+      "sha256": "37a05337bd4d0bf17785fa9dd12d9b6e88b36e68e0ea06c9f51ab623743a2744",
+      "size": 1619
+    },
+    {
+      "path": "scripts/sdk-validate.sh",
+      "role": "procedure",
+      "sha256": "9226091b35e4f97371a4638e4bd2c4504e84b6b055cd8139558adbc1854a44f2",
+      "size": 2681
+    },
+    {
+      "path": "scripts/sirius/bigdft-relink-scalapack.sh",
+      "role": "procedure",
+      "sha256": "ef081e0d3e4aedf13cee748de23fec4b2446b6b1398c3da768b8e226cdbe536b",
+      "size": 1572
+    },
+    {
+      "path": "scripts/sirius/hgh2sirius.py",
+      "role": "procedure",
+      "sha256": "6ef8e4537a6c570a08109cdbda3c764596851e5f746ec4cbdea9ece0710a7413",
+      "size": 5975
+    },
+    {
+      "path": "scripts/sirius/pbe-compare-C.sh",
+      "role": "procedure",
+      "sha256": "3d761ebe662d91a7bda4329810d544e03ef9e21e1b2620b6bf28a53e400b0e0a",
+      "size": 1752
+    },
+    {
+      "path": "scripts/sirius/pbe-compare.sh",
+      "role": "procedure",
+      "sha256": "3ac3887ac614ffb21f54a6fea32447e821e493256ce989091b36fc156155db0c",
+      "size": 2158
+    },
+    {
+      "path": "scripts/sirius/pbe-gen.sh",
+      "role": "procedure",
+      "sha256": "2d660b9d931e4fcb692997c16d75a3ebcfaa7a89034ad78594be914981265f07",
+      "size": 1641
+    },
+    {
+      "path": "scripts/sirius/pbe-gpu.sh",
+      "role": "procedure",
+      "sha256": "5c6160fb699f8dbc2be586fa602d538af2b847af57ccffae494ac0e98ac10849",
+      "size": 1625
+    },
+    {
+      "path": "scripts/sirius/sirius-cpu-validate.sh",
+      "role": "procedure",
+      "sha256": "f2c69c87c08d750c67c7452c152075c2f9862bd2ac017a9dd320867bae8a95df",
+      "size": 990
+    },
+    {
+      "path": "scripts/sirius/sirius-gpu-test.sh",
+      "role": "procedure",
+      "sha256": "850512fa895dc61706c1eb7de2c8dc99c769fa9c732bdbffbbff1fdd0356d00a",
+      "size": 1607
+    },
+    {
+      "path": "scripts/sirius/sirius-rebuild.sh",
+      "role": "procedure",
+      "sha256": "e819804ddcbf0f2b3a3fc7ebc42d6119cb45835d4aea12b0458adfa4bd20abd9",
+      "size": 2557
+    },
+    {
+      "path": "scripts/sirius/suite-scalapack-rebuild.sh",
+      "role": "procedure",
+      "sha256": "1205f850a396c80c40f07005c5658d887e74413c4fdb71ed57d5cc233f299201",
+      "size": 1672
+    },
+    {
+      "path": "scripts/sirius/umpire-fixup-sirius.sh",
+      "role": "procedure",
+      "sha256": "b1ca705acebf86094099e34d2c0f712db45e4eff8776ffa5b59727ec8c6d91ca",
+      "size": 617
+    },
+    {
+      "path": "scripts/sirius/umpire-new-sirius.sh",
+      "role": "procedure",
+      "sha256": "e88fa590b0b2f1e68cd8b8669de368a7a17f07b49de849e07c830126061e57ab",
+      "size": 3198
+    },
+    {
+      "path": "scripts/sirius/umpire-new.sh",
+      "role": "procedure",
+      "sha256": "f3e1be97d7a4f796615263274a712f79f5a5197d017e774f89b909d940a99c8e",
+      "size": 3154
+    },
+    {
+      "path": "scripts/study/hscan.sh",
+      "role": "procedure",
+      "sha256": "f0851e50cb0aca09622e338e1dda84fec05dc26d39fc9d181313744a67685040",
+      "size": 2058
+    },
+    {
+      "path": "scripts/study/sirius-conv.sh",
+      "role": "procedure",
+      "sha256": "17023d9f8e274c9cbf0c8c74e2e1520433983844b807816e64460bd2b1e39c7b",
+      "size": 1404
+    },
+    {
+      "path": "tests/test_recorded_numbers.py",
+      "role": "test",
+      "sha256": "9b12f54474d1828eaf7d78139a74353ec899d6c05de8265f32955e40370d2f52",
+      "size": 8003
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "reviewer": "luigigenovese",
+    "approved_at": "2026-12-04T11:44:14.556821+00:00",
+    "digest": "39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6"
+  },
+  "capsule_id": "sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6",
+  "parent": null,
+  "external_artifacts": [
+    {
+      "id": "image-core-built",
+      "uri": "docker:bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-r1",
+      "sha256": "b55db5e1f279805f86daadfa9531cd7269036c9686f335819459bd9eaf37f53b",
+      "size": 9413459066,
+      "description": "Local Docker image bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-r1; sha256 is the image ID (config digest), size is the uncompressed image size. Not published.",
+      "dependencies": [
+        "docker",
+        "nvidia-container-runtime"
+      ],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "image-core-built-sirius-cpu",
+      "uri": "docker:bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-sirius-cpu-scalapack-ok",
+      "sha256": "a47c47c97e1fdf2f64c23f0dc1a6ba8326a2f770b083206635b917afb48b4db7",
+      "size": 9536146061,
+      "description": "Local scratch Docker image bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-sirius-cpu-scalapack-ok built with the section-6 overlays; image ID and uncompressed size. Not published.",
+      "dependencies": [
+        "docker",
+        "nvidia-container-runtime"
+      ],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "image-core-built-sirius-gpu",
+      "uri": "docker:bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-sirius-gpu-umpire2026",
+      "sha256": "42ce79043cce476ea4dbfe74308a132c0114dd776a135eb99cf261a41a534be0",
+      "size": 9637946003,
+      "description": "Local scratch Docker image bigdft/core-built:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-sirius-gpu-umpire2026 built with the section-6 overlays; image ID and uncompressed size. Not published.",
+      "dependencies": [
+        "docker",
+        "nvidia-container-runtime"
+      ],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "image-core-sdk",
+      "uri": "docker:bigdft/core-sdk:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-r1",
+      "sha256": "059b74fa2abd4f458a08c60262a31ff99d2d6216aab7230da28d441717562ecf",
+      "size": 9287907397,
+      "description": "Local Docker image bigdft/core-sdk:oneapi-2026.1-ubuntu26-cuda13.3-blackwell120-r1; sha256 is the image ID (config digest), size is the uncompressed image size. Not published.",
+      "dependencies": [
+        "docker",
+        "nvidia-container-runtime"
+      ],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "image-ground-r2",
+      "uri": "docker:bigdft/ground:oneapi-2026.1-ubuntu26-cuda13.3-lean-r2",
+      "sha256": "ece1d2b8daeee44e841ef60d51f4986c8dc6fb1b15765839f9c507fb952795e2",
+      "size": 7055256641,
+      "description": "Local Docker image bigdft/ground:oneapi-2026.1-ubuntu26-cuda13.3-lean-r2; sha256 is the image ID (config digest), size is the uncompressed image size. Not published.",
+      "dependencies": [
+        "docker",
+        "nvidia-container-runtime"
+      ],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "log-ground2-log",
+      "uri": "file:///scratch/bigdft-install/logs/ground2.log",
+      "sha256": "61dbcbd14b9f4a565709b103c0680fba879e052b2e21dfc1ffa5d63b5307f0ab",
+      "size": 222702,
+      "description": "Full build log ground2.log kept on the reference workstation (path relative to the owner's home).",
+      "dependencies": [],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "log-sdk-attempt1-log",
+      "uri": "file:///scratch/bigdft-install/logs/sdk.attempt1.log",
+      "sha256": "be90bcc723d564c14184b59f5edb24677dbe3bd3072637d64e7bca715ddf9171",
+      "size": 812960,
+      "description": "Full build log sdk.attempt1.log kept on the reference workstation (path relative to the owner's home).",
+      "dependencies": [],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "log-sdk-attempt2-log",
+      "uri": "file:///scratch/bigdft-install/logs/sdk.attempt2.log",
+      "sha256": "e123f35784fcf98b88a0bc6e79e89b898a29aee378fed7a547e22ae5ba3453d7",
+      "size": 774148,
+      "description": "Full build log sdk.attempt2.log kept on the reference workstation (path relative to the owner's home).",
+      "dependencies": [],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "log-sdk-log",
+      "uri": "file:///scratch/bigdft-install/logs/sdk.log",
+      "sha256": "44d7d4e3f30d719fca6cf38684b9e87c42e39a60a553bcc178d4b16c0903a57b",
+      "size": 12254103,
+      "description": "Full build log sdk.log kept on the reference workstation (path relative to the owner's home).",
+      "dependencies": [],
+      "required_for_reproduction": false
+    },
+    {
+      "id": "log-suite-log",
+      "uri": "file:///scratch/bigdft-install/logs/suite.log",
+      "sha256": "a5cb71705e2ecaa2ec5d3eb020fd4d7b46feb3f4507d07e6b86e06e9847fdd59",
+      "size": 577835,
+      "description": "Full build log suite.log kept on the reference workstation (path relative to the owner's home).",
+      "dependencies": [],
+      "required_for_reproduction": false
+    }
+  ]
+}
