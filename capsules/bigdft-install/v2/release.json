@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:cfc643614cdbba5f87ba80c098b9014b3d6c1b2a89907c678cb73d3f5db0d7be",
+  "git_commit": "88c8b70d6267d80750663e485e6a9f2667f912a6",
+  "git_ref": "refs/heads/bigdft-install/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "12c6e758175678f9f172ba45720f86f5cef9d60f9477060d95c653f9c407338a",
+    "capsule.bundle": "a8f1e575fd91ea1081247ad4e333ff957dc7f6a99bd62814d2364a1c7ecb69c2"
+  }
+}

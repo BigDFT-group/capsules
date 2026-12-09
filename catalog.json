@@ -75,6 +75,36 @@
           },
           "git_commit": "411cfc201923633dc9f419bd9462b4268d7b50fd",
           "source": "bigdft-install session on the reference workstation, 2026-12-01..04"
+        },
+        {
+          "version": "v2",
+          "tag": "bigdft-install/v2",
+          "capsule_id": "sha256:cfc643614cdbba5f87ba80c098b9014b3d6c1b2a89907c678cb73d3f5db0d7be",
+          "schema_version": "1.1",
+          "parent": {
+            "capsule_id": "sha256:39aaa5db849d52cb0bbdfd9c6de4f6927db1b6bc085ad4c5092310a793d9aec6",
+            "ref": "bigdft-install@v1"
+          },
+          "requires": [],
+          "records": 62,
+          "review": {
+            "reviewer": "luigigenovese",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/bigdft-install/v2/release.zip",
+            "sha256": "aa14eb734a8f02764c2346836e0681265443044dac099639a03bb69a9af047ec",
+            "size": 417922,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/bigdft-install/main",
+            "git_commit": "88c8b70d6267d80750663e485e6a9f2667f912a6"
+          },
+          "git_commit": "88c8b70d6267d80750663e485e6a9f2667f912a6",
+          "source": "Native BigDFT devel installations on Summer and Adastra and RemoteManager staging and porting evidence."
         }
       ]
     },
