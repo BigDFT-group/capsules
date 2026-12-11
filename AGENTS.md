@@ -13,6 +13,7 @@ main                              index: catalog.json, capsules/<name>/<version>
 <name>/<line>                     sibling line of work, branched from the parent version commit
 <umbrella>/main                   umbrella: components in subdirectories via git subrepo (prototype)
 tag <name>/<version>              a released version; its release ZIP is the tag's asset
+tag <name>/latest                 rolling release of an approved head without a version tag
 ```
 
 The manifest parent of a lineage commit is the `capsule_id` of its Git parent
@@ -23,7 +24,11 @@ commit. The tag points at the commit recorded in release.json and catalog.json.
 1. A lineage branch contains only approved snapshots, exactly the capsule files.
 2. A new version is a child commit on the same branch; a different line of work is
    a new branch from the parent commit.
-3. Never move, delete or rewrite tags or published releases. No force push, no rebase.
+3. Never move, delete or rewrite version tags or their releases. No force push, no rebase.
+   Release retention: a version tag is a checkpoint kept for good with its release; an
+   approved lineage head without a version tag is published only as the rolling release
+   `<name>/latest`, the one tag and release that are replaced when the head moves. Do not
+   create one release per commit; ask the owner whether a commit deserves a version tag.
 4. Approval is a human act: never run `capsule-maker approve` for someone, never edit
    a manifest's `review` field.
 5. Umbrellas only `git subrepo clone` and `git subrepo pull`. Never `git subrepo push`

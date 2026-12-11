@@ -18,6 +18,7 @@ main                       this index: catalog.json, capsules/<name>/<version>/ 
 <name>/<line>              sibling line of work branched from a parent version
 <umbrella>/main            umbrella capsule, components as git subrepos (prototype only)
 tag <name>/<version>       a released version; release.zip is the tag's asset
+tag <name>/latest          rolling release of the newest approved commit without a version tag
 ```
 
 In a local clone the archive of each version sits next to its review copies and

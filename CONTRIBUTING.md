@@ -27,6 +27,10 @@ Rules
 
 - Never rewrite a published version: archives are pinned by SHA-256. Fix
   mistakes with a new version that supersedes the old records.
+- Releases are kept for checkpoints and for the latest state only: every
+  version tag keeps its release; an approved commit without a version tag is
+  published as the rolling release `<name>/latest`, replaced at the next commit.
+  This avoids one release per commit.
 - Unreviewed capsules may be listed; the README marks them **unreviewed**.
 - Keep private, unlicensed or credential material out of capsules and out of
   this repository; large data goes in `external_artifacts` with checksums.
