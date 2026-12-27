@@ -146,6 +146,43 @@
       ]
     },
     {
+      "name": "dmabn-methods",
+      "kind": "research",
+      "title": "Relative sign sensitivity of T-CDFT excitation energies in DMABN",
+      "tags": [
+        "dmabn"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "tag": "dmabn-methods/v1",
+          "capsule_id": "sha256:94896ea3049f884c3bf1c4cebd6612183bf3b791cad6b770f1a36d3e3d0a5c4a",
+          "schema_version": "1.1",
+          "parent": null,
+          "requires": [],
+          "records": 19,
+          "review": {
+            "reviewer": "giuseppefisicaro",
+            "reviewed_at": null
+          },
+          "archive": {
+            "format": "release-zip",
+            "path": "capsules/dmabn-methods/v1/release.zip",
+            "sha256": "45c308b736304a154cb6fe56ffbcff4e9e3ecbb6e0b764f577a92d21f82c9da4",
+            "size": 128817,
+            "url": null
+          },
+          "release": {
+            "release_version": "1",
+            "git_ref": "refs/heads/dmabn-methods/main",
+            "git_commit": "fab0e2502b6ccc73e450a839143e4e47182883a9"
+          },
+          "git_commit": "fab0e2502b6ccc73e450a839143e4e47182883a9",
+          "source": "Independent DMABN methods study motivated by 2czpn-vibronic/v1"
+        }
+      ]
+    },
+    {
       "name": "osi2026-6a",
       "kind": "research",
       "title": "Triplet energy of photocatalytic tetrapeptide 6a with BigDFT Delta-SCF (OSI 2026 hackathon)",

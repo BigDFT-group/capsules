@@ -1,0 +1,957 @@
+{
+  "schema_version": "1.1",
+  "origin": {
+    "backend": "local-file",
+    "description": "Public DMABN methods investigation. Read RECEIVING.md first."
+  },
+  "goal": {
+    "objective": "Assess how the sign of a T-CDFT constraint affects comparisons with TDDFT in DMABN",
+    "tags": [
+      "dmabn"
+    ]
+  },
+  "records": [
+    {
+      "id": "about-investigation",
+      "kind": "context",
+      "status": "verified",
+      "content": "Start with INVESTIGATION.md. The sign of the DMABN constraint changes the signed ordering. The original 2CzPN mechanism remains unresolved.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [
+        "dmabn-signed-comparison",
+        "dmabn-decision"
+      ],
+      "evidence": [
+        "baseline-audit",
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "baseline-audit",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "The earlier audit of 2czpn-vibronic/v1 reproduced the 137 signed slopes. The three proposed overshoots are assumptions from a separate discussion note. Consult the published source for the underlying energy pairs.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "baseline-hypothesis",
+      "kind": "hypothesis",
+      "status": "hypothesis",
+      "content": "Changes in electronic localization or mixing might account for both weaker sampled TDDFT gradients and larger T-CDFT overshoots. No identity relates the base gap discrepancy to a total excited-state derivative.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "baseline-audit"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "case-selection",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Missing mode vectors and constraint outputs prevented a direct 2CzPN test. We used rigid donor rotations and a C1 to N10 stretch in DMABN to test branch sensitivity within a 29-minute limit.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [
+        "baseline-hypothesis"
+      ],
+      "evidence": [
+        "baseline-audit",
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "diagnostic-evidence",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Water solver histories and selected BigDFT restart records document the failed runs and the successful controls. Failed optical stages supply no excitation gaps.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "tables/water-initial.csv",
+        "tables/water-control.csv",
+        "tables/ground.csv",
+        "tables/restart.csv",
+        "tables/diagnostic-excerpts.txt"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-archive",
+      "kind": "evidence",
+      "status": "verified",
+      "content": "Archived DMABN tables cover the torsion scan, signed optical constraints, support basis checks and C–N displacement tests. The original binary files remain local.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [],
+      "artifacts": [
+        "INVESTIGATION.md",
+        "reports/DMABN-methods.md",
+        "tables/coarse.csv",
+        "tables/fine.csv",
+        "tables/multiplier.csv",
+        "tables/multiplier-final.csv",
+        "tables/r09.csv",
+        "tables/r10.csv",
+        "tables/ring.csv",
+        "tables/changes.csv",
+        "tables/spatial.csv",
+        "tables/shell_means.csv",
+        "tables/basis-comparison320.csv",
+        "tables/basis-changes.csv",
+        "tables/basis-points.csv",
+        "tables/points.csv",
+        "tables/slopes.csv",
+        "tables/diagnostics.csv",
+        "tables/grid.csv"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-decision",
+      "kind": "question",
+      "status": "unresolved",
+      "content": "Can one independently identified change in electronic character account for both observables? The DMABN methods study is complete. Phase tracking preserves continuity but cannot assign either constrained density to TDDFT S1. Donor loss alone does not explain the slope ordering. One Cartesian stretch at two twists cannot test a distribution of mass-normalized modes below 600 inverse centimetres. The 2CzPN overshoots and their assignment remain assumptions because the original constraint outputs are missing.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-displacement",
+      "kind": "procedure",
+      "status": "verified",
+      "content": "The study used a frozen-core CCSD(T)/cc-pVTZ geometry from Loos et al., supplementary section S6.6, page S22, DOI 10.1021/acs.jctc.1c00226.s001. Rigid donor rotations preceded gas-phase PBE calculations without relaxation. Use the same eight Cartesian displacements for both methods. Track S1 and the phase of each frontier orbital against the corresponding zero geometry. Compare central slopes at 0.010 and 0.005 angstrom separately for r09 and r10. No authorization transfers with this capsule.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "RECEIVING.md",
+        "inputs/G060.xyz",
+        "inputs/G075.xyz",
+        "inputs/G090.xyz",
+        "inputs/G060-m05.xyz",
+        "inputs/G060-m10.xyz",
+        "inputs/G060-p05.xyz",
+        "inputs/G060-p10.xyz",
+        "inputs/G090-m05.xyz",
+        "inputs/G090-m10.xyz",
+        "inputs/G090-p05.xyz",
+        "inputs/G090-p10.xyz",
+        "inputs/d10/ground.yaml",
+        "inputs/d10/negative-160.yaml",
+        "inputs/d10/negative-320.yaml",
+        "inputs/d10/negative-640.yaml",
+        "inputs/d10/positive-160.yaml",
+        "inputs/d10/positive-320.yaml",
+        "inputs/d10/positive-640.yaml",
+        "inputs/d10/reference.yaml",
+        "inputs/d10/virtual.yaml",
+        "inputs/r09/ground.yaml",
+        "inputs/r09/negative-160.yaml",
+        "inputs/r09/negative-320.yaml",
+        "inputs/r09/negative-640.yaml",
+        "inputs/r09/positive-160.yaml",
+        "inputs/r09/positive-320.yaml",
+        "inputs/r09/positive-640.yaml",
+        "inputs/r09/reference.yaml",
+        "inputs/r09/virtual.yaml",
+        "inputs/r10/ground.yaml",
+        "inputs/r10/negative-160.yaml",
+        "inputs/r10/negative-320.yaml",
+        "inputs/r10/negative-640.yaml",
+        "inputs/r10/positive-160.yaml",
+        "inputs/r10/positive-320.yaml",
+        "inputs/r10/positive-640.yaml",
+        "inputs/r10/reference.yaml",
+        "inputs/r10/virtual.yaml"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-electronic",
+      "kind": "result",
+      "status": "verified",
+      "content": "At r10 the two signs give different donor losses at 60 degrees. At 90 degrees the optical minus reference density profiles integrated over planes perpendicular to the molecular axis agree within the recorded resolution. This cannot establish equality of the three-dimensional densities. Absolute optical gaps remain provisional. All 12 d10 multiplier steps pass the 20 meV check. Five of six d10 gaps shift by more than 50 meV from r10 at the common multiplier. Only branch B at 60 degrees passes this comparison.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-response",
+      "kind": "result",
+      "status": "verified",
+      "content": "Eight signed discrepancy slopes pass the 5 percent step check, four at each radius. At r10 a +0.010 angstrom stretch changes the discrepancy by 1.34 percent of the base value for A at 60 degrees and 0.88 percent for both branches at 90 degrees. A predominantly constant offset remains possible. The step test gives no absolute error bound. Displaced d10 and grid convergence tests are unavailable.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "reports/DMABN-methods.md",
+        "tables/points.csv",
+        "tables/slopes.csv",
+        "tables/basis-comparison320.csv"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-signed-comparison",
+      "kind": "result",
+      "status": "verified",
+      "content": "From 60 to 90 degrees the magnitude of the TDDFT total excited energy slope decreases. At r10 the signed gap discrepancy falls from +3.992 to +2.763 eV for A. For B it rises from -0.087 to +2.763 eV. Only B follows the proposed direction and it starts with an undershoot. The d10 base gaps preserve the orderings. Both branches share the same TDDFT data. The signed table in the report gives the archived values.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "reports/DMABN-methods.md",
+        "tables/points.csv",
+        "tables/slopes.csv",
+        "tables/basis-comparison320.csv"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "dmabn-warning",
+      "kind": "result",
+      "status": "verified",
+      "content": "The carbon boundary statistic uses a capped diagnostic shell. The actual outer edge weight falls as the support radius rises. Warning counts do not measure gap errors.",
+      "tags": [
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "tables/shell_means.csv",
+        "tables/ring.csv"
+      ],
+      "provenance": [
+        "dmabn-20261227"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "offset-interpretation",
+      "kind": "decision",
+      "status": "superseded",
+      "content": "Earlier interpretation, withdrawn after review. A nonzero slope was taken to rule out an offset explanation.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "offset-review",
+      "kind": "correction",
+      "status": "verified",
+      "content": "A local slope can coexist with a predominantly constant contribution. At 90 degrees a +0.010 angstrom stretch changes the r10 discrepancy by 0.88 percent. The size of an offset cannot be inferred from this slope alone.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [
+        "dmabn-response"
+      ],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [
+        "offset-interpretation"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "restart-failures",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "The initial run carried an undefined core correction. The next run checked the wrong coefficient filename. The first restart failed while exporting orbitals.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "diagnostic-evidence"
+      ],
+      "artifacts": [
+        "tables/ground.csv",
+        "tables/restart.csv",
+        "tables/diagnostic-excerpts.txt"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "restart-recovery",
+      "kind": "correction",
+      "status": "verified",
+      "content": "Omit the undefined hydrogen placeholder. Check minBasis_coeff. Start from clean ground copies and disable full-domain orbital export. The export failure remains unexplained.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "diagnostic-evidence"
+      ],
+      "artifacts": [
+        "tables/ground.csv",
+        "tables/restart.csv",
+        "tables/diagnostic-excerpts.txt"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [
+        "restart-failures"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "sign-continuity",
+      "kind": "decision",
+      "status": "verified",
+      "content": "Keep both branches. A stored LUMO phase reversal between 75 and 80 degrees would exchange labels if the input sign stayed fixed. Projector overlap cannot select the physical state.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [
+        "dmabn-response"
+      ],
+      "evidence": [
+        "dmabn-archive"
+      ],
+      "artifacts": [
+        "INVESTIGATION.md"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "water-control",
+      "kind": "correction",
+      "status": "verified",
+      "content": "The control used GPU lindep 1e-16 with the residual threshold unchanged at 1e-8. Water converged in eight GPU cycles. This result is specific to the tested setup.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "diagnostic-evidence"
+      ],
+      "artifacts": [
+        "tables/water-initial.csv",
+        "tables/water-control.csv"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [
+        "water-cutoff"
+      ],
+      "contradicts": [],
+      "sensitive": false
+    },
+    {
+      "id": "water-cutoff",
+      "kind": "failed_attempt",
+      "status": "superseded",
+      "content": "With GPU lindep 1e-12, the first GPU diagnostic stopped at linear dependence after 26 cycles.",
+      "tags": [
+        "investigation",
+        "dmabn"
+      ],
+      "references": [],
+      "evidence": [
+        "diagnostic-evidence"
+      ],
+      "artifacts": [
+        "tables/water-initial.csv",
+        "tables/water-control.csv"
+      ],
+      "provenance": [
+        "study-history",
+        "discussion"
+      ],
+      "supersedes": [],
+      "contradicts": [],
+      "sensitive": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "discussion",
+      "uri": "urn:sha256:f4e2d929288cb1d7d1bca4a6128821bb2a3c4d9488a8176a6d231ae4d2a9a755",
+      "description": "Published 2czpn-vibronic/v1 baseline, used for the slope audit. The proposed overshoots come from a separate discussion note and remain assumptions."
+    },
+    {
+      "id": "dmabn-20261227",
+      "uri": "urn:dmabn:methods:results",
+      "description": "DMABN numerical tables and signed comparison"
+    },
+    {
+      "id": "study-history",
+      "uri": "urn:dmabn:methods:history",
+      "description": "DMABN study protocol and review of archived diagnostics"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.11,<4",
+    "packages": []
+  },
+  "inventory": [
+    {
+      "path": "INVESTIGATION.md",
+      "role": "instructions",
+      "sha256": "2bb008eb757a3dcc9746cebf759ee3e54157cafb5dcc9a368cf26ba765b2a789",
+      "size": 6937
+    },
+    {
+      "path": "RECEIVING.md",
+      "role": "instructions",
+      "sha256": "58573e5a140675dac9159bd4f37870ea7e9d38d3b29662f5edb5485e7f4bcdfd",
+      "size": 2724
+    },
+    {
+      "path": "SUMMARY.md",
+      "role": "summary",
+      "sha256": "5d8e241eef339596b7d98ad24faefb0ef7c7bfc305845cd7960e1a81bf54a219",
+      "size": 8135
+    },
+    {
+      "path": "inputs/G060-m05.xyz",
+      "role": "data",
+      "sha256": "0281a1fb95649e29214531b95ef4babe0935306294555f2db33c38d254d3d21e",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G060-m10.xyz",
+      "role": "data",
+      "sha256": "c5899b4093bac7b8988a240b06ef33ae99287c374f095c33005cd4fedcd81d5d",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G060-p05.xyz",
+      "role": "data",
+      "sha256": "d52008a2ea278174fc6b524f59bce51e6385489f6489a85ac350f60f5d4cec01",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G060-p10.xyz",
+      "role": "data",
+      "sha256": "87335b8a3942e47d5c33b721e908b79ef9518ae8d21e5248cb613a190f5da05f",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G060.xyz",
+      "role": "data",
+      "sha256": "e363a99ae660581ede0c1f23266cd5f43dbab03d961f120e7675a1d73feaf2af",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G075.xyz",
+      "role": "data",
+      "sha256": "e323bfd75eab1ab8c80e5ff8c10cafccf605778d17d9b0506f27a29f435c431d",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G090-m05.xyz",
+      "role": "data",
+      "sha256": "9309cef236f7a970ddeec8a472c927cb5922f443403584f4eb33d09db035d9e8",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G090-m10.xyz",
+      "role": "data",
+      "sha256": "b629837ce20dcd74a82ae56aaabb30eda84215f7970f110f6d209a98b8b8c882",
+      "size": 1031
+    },
+    {
+      "path": "inputs/G090-p05.xyz",
+      "role": "data",
+      "sha256": "0c4949cac5c91d1960e2fe8f6aed96b3e707074bd292ce5f3c0ea0eb1f2deace",
+      "size": 1029
+    },
+    {
+      "path": "inputs/G090-p10.xyz",
+      "role": "data",
+      "sha256": "48b88a8203c4cd77c6c3f2853b50adde629046b733ba7558a5d0be5b2f3678f0",
+      "size": 1029
+    },
+    {
+      "path": "inputs/G090.xyz",
+      "role": "data",
+      "sha256": "6d44510ff306fa6674099fe15646c8d6924bd1e749472674bd0b0d64c67536b8",
+      "size": 1031
+    },
+    {
+      "path": "inputs/d10/ground.yaml",
+      "role": "data",
+      "sha256": "1bd0088ab34bf284d25150885db73ee4e0e2b9e5394a800e7987f189168586a5",
+      "size": 3256
+    },
+    {
+      "path": "inputs/d10/negative-160.yaml",
+      "role": "data",
+      "sha256": "bcb621d5ca42eaf8b5858cdf12bc6598246622d65cdbea0760c381e398a86d34",
+      "size": 3817
+    },
+    {
+      "path": "inputs/d10/negative-320.yaml",
+      "role": "data",
+      "sha256": "cfcb2b888364dbd743c6591b3a87f4a3505ebe44eed771e60bc4242cab915b39",
+      "size": 3817
+    },
+    {
+      "path": "inputs/d10/negative-640.yaml",
+      "role": "data",
+      "sha256": "2c02a78c0fa1d162fcc13029bd4426115f1c318657f0fdafeed1138f7163a9c7",
+      "size": 3817
+    },
+    {
+      "path": "inputs/d10/positive-160.yaml",
+      "role": "data",
+      "sha256": "9ed70d99799bb3e8424ecc33d05d4d61458d0057a87ec05dab8dd14c1d95fb50",
+      "size": 3816
+    },
+    {
+      "path": "inputs/d10/positive-320.yaml",
+      "role": "data",
+      "sha256": "fe4989c872ef2f29113412bd175294955acf2e67a857956277f6b0ad98ce2105",
+      "size": 3816
+    },
+    {
+      "path": "inputs/d10/positive-640.yaml",
+      "role": "data",
+      "sha256": "09dcea184d710093d79b7c9be77433111082ed72b38db8ab86e1e764ab4e082f",
+      "size": 3816
+    },
+    {
+      "path": "inputs/d10/reference.yaml",
+      "role": "data",
+      "sha256": "412b0f902d0db01b26d65e883287ba2777fc9e0b8792f3cd92a3bde7cea6aeb3",
+      "size": 3573
+    },
+    {
+      "path": "inputs/d10/virtual.yaml",
+      "role": "data",
+      "sha256": "96f08791bb59a20b7ebe5e40c34465ce5a1fe10b0d8c24af5443eca2e45c031c",
+      "size": 3596
+    },
+    {
+      "path": "inputs/r09/ground.yaml",
+      "role": "data",
+      "sha256": "755e8409c13f92d5ac9fa46e2353dafbadaf149ad504a478989279f6951701a4",
+      "size": 3145
+    },
+    {
+      "path": "inputs/r09/negative-160.yaml",
+      "role": "data",
+      "sha256": "831de669554f2e86e228d376f0ec063effee43923f37228eabd6f6375f710817",
+      "size": 3706
+    },
+    {
+      "path": "inputs/r09/negative-320.yaml",
+      "role": "data",
+      "sha256": "a9acdbcac52748ad607447174fea0654d3dd79554468beb7bdfc37051f250be4",
+      "size": 3706
+    },
+    {
+      "path": "inputs/r09/negative-640.yaml",
+      "role": "data",
+      "sha256": "df643d1135e6600bfea38417c4c6df625b63407e52fe6ba44cfeb97d7148c0d6",
+      "size": 3706
+    },
+    {
+      "path": "inputs/r09/positive-160.yaml",
+      "role": "data",
+      "sha256": "308f1cbcca8c7ec0b226d27647396fa2c1b7f0f656ba54744030be9b82ebec9d",
+      "size": 3705
+    },
+    {
+      "path": "inputs/r09/positive-320.yaml",
+      "role": "data",
+      "sha256": "3c46f1a166eb76ec236fc11279d60f9fd575a2ce38c5154b550c805349976a1f",
+      "size": 3705
+    },
+    {
+      "path": "inputs/r09/positive-640.yaml",
+      "role": "data",
+      "sha256": "9401412ab03eca9b130f39f9a91012a829f0876021012909960ada6c7d13ca40",
+      "size": 3705
+    },
+    {
+      "path": "inputs/r09/reference.yaml",
+      "role": "data",
+      "sha256": "375031b30c4d12b020d781dae2d219e91ddb3418dab0c48206c855f5cdbc6835",
+      "size": 3462
+    },
+    {
+      "path": "inputs/r09/virtual.yaml",
+      "role": "data",
+      "sha256": "f8189a12eb016f57b19937fb98e56cecf1b262e31d2d2bbf06a13aa62cfa4322",
+      "size": 3485
+    },
+    {
+      "path": "inputs/r10/ground.yaml",
+      "role": "data",
+      "sha256": "9052660348e4046d76226669a98927d9f69ec2bb2e30b7ed9038564517e0b499",
+      "size": 3148
+    },
+    {
+      "path": "inputs/r10/negative-160.yaml",
+      "role": "data",
+      "sha256": "53b9ea07503e29ed7df30129a4e977aef1c4a8206bcb0f17960c6bb90edc4e6c",
+      "size": 3709
+    },
+    {
+      "path": "inputs/r10/negative-320.yaml",
+      "role": "data",
+      "sha256": "dfbc640924a4e84365a24cc66ed92dae833bae37b38bf95fa02d91afc5a10bf4",
+      "size": 3709
+    },
+    {
+      "path": "inputs/r10/negative-640.yaml",
+      "role": "data",
+      "sha256": "30660b3260cea95059c5c119ed6c235151af177926d41391bbfa540e619d0488",
+      "size": 3709
+    },
+    {
+      "path": "inputs/r10/positive-160.yaml",
+      "role": "data",
+      "sha256": "9de78de8f98e4e8f362bb59a1131a09b9dc3fc4778fad98b7a30a541427e880e",
+      "size": 3708
+    },
+    {
+      "path": "inputs/r10/positive-320.yaml",
+      "role": "data",
+      "sha256": "892e8fc305030c850ac13c5a8aa1b86be7c99fabc921bda7de39ff29e9138fd4",
+      "size": 3708
+    },
+    {
+      "path": "inputs/r10/positive-640.yaml",
+      "role": "data",
+      "sha256": "a3d750cbe79262b5f7ab4c9710a24a07152306d4208bdfb0982a96d8a60c32d6",
+      "size": 3708
+    },
+    {
+      "path": "inputs/r10/reference.yaml",
+      "role": "data",
+      "sha256": "0271a3466dac9899f5c10c10d81c47147c38a7ace6269deb9386c5c9f790d4eb",
+      "size": 3465
+    },
+    {
+      "path": "inputs/r10/virtual.yaml",
+      "role": "data",
+      "sha256": "4d7e1c19f7f0174742e6b2ca035c18f6abdcb2150eb1cb7afc719d052734208b",
+      "size": 3488
+    },
+    {
+      "path": "reports/DMABN-methods.md",
+      "role": "evidence",
+      "sha256": "0fab6f9bde09cace57218baf81fd09f1db4c649bf18ee880ab1853057e4a94bc",
+      "size": 14504
+    },
+    {
+      "path": "tables/basis-changes.csv",
+      "role": "evidence",
+      "sha256": "9f7fa339e3baded13c3ef21a5c0553adf75dda43250b7a1cfe317021b0fc1ede",
+      "size": 4455
+    },
+    {
+      "path": "tables/basis-comparison320.csv",
+      "role": "evidence",
+      "sha256": "06093a0a66141d54fb3ba3b7bafe73d4dc603aae588f6dd58c2c037a75ab4258",
+      "size": 1751
+    },
+    {
+      "path": "tables/basis-points.csv",
+      "role": "evidence",
+      "sha256": "811d3c0d0928175355fb5357d4f61638aa73b143c60f53fef390a3d87d811a65",
+      "size": 14046
+    },
+    {
+      "path": "tables/changes.csv",
+      "role": "evidence",
+      "sha256": "24c5bfd9c53d4ebd32c81ee4b892f8f1d80cd460d63899183d3cf5f6b83cacc5",
+      "size": 2378
+    },
+    {
+      "path": "tables/coarse.csv",
+      "role": "evidence",
+      "sha256": "e964f8b2ddfd2b40e44ffd20e86b04eaefa94041fdfbdfb5b88aa03ffee4ca47",
+      "size": 2155
+    },
+    {
+      "path": "tables/diagnostic-excerpts.txt",
+      "role": "evidence",
+      "sha256": "550b192e59332a2d1e17edbc4eb5c9ed299a2a1b0345e4841fa764554725703d",
+      "size": 204
+    },
+    {
+      "path": "tables/diagnostics.csv",
+      "role": "evidence",
+      "sha256": "76142b219d9ff1e29934b68be3cedf8eff3a5be10c6d1942ce145239c4e52e96",
+      "size": 3560
+    },
+    {
+      "path": "tables/fine.csv",
+      "role": "evidence",
+      "sha256": "b2bf8591d633f8972a78854efe3d4c7583b0a3f0545f4163fceae2d4793edfb4",
+      "size": 3840
+    },
+    {
+      "path": "tables/grid.csv",
+      "role": "evidence",
+      "sha256": "b734ead94103c00b9ce303758636dc3e12d57ea26593918a8468f937338ba21a",
+      "size": 1070
+    },
+    {
+      "path": "tables/ground.csv",
+      "role": "evidence",
+      "sha256": "4948c250b9344469cfea2e2295bcc761bcf4cbb11b2955cf1a146293197471c0",
+      "size": 509
+    },
+    {
+      "path": "tables/multiplier-final.csv",
+      "role": "evidence",
+      "sha256": "c21af18f63183cdcb117f32b549cae4b331ecfc62c22b16a50d4db29a45a1943",
+      "size": 410
+    },
+    {
+      "path": "tables/multiplier.csv",
+      "role": "evidence",
+      "sha256": "ea42a2018147bb632a3b7f4e1969f86aab01ea3fdfb3356d45555b0d9003aae4",
+      "size": 1183
+    },
+    {
+      "path": "tables/points.csv",
+      "role": "evidence",
+      "sha256": "b5671d18f0f5d5100650633abbcd8d3103f0f434bc7cb6ef44c2bf32fa36c53a",
+      "size": 16655
+    },
+    {
+      "path": "tables/r09.csv",
+      "role": "evidence",
+      "sha256": "1c8dccf3264be8786eae5613038c25a9811df636853bb83933c89772c64d6ca3",
+      "size": 1538
+    },
+    {
+      "path": "tables/r10.csv",
+      "role": "evidence",
+      "sha256": "767a4ee270931ff6638eb026a9871c86e9c6e8d9eea62bb4d50ba086ed76cf1b",
+      "size": 1520
+    },
+    {
+      "path": "tables/restart.csv",
+      "role": "evidence",
+      "sha256": "1397c93c8c1940154c2e96a6b6d88a76acbf611e54b3704a4d25a07f14b6f04b",
+      "size": 1938
+    },
+    {
+      "path": "tables/ring.csv",
+      "role": "evidence",
+      "sha256": "3ed7cbd30e55f4ec4efdfc94b8e6fbd2177bb70e151fa64f1239a11c088f0af2",
+      "size": 5504
+    },
+    {
+      "path": "tables/shell_means.csv",
+      "role": "evidence",
+      "sha256": "c9ee42f45e9df15dac62e68d7df4882447264d175a6638013fdae4651fe6862f",
+      "size": 694
+    },
+    {
+      "path": "tables/slopes.csv",
+      "role": "evidence",
+      "sha256": "4fb2943b54d3a7e21c5aa4116470e5f065841ecd815d8a14a0dd48fc84c762f4",
+      "size": 17413
+    },
+    {
+      "path": "tables/spatial.csv",
+      "role": "evidence",
+      "sha256": "e4f83e7058243a400a869d0c3c4c569a873bc81756ee956ae75055d69ab52aa1",
+      "size": 1825
+    },
+    {
+      "path": "tables/water-control.csv",
+      "role": "evidence",
+      "sha256": "051cccfcd582f3fee1f7f7cc0eba56e9b1ae7581336a7eb4098b1bd6c8ae0648",
+      "size": 529
+    },
+    {
+      "path": "tables/water-initial.csv",
+      "role": "evidence",
+      "sha256": "daefd21d45767bd4bbb84b4eac9b74ec15ab8359a993b0fe6f8f91e169922602",
+      "size": 1137
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "reviewer": "giuseppefisicaro",
+    "approved_at": "2026-12-27T10:18:17.003676+00:00",
+    "digest": "94896ea3049f884c3bf1c4cebd6612183bf3b791cad6b770f1a36d3e3d0a5c4a"
+  },
+  "capsule_id": "sha256:94896ea3049f884c3bf1c4cebd6612183bf3b791cad6b770f1a36d3e3d0a5c4a",
+  "parent": null,
+  "external_artifacts": []
+}
