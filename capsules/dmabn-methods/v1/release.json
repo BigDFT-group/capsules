@@ -1,0 +1,11 @@
+{
+  "release_version": "1",
+  "capsule_id": "sha256:94896ea3049f884c3bf1c4cebd6612183bf3b791cad6b770f1a36d3e3d0a5c4a",
+  "git_commit": "fab0e2502b6ccc73e450a839143e4e47182883a9",
+  "git_ref": "refs/heads/dmabn-methods/main",
+  "sha256": {
+    "README.md": "1d806524aa44f147fce7c1d38404c74d89f6a26608245ea0b1888306a1bceadd",
+    "capsule.zip": "708f9185311bc26e4310839eaf5189fff5e4e4f7cfc91d803b142518ffa556a7",
+    "capsule.bundle": "60737aa79732d4a001ca04865e4a49ef9dcc3b23950234d1d07653e3ec860a34"
+  }
+}

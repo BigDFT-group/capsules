@@ -51,6 +51,7 @@ with your privileges, so read them first.
 | [bigdft-install](capsules/bigdft-install/v1/SUMMARY.md) | focused | v1 | 1.1 | 52 | luigigenovese | — | release-zip `8b876f55b820` |
 | [bigdft-install](capsules/bigdft-install/v2/SUMMARY.md) | focused | v2 | 1.1 | 62 | luigigenovese | bigdft-install@v1 | release-zip `aa14eb734a8f` |
 | [bigdft-runtime](capsules/bigdft-runtime/v1/SUMMARY.md) | focused | v1 | 1.0 | 4 | codex-agent (automated review; no human review) | — | release-zip `af1c05539e1e` |
+| [dmabn-methods](capsules/dmabn-methods/v1/SUMMARY.md) | research | v1 | 1.1 | 19 | giuseppefisicaro | — | release-zip `45c308b73630` |
 | [osi2026-6a](capsules/osi2026-6a/v1/SUMMARY.md) | research | v1 | 1.0 | 63 | LiiiiTx | — | release-zip `182bad1bcabf` |
 | [osi2026-6a](capsules/osi2026-6a/v2/SUMMARY.md) | research | v2 | 1.1 | 88 | LiiiiTx | osi2026-6a@v1 | release-zip `3bfa83a7c7d0` |
 | [osi2026-6a](capsules/osi2026-6a/portability-claude/v1/SUMMARY.md) | research | portability-claude/v1 | 1.1 | 81 | LiiiiTx | osi2026-6a@v1 | release-zip `684c3378df5d` |
